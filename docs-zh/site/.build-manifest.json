@@ -1,6 +1,6 @@
 {
   "output": {
-    "_assets/search-index.js": "3e01bb976afd6e3a4928291986a0859d74bed1423fa58f4a572a4d039f168105",
+    "_assets/search-index.js": "77c52a610d53bfa8baa6b15fb59688a63eba8b250cc04b2b620f65d26b5ce777",
     "_assets/site.css": "f0ba41872872f9ec552de4cdb657fedd4011db5cf747a69533dec85c6c77d937",
     "_assets/site.js": "ba77a0028c3fc03356132f19104c6fd8570386ad2e24d3ad76667407a6d82fd7",
     "architecture/documentation.html": "e81d17e0ee4212530ef31aaa9b7373f8ecb4f92139da015f9448a4acc13fa903",
@@ -287,7 +287,7 @@
     "recipes/orders-workflow.html": "9b77913443c4b73a63010ddfa7af5b2a6a6f0eb77ff4dd7ce0f306e7542d85e8",
     "recipes/verify.html": "91c587eb922039ee8bd8c977ee88d997ffbfd521b88dec3d364c92d6ac84dbb6",
     "recipes/workbench-tour.html": "67750abd28329f6382a66ce7f891b5e953d0fd8cc9c938cb53c7ea3add846307",
-    "reference/credits.html": "76d0a63b9dc0a61f6136555c748c15dbca12b4f8939be8101da08ed37b2a6319",
+    "reference/credits.html": "b1c2fc4f53599e09350177b6edb492ffcf2949e9579a6c0be0215c5db02d5873",
     "reference/illustrations.html": "93da43bce67bb513e2c8d458b7d24e7e1cc74a14a5c50ec66d876269fc3ec4b2",
     "reference/order-data.html": "47aad0385ff431869179b46d628fe92ff80673b810c45c4bf5fca3fad5c75bc7",
     "reference/release-notes.html": "4f3ad571acef228bf4b1904b7b8fbbb7830d9e07a77da3a59099db865ba880d5",
@@ -623,7 +623,7 @@
     "guide/recipes/orders-workflow.md": "7c970be31e42c61c01d03d3d72497ff45adced5777d3b408e4bed22c86ef2f7f",
     "guide/recipes/verify.md": "eb09be2120c85427c00664a3d612cad1921aaac99a6803c153cf9ae219512265",
     "guide/recipes/workbench-tour.md": "3c160e1b5a2f91e7223aef92e0f7971441f38a409d3ef05ee2989d0efe8f7d26",
-    "guide/reference/credits.md": "850ac3072d3bc8ee9502376d43c978e192a85939b81a96699475196617b6607f",
+    "guide/reference/credits.md": "8ebcc41d41199900c5ed003e7b54d51af04608200cd780cff0d7dcbdea35853e",
     "guide/reference/illustrations.md": "f70c15f66854ebb77227a74e0a878e1696c908a1976793fac07b50011b65182c",
     "guide/reference/order-data.md": "a1a924b1d43916069ad014a54c7275db22efe351a2d768af493de62958fbb9d7",
     "guide/reference/release-notes.md": "245af2e61eb858f2ec9236e7637b17375df50f1691aa2c6208977c3b8e5eddda",

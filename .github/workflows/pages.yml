@@ -2,7 +2,7 @@ name: 发布中文文档到 GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - 'docs-zh/**'
       - '.github/workflows/pages.yml'
@@ -18,15 +18,15 @@ concurrency:
 jobs:
   build:
     name: 生成并验证中文文档
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - name: 检出源码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: 配置 Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: 生成并检查文档
@@ -38,14 +38,14 @@ jobs:
           test -f docs-zh/site/index.html
           test -z "$(find docs-zh/site -type l -print -quit)"
       - name: 仅上传生成的网站
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: docs-zh/site
 
   deploy:
     name: 部署到 GitHub Pages
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       pages: write
