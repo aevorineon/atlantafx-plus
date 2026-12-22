@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: MIT */
+.commerce-title { -fx-font-size: 1.75em; -fx-font-weight: bold; }
+.commerce-caption { -fx-text-fill: -color-fg-muted; }
+.commerce-summary { -fx-text-fill: -color-accent-fg; -fx-font-weight: bold; -fx-padding: 3 0 4 0; }
+.commerce-error { -fx-text-fill: -color-danger-fg; }
+.commerce-success { -fx-text-fill: -color-success-fg; }
+.commerce-state { -fx-background-color: -color-bg-subtle; -fx-background-radius: 20; -fx-padding: 2 8; -fx-font-weight: bold; }
+.commerce-state-confirmed, .commerce-state-shipped { -fx-text-fill: -color-accent-fg; }
+.commerce-state-completed { -fx-text-fill: -color-success-fg; }
+.commerce-state-cancelled { -fx-text-fill: -color-danger-fg; }
+.commerce-dialog .order-dialog-scroll, .commerce-dialog .order-dialog-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.commerce-dialog .order-reference-text {
+    -fx-fill: -color-fg-default;
+}
+
+.commerce-workspace .order-line-preview {
+    -fx-padding: 0 10;
+    -fx-text-fill: -color-fg-muted;
+}
+
+
+/* 脚手架为页面留统一边距；这些规则只处理商务页自己的内容层级。 */
+.commerce-pagination { -fx-padding: 0 0 2 0; }
+.commerce-empty {
+    -fx-text-fill: -color-fg-muted;
+    -fx-padding: 14 22;
+    -fx-text-alignment: center;
+}
+.commerce-dialog .commerce-editor-section {
+    -fx-padding: 12 0 0 0;
+    -fx-border-color: -color-border-default;
+    -fx-border-width: 1 0 0 0;
+}
+.commerce-dialog .commerce-line-list {
+    -fx-background-insets: 0;
+    -fx-border-color: -color-border-default;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.commerce-dialog .commerce-detail-group {
+    -fx-padding: 1 0 0 0;
+}

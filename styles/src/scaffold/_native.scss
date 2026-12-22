@@ -1,0 +1,201 @@
+// SPDX-License-Identifier: MIT
+
+// 共享编译时间映射,而非替换JavaFX主题引擎.
+@use "sass:color";
+@use "sass:map";
+@use "sass:math";
+
+$palette: () !default;
+$profile: null !default;
+
+@use "helpers" as * with ($source: $palette);
+@use "geometry" with ($profile: $profile);
+
+$dark: value(dark);
+$paper: value(paper);
+$canvas: value(canvas);
+$layer: value(layer);
+$rail: value(rail);
+$ink: value(ink);
+$line: value(line);
+$strong: value(line-strong);
+$muted: value(muted);
+$hint: value(hint);
+$fill: value(accent-fill);
+$hover: value(accent-hover);
+$pressed: value(accent-pressed);
+$success: value(success);
+$warning: value(warning);
+$danger: value(danger-fill);
+$danger-text: value(danger);
+$shadow: value(shadow);
+$on-accent: value(on-accent);
+$on-danger: value(on-danger);
+$focus: value(focus);
+$row-hover: value(row-hover);
+$selected: value(selected);
+$selected-line: value(selected-line);
+
+// 上游采样器预计升起的指数会在
+// 颜色尺度。 映射源主锚精确; 插入仅是未提供的阴影。
+@use "../settings/color-scale" with (
+  $light: if($dark, $ink, $paper),
+  $dark: if($dark, $canvas, $ink),
+  $base-0: if($dark, $ink, $paper),
+  $base-1: if($dark, $muted, $row-hover),
+  $base-2: if($dark, $hint, $line),
+  $base-3: $strong,
+  $base-4: if($dark, $line, $hint),
+  $base-5: if($dark, $selected-line, $muted),
+  $base-6: if($dark, $selected, $ink),
+  $base-7: if($dark, $row-hover, color.mix(#000, $ink, 10%)),
+  $base-8: if($dark, $layer, color.mix(#000, $ink, 20%)),
+  $base-9: if($dark, $canvas, color.mix(#000, $ink, 30%)),
+  $accent-0: if($dark, ramp($fill, 0, #fff, $canvas), value(tint)),
+  $accent-1: if($dark, ramp($fill, 1, #fff, $canvas), value(tint-line)),
+  $accent-2: ramp($fill, 2, #fff, $canvas),
+  $accent-3: if($dark, $hover, ramp($fill, 3, #fff, $canvas)),
+  $accent-4: ramp($fill, 4, #fff, $canvas),
+  $accent-5: $fill,
+  $accent-6: if($dark, $pressed, $hover),
+  $accent-7: if($dark, $selected-line, $pressed),
+  $accent-8: if($dark, value(tint), ramp($fill, 8, $paper, $ink)),
+  $accent-9: if($dark, $rail, ramp($fill, 9, $paper, $ink)),
+  $success-0: if($dark, ramp($success, 0, #fff, $canvas), value(success-bg)),
+  $success-1: ramp($success, 1, #fff, $canvas),
+  $success-2: ramp($success, 2, #fff, $canvas),
+  $success-3: ramp($success, 3, #fff, $canvas),
+  $success-4: ramp($success, 4, #fff, $canvas),
+  $success-5: $success,
+  $success-6: color.mix(#000, $success, 15%),
+  $success-7: color.mix(#000, $success, 36%),
+  $success-8: if($dark, value(success-bg), color.mix(#000, $success, 64%)),
+  $success-9: color.mix(#000, $success, 82%),
+  $warning-0: if($dark, ramp($warning, 0, #fff, $canvas), value(warning-bg)),
+  $warning-1: ramp($warning, 1, #fff, $canvas),
+  $warning-2: ramp($warning, 2, #fff, $canvas),
+  $warning-3: ramp($warning, 3, #fff, $canvas),
+  $warning-4: ramp($warning, 4, #fff, $canvas),
+  $warning-5: $warning,
+  $warning-6: color.mix(#000, $warning, 15%),
+  $warning-7: color.mix(#000, $warning, 36%),
+  $warning-8: if($dark, value(warning-bg), color.mix(#000, $warning, 64%)),
+  $warning-9: color.mix(#000, $warning, 82%),
+  $danger-0: if($dark, ramp($danger, 0, #fff, $canvas), value(danger-bg)),
+  $danger-1: ramp($danger, 1, #fff, $canvas),
+  $danger-2: ramp($danger, 2, #fff, $canvas),
+  $danger-3: ramp($danger, 3, #fff, $canvas),
+  $danger-4: ramp($danger, 4, #fff, $canvas),
+  $danger-5: $danger,
+  $danger-6: color.mix(#000, $danger, 15%),
+  $danger-7: color.mix(#000, $danger, 36%),
+  $danger-8: if($dark, value(danger-bg), color.mix(#000, $danger, 64%)),
+  $danger-9: color.mix(#000, $danger, 82%)
+);
+
+@use "../settings/color-vars" with (
+  $fg-default: $ink,
+  $fg-muted: $muted,
+  $fg-subtle: $hint,
+  $fg-onEmphasis: $on-accent,
+  $canvas-default: $canvas,
+  $canvas-overlay: $paper,
+  $canvas-inset: $rail,
+  $canvas-subtle: $layer,
+  $border-default: $line,
+  $border-muted: value(divider),
+  $border-subtle: value(divider),
+  // Upstream elevation supplies its own opacity. Keep the exact original RGBA
+  // 单独(-scaffold-shadow),并用其不透明的染色体来作原生效果.
+  $shadow-default: color.change($shadow, $alpha: 1),
+  $neutral-emphasisPlus: $ink,
+  $neutral-emphasis: $strong,
+  $neutral-muted: value(disabled-line),
+  $neutral-subtle: value(disabled-bg),
+  $accent-fg: value(accent),
+  $accent-emphasis: $fill,
+  $accent-muted: value(tint-line),
+  $accent-subtle: value(tint),
+  $success-fg: $success,
+  $success-emphasis: $success,
+  $success-muted: color.mix($success, value(success-bg), 40%),
+  $success-subtle: value(success-bg),
+  $warning-fg: $warning,
+  $warning-emphasis: $warning,
+  $warning-muted: color.mix($warning, value(warning-bg), 40%),
+  $warning-subtle: value(warning-bg),
+  $danger-fg: $danger-text,
+  $danger-emphasis: $danger,
+  $danger-muted: color.mix($danger-text, value(danger-bg), 40%),
+  $danger-subtle: value(danger-bg)
+);
+
+// 弹出层采用低透明度和低扩散阴影，不影响控件卡片和焦点描边。
+@use "../settings/effects" with (
+  $popup-shadow-color: color.change($shadow, $alpha: if($dark, 0.32, 0.19))
+);
+
+@use "../settings/config" with (
+  $darkMode: $dark,
+  $border-radius: geometry.$radius,
+  $popup-radius: value(surface-radius),
+  $popup-shadow-spread: 0.10,
+  $scrollbar-color-thumb: -scaffold-thumb
+);
+
+// 和本地初试器- light.scss 一样,先发出 root/text, 配置个人
+// 在集合加载之前的模块。
+@use "../general/root" with (
+  $scaffold-colors: map.remove($palette, dark, table-row, navigation-row, surface-radius)
+);
+@use "../general";
+
+@use "../components/button" with (
+  $color-bg-hover: -scaffold-row-hover,
+  $color-border-focused: -scaffold-focus,
+  $color-accent-bg-hover: -color-accent-#{if($dark, 3, 6)},
+  $color-accent-border-hover: -color-accent-#{if($dark, 3, 6)},
+  $color-accent-bg-focused: -color-accent-emphasis,
+  $color-accent-border-focused: -scaffold-focus,
+  $color-accent-bg-pressed: -color-accent-#{if($dark, 6, 7)},
+  $color-danger-fg: -scaffold-on-danger,
+  $color-danger-fg-hover: -scaffold-on-danger,
+  $color-danger-fg-focused: -scaffold-on-danger,
+  $color-danger-fg-pressed: -scaffold-on-danger,
+  $color-success-fg: if($dark, -color-fg-emphasis, white),
+  $color-success-fg-hover: if($dark, -color-fg-emphasis, white),
+  $color-success-fg-focused: if($dark, -color-fg-emphasis, white),
+  $color-success-fg-pressed: if($dark, -color-fg-emphasis, white),
+  $opacity-hover: 1
+);
+@use "../components/card" with ($color-bg: -color-bg-overlay);
+@use "../components/data" with (
+  $color-cell-bg: -color-bg-overlay,
+  $color-cell-bg-selected: -scaffold-selected,
+  $color-cell-bg-selected-focused: -scaffold-selected,
+  $cell-size-normal: geometry.$row-height,
+  $tree-cell-padding-y-normal: math.div(value(navigation-row) - 18px, 2)
+);
+@use "../components/menu" with (
+  $color-menuitem-bg: -color-bg-overlay,
+  $color-menuitem-bg-hover: -scaffold-row-hover
+);
+@use "../components/sidebar" with (
+  $color-sidebar-bg: -color-bg-inset,
+  $color-sidebar-bg-hover: -scaffold-row-hover,
+  $color-sidebar-bg-focused: -scaffold-row-hover,
+  $color-sidebar-bg-selected: -scaffold-selected,
+  $color-sidebar-bg-selected-within: -scaffold-selected,
+  $color-sidebar-border-selected: -scaffold-selected-line
+);
+@use "../components/text-input" with (
+  $color-bg: -color-bg-overlay,
+  $color-bg-focused: -color-bg-overlay,
+  $color-border-focused: -scaffold-focus,
+  $color-bg-highlight: -scaffold-selected
+);
+
+@use "../components";
+
+// 原生圆角与行高用模块参数传入，保留圆形按钮、连体按钮和 dense 紧凑行变体。
+@include geometry.puls-controls();

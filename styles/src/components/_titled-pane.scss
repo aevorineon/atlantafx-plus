@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: MIT
+
+/*! @module:titled-pane:start */
+@use "../settings/config"as cfg;
+@use "../settings/effects";
+@use "../settings/icons";
+
+$padding-x:       20px !default;
+$padding-x-dense: 10px !default;
+$padding-y:       10px !default;
+$padding-y-dense: 5px  !default;
+
+$margin-arrow:         10px !default;
+$margin-arrow-dense:   10px !default;
+$margin-content:       20px !default;
+$margin-content-dense: 10px !default;
+
+.titled-pane {
+  -fx-background-color: -color-bg-default;
+  -fx-text-fill: -color-fg-default;
+  -fx-effect: none;
+
+  @each $level, $radius in cfg.$elevation {
+    &.elevated-#{$level} {
+      @include effects.shadow(cfg.$elevation-color, $radius);
+    }
+  }
+
+  >.title {
+    -fx-background-color: -color-border-default, -color-bg-default;
+    -fx-padding: $padding-y $padding-x $padding-y $padding-x;
+
+    >.text {
+      -fx-font-size: cfg.$font-title-4;
+    }
+
+    >.arrow-button {
+      -fx-background-color: none;
+      -fx-background-insets: 0;
+      -fx-background-radius: 0;
+      -fx-padding: 0 $margin-arrow 0 0; // 图标和文本之间的距离
+
+      >.arrow {
+        @include icons.get("expand-more", false);
+        -fx-background-color: -color-fg-default;
+        -fx-padding: 4px 5px 4px 5px;
+      }
+    }
+  }
+
+  >.content {
+    -fx-border-color: -color-border-default;
+    -fx-border-width: 0 cfg.$border-width cfg.$border-width cfg.$border-width;
+    -fx-border-radius: 0 0 cfg.$border-radius cfg.$border-radius;
+    -fx-background-radius: 0 0 cfg.$border-radius cfg.$border-radius;
+
+    -fx-background-color: -color-bg-default;
+    -fx-padding: $margin-content $padding-x $padding-y $padding-x;
+    -fx-alignment: TOP_LEFT;
+  }
+
+  // if TitledPane is disabled, its elevation should also be removed,
+  // otherwise background color will be different due -fx-opacity and
+  // -fx-effect applied at the same time
+  &:disabled {
+    // 不透明不应该被应用在有名的面板边界,
+    // 否则手风琴板会很怪异
+    >.title > *,
+    >.content > * {
+      -fx-opacity: cfg.$opacity-disabled;
+
+      // 避免重复应用不透明度
+      *:disabled {
+        -fx-opacity: 1;
+      }
+    }
+  }
+
+  // 当标题的相片被动画所显示和被倒塌时,您可能会注意到底部
+  // pane border appears slightly before than animation has completed. Sadly, we can't
+  // 绘制整个有标题的窗格(最佳选项)的边框,因为它将导致
+  // 手风琴高分问题,我们得在“标题”周围画出边框
+  // 和“.内涵”,然后去除相邻的边界之一。
+  &:expanded {
+    >.title {
+      -fx-background-radius: cfg.$border-radius cfg.$border-radius 0 0, cfg.$inner-border-radius cfg.$inner-border-radius 0 0;
+      -fx-background-insets: 0, cfg.$border-width cfg.$border-width 0 cfg.$border-width;
+    }
+  }
+
+  &:collapsed {
+    >.title {
+      -fx-background-insets: 0, cfg.$border-width;
+      -fx-background-radius: cfg.$border-radius, cfg.$inner-border-radius;
+    }
+  }
+
+  &.interactive:hover {
+    @include effects.shadow(cfg.$elevation-color, cfg.$elevation-interactive);
+  }
+
+  &:show-mnemonics>.mnemonic-underline {
+    -fx-stroke: -color-fg-default;
+  }
+
+  &.dense {
+    >.title {
+      -fx-padding: $padding-y-dense $padding-x-dense $padding-y-dense $padding-x-dense;
+
+      >.text {
+        -fx-font-size: 1.1em;
+      }
+
+      >.arrow-button {
+        -fx-padding: 0 $margin-arrow-dense 0 0;
+      }
+    }
+
+    >.content {
+      -fx-padding: $margin-content-dense $padding-x-dense $padding-y-dense $padding-x-dense;
+    }
+  }
+
+  &.alt-icon {
+    >.title {
+      >.arrow-button {
+        >.arrow {
+          @include icons.get("arrow-drop-down", false);
+        }
+      }
+    }
+  }
+}
+/*! @module:titled-pane:end */

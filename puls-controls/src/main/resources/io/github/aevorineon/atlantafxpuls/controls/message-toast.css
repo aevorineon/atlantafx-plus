@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: MIT */
+.ap-message-toast {
+    -ap-toast-success: #147747;
+    -ap-toast-warning: #875314;
+    -ap-toast-danger: #a53238;
+    -ap-toast-paper: white;
+    -ap-toast-text: #202b3a;
+    -ap-toast-icon-bg: #f0f3f7;
+    -ap-toast-border: #d0d6df;
+    -fx-padding: 9px 10px;
+    /* 意图仅出现在图标上，全部四边使用相同的中性细线。 */
+    -fx-border-color: -ap-toast-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-background-color: -ap-toast-paper;
+}
+.ap-message-toast:atlanta {
+    -ap-toast-success: -color-success-fg;
+    -ap-toast-warning: -color-warning-fg;
+    -ap-toast-danger: -color-danger-fg;
+    -ap-toast-paper: -color-bg-overlay;
+    -ap-toast-text: -color-fg-default;
+    -ap-toast-icon-bg: -color-bg-subtle;
+    -ap-toast-border: -color-border-default;
+}
+.ap-message-toast.ap-message-toast-success .ap-message-toast-symbol { -ap-toast-icon-tone: -ap-toast-success; }
+.ap-message-toast.ap-message-toast-warning .ap-message-toast-symbol { -ap-toast-icon-tone: -ap-toast-warning; }
+.ap-message-toast.ap-message-toast-danger .ap-message-toast-symbol { -ap-toast-icon-tone: -ap-toast-danger; }
+.ap-message-toast-symbol {
+    -fx-alignment: center;
+    -fx-min-width: 22px;
+    -fx-min-height: 22px;
+    -fx-background-color: -ap-toast-icon-bg;
+    -fx-background-radius: 30px;
+    -ap-toast-icon-tone: -ap-toast-success;
+    /* 保持主题色相，对发亮/暗的徽章底分别调整图标亮度。 */
+    -fx-text-fill: ladder(-ap-toast-icon-bg,
+        derive(-ap-toast-icon-tone, 28%) 0%,
+        derive(-ap-toast-icon-tone, 28%) 40%,
+        derive(-ap-toast-icon-tone, -42%) 60%,
+        derive(-ap-toast-icon-tone, -42%) 100%);
+    -fx-font-weight: bold;
+}
+/* 主要信息固定蓝色、普通信息固定中性灰：换成绿色/琥珀主题也不互相混淆。 */
+.ap-message-toast.ap-message-toast-primary .ap-message-toast-symbol {
+    -fx-text-fill: ladder(-ap-toast-icon-bg, #a4c9ff 0%, #a4c9ff 45%, #2457aa 55%, #2457aa 100%);
+}
+.ap-message-toast.ap-message-toast-info .ap-message-toast-symbol {
+    -fx-text-fill: ladder(-ap-toast-icon-bg, #b7b7b7 0%, #b7b7b7 45%, #606060 55%, #606060 100%);
+}
+.ap-message-toast-text {
+    -fx-text-fill: -ap-toast-text;
+}

@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: MIT
+
+/*! @module:accordion:start */
+@use "../settings/config" as cfg;
+
+.accordion {
+
+  // 让规则更加具体,否则它需要
+  // 置于“>.title-pane”规则下
+  >.titled-pane.first-titled-pane {
+    >.title {
+      -fx-background-insets: 0, cfg.$border-width;
+      -fx-background-radius: cfg.$border-radius cfg.$border-radius 0 0;
+    }
+  }
+
+  >.titled-pane {
+    >.title {
+      -fx-background-insets: 0, 0 cfg.$border-width cfg.$border-width cfg.$border-width;
+      // 上个标题板没有这样的课所以我们不能加
+      // 边框半径到最后一个手风琴块,看起来有点丑
+      -fx-background-radius: 0;
+    }
+  }
+}
+/*! @module:accordion:end */

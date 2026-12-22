@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: MIT */
+.puls-close-button {
+    -puls-close-foreground: #556174;
+    -puls-close-active: #172335;
+    -puls-close-hover: rgba(68, 91, 125, .11);
+    -puls-close-pressed: rgba(68, 91, 125, .17);
+    -puls-close-focus: #2864bb;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 1;
+    -fx-border-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-effect: null;
+    -fx-text-fill: -puls-close-foreground;
+    -fx-cursor: hand;
+}
+.root:dark .puls-close-button {
+    -puls-close-foreground: #b6c2d6;
+    -puls-close-active: #ecf2fc;
+    -puls-close-hover: rgba(200, 218, 246, .12);
+    -puls-close-pressed: rgba(200, 218, 246, .18);
+    -puls-close-focus: #8abbff;
+}
+.puls-close-button:atlanta {
+    -puls-close-foreground: -color-fg-muted;
+    -puls-close-active: -color-fg-default;
+    -puls-close-hover: -color-neutral-muted;
+    -puls-close-pressed: derive(-color-neutral-muted, -12%);
+    -puls-close-focus: -color-accent-emphasis;
+}
+.puls-close-button:hover {
+    -fx-background-color: -puls-close-hover;
+    -fx-text-fill: -puls-close-active;
+}
+.puls-close-button:pressed {
+    -fx-background-color: -puls-close-pressed;
+    -fx-text-fill: -puls-close-active;
+}
+.puls-close-button:focus-visible {
+    -fx-border-color: -puls-close-focus;
+}
+.puls-close-button:disabled {
+    -fx-opacity: .45;
+    -fx-cursor: default;
+}
+.puls-close-button.puls-close-compact {
+    -fx-min-width: 28px;
+    -fx-pref-width: 28px;
+    -fx-max-width: 28px;
+    -fx-min-height: 28px;
+    -fx-pref-height: 28px;
+    -fx-max-height: 28px;
+    -fx-padding: 0;
+    -fx-alignment: center;
+}
+.puls-close-button .puls-close-glyph {
+    -fx-fill: null;
+    -fx-stroke: -puls-close-foreground;
+    -fx-stroke-width: 1.55;
+    -fx-stroke-line-cap: round;
+}
+.puls-close-button:hover .puls-close-glyph, .puls-close-button:pressed .puls-close-glyph {
+    -fx-stroke: -puls-close-active;
+}

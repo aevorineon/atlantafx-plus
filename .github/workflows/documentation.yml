@@ -1,0 +1,37 @@
+name: 中文文档检查
+
+on:
+  push:
+    paths:
+      - 'docs-zh/**'
+      - 'README.md'
+      - 'sampler/README.md'
+      - 'order-management/README.md'
+      - '.github/workflows/documentation.yml'
+  pull_request:
+    paths:
+      - 'docs-zh/**'
+      - 'README.md'
+      - 'sampler/README.md'
+      - 'order-management/README.md'
+      - '.github/workflows/documentation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 检查离线中文文档
+        run: |
+          python3 docs-zh/build.py --check
+          python3 docs-zh/check-illustrations.py
+          python3 docs-zh/check-public.py

@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: MIT */
+#orders-report-pane .atp-table-column-filter .label { -fx-padding: 0; }
+
+/* 表头到合计使用一个外轮廓，合计上方只保留分隔线。 */
+#orders-report-table.admin-table-boundary {
+    -fx-border-width: 1 1 0 1;
+    -fx-border-radius: 7 7 0 0;
+    -fx-background-radius: 7 7 0 0;
+}
+#orders-report-summary {
+    -fx-border-color: -color-border-default;
+    -fx-border-width: 1;
+    -fx-border-radius: 0 0 7 7;
+    -fx-background-radius: 0 0 7 7;
+}

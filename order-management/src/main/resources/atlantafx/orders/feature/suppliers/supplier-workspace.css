@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: MIT */
+.suppliers-heading { -fx-font-size: 1.75em; -fx-font-weight: bold; }
+.suppliers-subtitle { -fx-text-fill: -color-fg-muted; }
+.suppliers-editor-actions {
+    -fx-padding: 10 0 0;
+    -fx-border-color: -color-border-default transparent transparent transparent;
+}
+.suppliers-error { -fx-text-fill: -color-danger-fg; }
+.suppliers-form-scroll, .suppliers-form-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.suppliers-form-scroll .puls-form { -fx-padding: 3 6 3 0; }
+.supplier-status {
+    -fx-padding: 2 8;
+    -fx-background-radius: 30;
+    -fx-font-weight: bold;
+}
+.supplier-status-active { -fx-background-color: -color-success-subtle; -fx-text-fill: -color-success-fg; }
+.supplier-status-paused { -fx-background-color: -color-bg-subtle; -fx-text-fill: -color-fg-default; }

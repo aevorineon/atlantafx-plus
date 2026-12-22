@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: MIT
+
+/*! @module:scrolling:start */
+@use "../settings/config" as cfg;
+
+///////////////////////////////////////////////////////////////////////////////
+//  ScrollBar                                                                 //
+///////////////////////////////////////////////////////////////////////////////
+
+$scrollbar-thickness: 8px !default;
+$thumb-radius:        cfg.$border-radius !default;
+
+.scroll-bar {
+
+  -fx-background-color: cfg.$scrollbar-color-track;
+  -fx-opacity: cfg.$scrollbar-opacity-inactive;
+
+  >.thumb {
+    -fx-background-color: cfg.$scrollbar-color-thumb;
+    -fx-background-radius: $thumb-radius;
+  }
+
+  >.track {
+    -fx-background-color: transparent;
+    -fx-border-radius: 0;
+  }
+
+  // 隐藏过时的(有理可据的)增减按钮
+  >.increment-button {
+    visibility: hidden;
+    -fx-managed: false;
+
+    >.increment-arrow {
+      -fx-shape: " ";
+      -fx-padding: 0;
+    }
+  }
+
+  >.decrement-button {
+    visibility: hidden;
+    -fx-managed: false;
+
+    >.decrement-arrow {
+      -fx-shape: " ";
+      -fx-padding: 0;
+    }
+  }
+
+  &:horizontal {
+    -fx-pref-height: $scrollbar-thickness;
+
+    >.increment-button {
+      >.increment-arrow {
+        -fx-padding: 4 0 4 0;
+      }
+    }
+  }
+
+  &:vertical {
+    -fx-pref-width: $scrollbar-thickness;
+
+    >.increment-button {
+      >.increment-arrow {
+        // TextArea cannot calculate the thumb size correctly when both scrollbar
+        // 按钮的大小为 0。我们在下键上添加一个小的无形粘贴符
+        // 来解决这个问题。
+        // FIXME: RichTextArea works differently. It adds this (invisible in TextArea, TableView)
+        // 粘接到拇指的宽度。所以,最好在上游固定。
+        -fx-padding: 0 4 0 4;
+      }
+    }
+  }
+
+  &:hover,
+  &:pressed,
+  &:focused {
+    -fx-opacity: 1;
+  }
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//  ScrollPane                                                               //
+///////////////////////////////////////////////////////////////////////////////
+
+// NOTE:边缘到边缘的样式类被删除,因为它现在是默认的.
+//       任何需要带边框的滚动面板的控制,都应该由自己来画.
+.scroll-pane {
+
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+  -fx-padding: 0;
+
+  >.viewport {
+    -fx-background-color: transparent;
+  }
+
+  >.corner {
+    -fx-background-color: cfg.$scrollbar-color-track;
+    -fx-opacity: cfg.$scrollbar-opacity-inactive;
+  }
+
+  &:disabled {
+    >.scroll-bar {
+      -fx-opacity: cfg.$scrollbar-opacity-disabled;
+    }
+  }
+}
+/*! @module:scrolling:end */

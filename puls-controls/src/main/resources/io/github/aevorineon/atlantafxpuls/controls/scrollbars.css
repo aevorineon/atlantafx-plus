@@ -1,0 +1,177 @@
+/* SPDX-License-Identifier: MIT */
+/* 只匹配由 PulsScrollBars 管理的皮肤结构。缩放隐藏不修改滚动逻辑或视口占位。 */
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-always > .scroll-bar,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-always > .scroll-pane > .scroll-bar,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-always > .virtual-flow > .scroll-bar,
+.puls-scroll-host.puls-scroll-single.puls-scroll-always.scroll-bar,
+.puls-scroll-host.puls-scroll-pane.puls-scroll-always > .corner,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-always > .scroll-pane > .corner,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-always > .virtual-flow > .corner {
+    -fx-opacity: 1;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-hidden > .scroll-bar,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-hidden > .scroll-pane > .scroll-bar,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-hidden > .virtual-flow > .scroll-bar,
+.puls-scroll-host.puls-scroll-single.puls-scroll-hidden.scroll-bar,
+.puls-scroll-host.puls-scroll-pane.puls-scroll-hidden > .corner,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-hidden > .scroll-pane > .corner,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-hidden > .virtual-flow > .corner {
+    -fx-opacity: 0;
+    -fx-scale-x: 0;
+    -fx-scale-y: 0;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-hover > .scroll-bar,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-hover > .scroll-pane > .scroll-bar,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-hover > .virtual-flow > .scroll-bar,
+.puls-scroll-host.puls-scroll-single.puls-scroll-hover.scroll-bar,
+.puls-scroll-host.puls-scroll-pane.puls-scroll-hover > .corner,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-hover > .scroll-pane > .corner,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-hover > .virtual-flow > .corner {
+    -fx-opacity: 0;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-hover:hover > .scroll-bar,
+.puls-scroll-host.puls-scroll-pane.puls-scroll-hover:focus-within > .scroll-bar,
+.puls-scroll-host.puls-scroll-pane.puls-scroll-hover > .scroll-bar:pressed,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-hover:hover > .scroll-pane > .scroll-bar,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-hover:focus-within > .scroll-pane > .scroll-bar,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-hover > .scroll-pane > .scroll-bar:pressed,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-hover:hover > .virtual-flow > .scroll-bar,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-hover:focus-within > .virtual-flow > .scroll-bar,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-hover > .virtual-flow > .scroll-bar:pressed,
+.puls-scroll-host.puls-scroll-single.puls-scroll-hover:hover.scroll-bar,
+.puls-scroll-host.puls-scroll-single.puls-scroll-hover:focus-within.scroll-bar,
+.puls-scroll-host.puls-scroll-single.puls-scroll-hover.scroll-bar:pressed {
+    -fx-opacity: 1;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-hover:hover > .corner,
+.puls-scroll-host.puls-scroll-pane.puls-scroll-hover:focus-within > .corner,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-hover:hover > .scroll-pane > .corner,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-hover:focus-within > .scroll-pane > .corner,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-hover:hover > .virtual-flow > .corner,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-hover:focus-within > .virtual-flow > .corner {
+    -fx-opacity: 1;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-pointer > .scroll-bar,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-pointer > .scroll-pane > .scroll-bar,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-pointer > .virtual-flow > .scroll-bar,
+.puls-scroll-host.puls-scroll-single.puls-scroll-pointer.scroll-bar,
+.puls-scroll-host.puls-scroll-pane.puls-scroll-pointer > .corner,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-pointer > .scroll-pane > .corner,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-pointer > .virtual-flow > .corner {
+    -fx-opacity: 0;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-pointer:hover > .scroll-bar,
+.puls-scroll-host.puls-scroll-pane.puls-scroll-pointer:focus-visible > .scroll-bar,
+.puls-scroll-host.puls-scroll-pane.puls-scroll-pointer > .scroll-bar:pressed,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-pointer:hover > .scroll-pane > .scroll-bar,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-pointer:focus-visible > .scroll-pane > .scroll-bar,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-pointer > .scroll-pane > .scroll-bar:pressed,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-pointer:hover > .virtual-flow > .scroll-bar,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-pointer:focus-visible > .virtual-flow > .scroll-bar,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-pointer > .virtual-flow > .scroll-bar:pressed,
+.puls-scroll-host.puls-scroll-single.puls-scroll-pointer:hover.scroll-bar,
+.puls-scroll-host.puls-scroll-single.puls-scroll-pointer:focus-visible.scroll-bar,
+.puls-scroll-host.puls-scroll-single.puls-scroll-pointer.scroll-bar:pressed {
+    -fx-opacity: 1;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-pointer:hover > .corner,
+.puls-scroll-host.puls-scroll-pane.puls-scroll-pointer:focus-visible > .corner,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-pointer:hover > .scroll-pane > .corner,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-pointer:focus-visible > .scroll-pane > .corner,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-pointer:hover > .virtual-flow > .corner,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-pointer:focus-visible > .virtual-flow > .corner {
+    -fx-opacity: 1;
+}
+
+/* 辅助预设采用在明暗表面均稳定的中性色；THEME 不覆盖宿主主题。 */
+
+.puls-scroll-host {
+    -puls-scroll-thumb: #64748b;
+    -puls-scroll-track: rgba(100,116,139,.18);
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-minimal > .scroll-bar,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-minimal > .scroll-pane > .scroll-bar,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-minimal > .virtual-flow > .scroll-bar,
+.puls-scroll-host.puls-scroll-single.puls-scroll-minimal.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-minimal > .scroll-bar:vertical,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-minimal > .scroll-pane > .scroll-bar:vertical,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-minimal > .virtual-flow > .scroll-bar:vertical,
+.puls-scroll-host.puls-scroll-single.puls-scroll-minimal.scroll-bar:vertical {
+    -fx-pref-width: 8px;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-minimal > .scroll-bar:horizontal,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-minimal > .scroll-pane > .scroll-bar:horizontal,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-minimal > .virtual-flow > .scroll-bar:horizontal,
+.puls-scroll-host.puls-scroll-single.puls-scroll-minimal.scroll-bar:horizontal {
+    -fx-pref-height: 8px;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-minimal > .scroll-bar > .thumb,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-minimal > .scroll-pane > .scroll-bar > .thumb,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-minimal > .virtual-flow > .scroll-bar > .thumb,
+.puls-scroll-host.puls-scroll-single.puls-scroll-minimal.scroll-bar > .thumb {
+    -fx-background-color: -puls-scroll-thumb;
+    -fx-background-radius: 99px;
+    -fx-background-insets: 1px;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-comfortable > .scroll-bar,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-comfortable > .scroll-pane > .scroll-bar,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-comfortable > .virtual-flow > .scroll-bar,
+.puls-scroll-host.puls-scroll-single.puls-scroll-comfortable.scroll-bar {
+    -fx-background-color: -puls-scroll-track;
+    -fx-background-radius: 99px;
+    -fx-background-insets: 0;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-comfortable > .scroll-bar:vertical,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-comfortable > .scroll-pane > .scroll-bar:vertical,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-comfortable > .virtual-flow > .scroll-bar:vertical,
+.puls-scroll-host.puls-scroll-single.puls-scroll-comfortable.scroll-bar:vertical {
+    -fx-pref-width: 14px;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-comfortable > .scroll-bar:horizontal,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-comfortable > .scroll-pane > .scroll-bar:horizontal,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-comfortable > .virtual-flow > .scroll-bar:horizontal,
+.puls-scroll-host.puls-scroll-single.puls-scroll-comfortable.scroll-bar:horizontal {
+    -fx-pref-height: 14px;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-comfortable > .scroll-bar > .thumb,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-comfortable > .scroll-pane > .scroll-bar > .thumb,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-comfortable > .virtual-flow > .scroll-bar > .thumb,
+.puls-scroll-host.puls-scroll-single.puls-scroll-comfortable.scroll-bar > .thumb {
+    -fx-background-color: -puls-scroll-thumb;
+    -fx-background-radius: 99px;
+    -fx-background-insets: 2px;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-comfortable > .scroll-bar > .track,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-comfortable > .scroll-pane > .scroll-bar > .track,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-comfortable > .virtual-flow > .scroll-bar > .track,
+.puls-scroll-host.puls-scroll-single.puls-scroll-comfortable.scroll-bar > .track {
+    -fx-background-color: transparent;
+}
+
+.puls-scroll-host.puls-scroll-pane.puls-scroll-minimal > .scroll-bar > .track,
+.puls-scroll-host.puls-scroll-edit.puls-scroll-minimal > .scroll-pane > .scroll-bar > .track,
+.puls-scroll-host.puls-scroll-virtual.puls-scroll-minimal > .virtual-flow > .scroll-bar > .track,
+.puls-scroll-host.puls-scroll-single.puls-scroll-minimal.scroll-bar > .track {
+    -fx-background-color: transparent;
+}
+

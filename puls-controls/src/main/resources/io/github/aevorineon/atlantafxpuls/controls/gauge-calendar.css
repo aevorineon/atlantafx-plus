@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: MIT */
+.puls-gauge, .puls-contrib-heatmap {
+    -fx-background-color: -color-bg-overlay;
+    -fx-border-color: -color-border-default;
+    -fx-border-width: 1px;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-padding: 12 14;
+}
+.puls-gauge:embedded { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0; }
+.puls-gauge-title, .puls-contrib-title { -fx-font-weight: bold; -fx-font-size: 1.12em; -fx-text-fill: -color-fg-default; }
+.puls-gauge-subtitle, .puls-gauge-unit, .puls-gauge-tick-label,
+.puls-contrib-label, .puls-contrib-subtitle { -fx-text-fill: -color-fg-muted; -fx-font-size: .87em; }
+.puls-gauge-value-label { -fx-font-weight: bold; -fx-font-size: 1.63em; -fx-text-fill: -color-fg-default; }
+.puls-gauge-track { -fx-stroke: -color-border-default; }
+.puls-gauge-progress { -fx-stroke: -color-accent-fg; }
+.puls-gauge-neutral-band { -fx-stroke: -color-border-default; -fx-opacity: .9; }
+.puls-gauge-tick-major { -fx-stroke: -color-fg-muted; }
+.puls-gauge-tick-minor { -fx-stroke: -color-border-default; }
+.puls-gauge-needle { -fx-stroke: -color-fg-default; -fx-fill: -color-fg-default; }
+.puls-contrib-total { -fx-text-fill: -color-fg-default; -fx-font-weight: bold; }
+.puls-contrib-scroll, .puls-contrib-scroll > .viewport { -fx-background-color: transparent; -fx-padding: 0; }
+.puls-contrib-legend { -fx-padding: 3 1 0 1; }
+.puls-contrib-cell, .puls-contrib-swatch {
+    -fx-background-color: -puls-contrib-fill;
+    -fx-background-radius: 2px;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-width: 1;
+    -fx-border-color: transparent;
+    -fx-border-radius: 2px;
+    -fx-effect: null;
+}
+.puls-contrib-cell:hover, .puls-contrib-cell:focused { -fx-border-color: -color-fg-muted; }
+.puls-contrib-cell:selected { -fx-border-color: -color-fg-default; }
+.puls-contrib-level-0 { -puls-contrib-fill: -color-bg-subtle; }
+.puls-contrib-level-1 { -puls-contrib-fill: ladder(-color-bg-overlay, #173829 20%, #d3eedb 80%); }
+.puls-contrib-level-2 { -puls-contrib-fill: ladder(-color-bg-overlay, #1b4931 20%, #bce6c8 80%); }
+.puls-contrib-level-3 { -puls-contrib-fill: ladder(-color-bg-overlay, #225a38 20%, #a0dfaf 80%); }
+.puls-contrib-level-4 { -puls-contrib-fill: ladder(-color-bg-overlay, #276b42 20%, #87d59c 80%); }
+.puls-contrib-level-5 { -puls-contrib-fill: ladder(-color-bg-overlay, #2d814b 20%, #71c987 80%); }
+.puls-contrib-level-6 { -puls-contrib-fill: ladder(-color-bg-overlay, #319356 20%, #56bc71 80%); }
+.puls-contrib-level-7 { -puls-contrib-fill: ladder(-color-bg-overlay, #41a766 20%, #3baa60 80%); }
+.puls-contrib-level-8 { -puls-contrib-fill: ladder(-color-bg-overlay, #52bf79 20%, #23924b 80%); }
+.puls-gauge-progress:custom-stroke { -fx-stroke: -color-accent-fg; }

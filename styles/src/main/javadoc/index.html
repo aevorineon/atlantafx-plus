@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>AtlantaFX PLUS 主题资源指南</title>
+<h1>AtlantaFX PLUS 主题资源指南</h1>
+<p><code>atlantafx-styles</code> 是 Sass 资源模块，不提供 Java 类型或方法。
+普通 JAR 中可在 <code>atlantafx/styles/</code> 找到 Sass 源文件。</p>
+<h2>使用预编译主题</h2>
+<p>JavaFX 应用使用 <code>atlantafx-base</code> 包含的预编译 CSS/BSS 和主题类，
+不需要 Sass 编译器。让应用在 JavaFX 线程上应用主题：</p>
+<pre><code>Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());</code></pre>
+<p><code>PrimerLight</code> 位于 <code>atlantafx.base.theme</code> 包。
+使用 PLUS 控件的应用可按需要同时安装 PLUS 场景样式。</p>
+<h2>维护 Sass 源码</h2>
+<p>从同版本源码树的根目录执行 <code>mvn -pl styles -Pregenerate-css generate-resources</code>
+可更新 <code>styles/dist</code> 中的 CSS。这是显式维护命令，日常构建与中央仓库发布不用执行。</p>
+<p>项目源码中 <code>docs-zh/site/index.html</code> 为完整离线文档。</p>
+</html>

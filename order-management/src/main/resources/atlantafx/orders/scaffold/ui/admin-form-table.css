@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: MIT */
+.table-view.admin-table-boundary {
+    -fx-background-color: -color-bg-default;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-border-default;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 1;
+}
+.table-view.admin-table-boundary:focused {
+    -fx-border-color: -color-accent-emphasis;
+}
+.table-view.admin-table-boundary > .column-header-background {
+    -fx-background-radius: 5 5 0 0;
+}
+.table-view.admin-table-boundary > .virtual-flow > .corner {
+    -fx-background-radius: 0 0 5 0;
+}
+.admin-query-empty {
+    -fx-padding: 12;
+}
+.admin-query-empty-title, .admin-form-section-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.05em;
+}
+.admin-query-muted {
+    -fx-text-fill: -color-fg-muted;
+}
+.admin-form-section {
+    -fx-padding: 12 16 14;
+    -fx-background-color: -color-bg-default;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}

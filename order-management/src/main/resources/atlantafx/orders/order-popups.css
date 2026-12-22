@@ -1,0 +1,116 @@
+/* SPDX-License-Identifier: MIT */
+/* 工作台弹层：外框只有一层，浅分隔线区分标题、内容与操作区。 */
+.commerce-dialog, .orders-modal-card, .context-menu, .combo-box-popup > .list-view,
+.popover, .tooltip {
+    -orders-popup-frame: ladder(-color-bg-overlay, #667381 0%, #667381 46%, #aab3bf 50%, #aab3bf 100%);
+}
+.commerce-dialog, .orders-modal-card {
+    -orders-popup-divider: ladder(-color-bg-overlay, #475366 0%, #475366 46%, #d8e0e8 50%, #d8e0e8 100%);
+    -orders-popup-strip: ladder(-color-bg-overlay, derive(-color-bg-overlay, 10%) 0%,
+        derive(-color-bg-overlay, 10%) 46%, derive(-color-bg-overlay, -4%) 50%, derive(-color-bg-overlay, -4%) 100%);
+    -fx-background-color: -color-bg-overlay;
+    -fx-background-insets: 0;
+    -fx-border-color: -orders-popup-frame;
+    -fx-border-width: 1;
+    -fx-padding: 0;
+}
+.commerce-dialog-rounded {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+.commerce-dialog > .commerce-dialog-heading,
+.orders-modal-card .admin-dialog-heading {
+    -fx-background-color: -orders-popup-strip;
+    -fx-background-insets: 0;
+    -fx-border-color: -orders-popup-divider;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10 14 10 18;
+}
+.commerce-dialog-rounded > .commerce-dialog-heading,
+.orders-modal-card .admin-dialog-heading { -fx-background-radius: 9 9 0 0; }
+.admin-dialog-title { -fx-font-size: 1.12em; -fx-font-weight: bold; -fx-text-fill: -color-fg-default; }
+.commerce-dialog > .button-bar {
+    -fx-background-color: -orders-popup-strip;
+    -fx-background-insets: 0;
+    -fx-border-color: -orders-popup-divider;
+    -fx-border-width: 1 0 0 0;
+}
+.commerce-dialog-rounded > .button-bar { -fx-background-radius: 0 0 9 9; }
+.commerce-dialog > .button-bar > .container { -fx-padding: 10 16 11 16; }
+/* 正文和其滚动视口只是布局层，不借用内容控件的第二重背景/边框。 */
+.commerce-dialog-body, .orders-modal-card .admin-dialog-body {
+    -fx-padding: 16 18 18 18;
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+.order-dialog-scroll, .order-dialog-scroll > .viewport {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+}
+.order-dialog-scroll > .corner { -fx-background-color: transparent; }
+.commerce-dialog .commerce-detail-section {
+    -fx-padding: 10 12 12 12;
+    -fx-border-width: 1;
+    -fx-border-color: -orders-popup-divider;
+    -fx-border-radius: 7;
+    -fx-background-color: -color-bg-overlay;
+    -fx-background-radius: 7;
+}
+.commerce-dialog .commerce-detail-heading { -fx-font-weight: bold; -fx-text-fill: -color-fg-default; }
+.commerce-dialog .commerce-detail-note {
+    -fx-padding: 9 2 0 2;
+    -fx-border-color: -orders-popup-divider;
+    -fx-border-width: 1 0 0 0;
+}
+.orders-dialog-scrim { -fx-background-color: rgba(0, 0, 0, .47); }
+.orders-modal.modal-pane { -color-modal-pane-overlay: rgba(0, 0, 0, .48); }
+.orders-modal-card {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+.orders-modal-card .orders-modal-actions {
+    -fx-background-color: -orders-popup-strip;
+    -fx-background-radius: 0 0 9 9;
+    -fx-border-color: -orders-popup-divider;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 10 16 11 16;
+}
+
+/* 浮动菜单保留各控件皮肤和选中状态，只提升弹层边缘与背景的辨识度。 */
+.context-menu, .combo-box-popup > .list-view {
+    -fx-background-color: -orders-popup-frame, -color-bg-overlay;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 7, 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, .17), 10, 0, 0, 3);
+}
+.combo-box-popup > .list-view .list-cell {
+    -fx-background-color: transparent;
+}
+.combo-box-popup > .list-view .list-cell:filled:hover {
+    -fx-background-color: -color-neutral-subtle;
+}
+.combo-box-popup > .list-view .list-cell:filled:selected,
+.combo-box-popup > .list-view .list-cell:filled:selected:hover {
+    -fx-background-color: -color-accent-muted;
+    -fx-text-fill: -color-fg-default;
+}
+.popover {
+    -fx-background-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, .16), 10, 0, 0, 3);
+}
+.popover > .border {
+    -fx-stroke: -orders-popup-frame;
+    -fx-stroke-width: 1;
+    -fx-fill: -color-bg-overlay;
+}
+.tooltip {
+    -fx-background-color: -color-bg-overlay;
+    -fx-border-color: -orders-popup-frame;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-text-fill: -color-fg-default;
+}

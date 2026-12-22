@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: MIT */
+.ap-border-frame{-fx-padding:14px;-fx-border-width:1px;-fx-border-radius:8px;-fx-border-color:-color-border-default;}
+.ap-border-horizontal,.ap-border-vertical{-fx-border-color:-color-border-default;}
+.ap-border-horizontal{-fx-min-width:16px;-fx-pref-width:16px;-fx-max-height:1px;-fx-min-height:1px;-fx-border-width:1px 0 0 0;}
+.ap-border-vertical{-fx-min-width:1px;-fx-max-width:1px;-fx-min-height:18px;-fx-pref-height:18px;-fx-border-width:0 0 0 1px;}
+.ap-border-horizontal.ap-border-dashed{-fx-border-style:dashed none none none;}.ap-border-horizontal.ap-border-dotted{-fx-border-style:dotted none none none;}
+.ap-border-vertical.ap-border-dashed{-fx-border-style:none none none dashed;}.ap-border-vertical.ap-border-dotted{-fx-border-style:none none none dotted;}
+.ap-border-frame.ap-border-dashed{-fx-border-style:dashed;}.ap-border-frame.ap-border-dotted{-fx-border-style:dotted;}
+.ap-border-caption,.ap-step-description{-fx-text-fill:-color-fg-muted;}
+/* 步骤标记和连接线构成一个流程，不使用互不相连的卡片。 */
+.ap-steps { -fx-padding: 4 0 2 0; }
+.ap-steps .ap-step-row { -fx-padding: 0; -fx-border-width: 0; -fx-background-color: transparent; }
+.ap-step-title { -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: -color-fg-muted; }
+.ap-step-description { -fx-font-size: 12px; }
+.ap-step-vertical-row .ap-step-words { -fx-padding: 4 0 16 0; }
+.ap-step-marker {
+    -fx-background-color: -color-bg-default; -fx-background-radius: 18;
+    -fx-border-color: -color-border-default; -fx-border-width: 2; -fx-border-radius: 18;
+    -fx-alignment: center; -fx-min-width: 27; -fx-pref-width: 27; -fx-min-height: 27; -fx-pref-height: 27;
+    -fx-text-fill: -color-fg-muted; -fx-font-weight: bold; -fx-font-size: 12px;
+}
+.ap-step-row:active .ap-step-marker { -fx-border-color: -color-accent-emphasis; -fx-text-fill: -color-accent-fg; }
+.ap-step-row:active .ap-step-title { -fx-text-fill: -color-fg-default; }
+.ap-step-row:done .ap-step-marker { -fx-text-fill: -color-success-fg; -fx-border-color: -color-success-emphasis; }
+.ap-step-row:done .ap-step-title { -fx-text-fill: -color-success-fg; }
+.ap-step-row:failed .ap-step-marker { -fx-text-fill: -color-danger-fg; -fx-border-color: -color-danger-emphasis; }
+.ap-step-row:failed .ap-step-title { -fx-text-fill: -color-danger-fg; }
+.ap-step-marker-glyph { -fx-fill: -color-fg-muted; }
+.ap-step-row:active .ap-step-marker-glyph { -fx-fill: -color-accent-fg; }
+.ap-step-row:done .ap-step-marker-glyph { -fx-fill: -color-success-fg; }
+.ap-step-row:failed .ap-step-marker-glyph { -fx-fill: -color-danger-fg; }
+.ap-step-marker .text { -fx-fill: -fx-text-fill; }
+.ap-step-track { -fx-background-color: -color-border-default; }
+.ap-step-track:done { -fx-background-color: -color-success-emphasis; }
+.ap-step-track-horizontal { -fx-min-height: 2; -fx-pref-height: 2; -fx-max-height: 2; }
+.ap-step-track-vertical { -fx-min-width: 2; -fx-pref-width: 2; -fx-max-width: 2; -fx-min-height: 8; }
+.ap-steps:simple { -fx-padding: 8 10; -fx-background-color: -color-bg-subtle; -fx-background-radius: 7; }
+.ap-steps:simple .ap-step-marker { -fx-min-width: 20; -fx-pref-width: 20; -fx-min-height: 20; -fx-pref-height: 20; -fx-border-width: 1; }
+.ap-steps:simple .ap-step-title { -fx-font-size: 12px; }
+.ap-steps .ap-step-next { -fx-text-fill: -color-fg-muted; -fx-font-size: 18px; -fx-padding: 0 2; }
+
+.ap-anchored-card{-fx-padding:15px;-fx-background-color:-color-bg-default;-fx-background-radius:10px;-fx-border-radius:10px;-fx-border-color:-color-border-default;}
+.ap-tour-highlightable:ap-tour-target{-fx-border-width:2px;-fx-border-radius:6px;-fx-border-color:-color-accent-emphasis;}
+.ap-image-view{-fx-padding:1px;-fx-background-color:-color-bg-default;-fx-background-radius:10px;-fx-border-color:-color-border-default;-fx-border-radius:10px;}
+.ap-image-view:focused{-fx-border-color:-color-accent-emphasis;}.ap-image-viewport{-fx-background-color:-color-bg-subtle;-fx-background-radius:9px 9px 0 0;}.ap-image-commands{-fx-padding:8px;}
+
+/* 浮动工具和图像画布独立，只有画布变换图像。 */
+.ap-image-overlay { -fx-background-color: rgba(130, 130, 130, 0.05); }
+.ap-image-overlay-viewer, .ap-image-overlay-viewer .ap-image-viewport {
+    -fx-background-color:transparent; -fx-border-width:0; -fx-padding:0;
+}
+.ap-image-floating-tools {
+    -fx-padding:5 9; -fx-background-color:rgba(16,21,30,.83); -fx-background-radius:24;
+    -fx-border-color:rgba(237,244,255,.24); -fx-border-radius:24;
+}
+.ap-image-floating-tools .ap-image-floating-button {
+    -fx-min-width:32; -fx-pref-width:32; -fx-max-width:32;
+    -fx-min-height:32; -fx-pref-height:32; -fx-max-height:32;
+    -fx-padding:0; -fx-background-color:transparent; -fx-border-width:1; -fx-border-color:transparent;
+    -fx-background-radius:20; -fx-border-radius:20;
+}
+.ap-image-floating-tools .ap-image-floating-button:hover,
+.ap-image-floating-tools .ap-image-floating-button:focused {
+    -fx-background-color:rgba(237,244,255,.14); -fx-border-color:rgba(237,244,255,.35);
+}
+.ap-image-floating-tools .ap-image-close-action:hover { -fx-background-color:rgba(255,173,186,.28); }
+.ap-image-floating-tools .ap-image-floating-button:disabled { -fx-opacity:.43; }
+.ap-image-floating-status { -fx-font-size:12; -fx-text-fill:#f0f5ff; -fx-min-width:80; -fx-alignment:center; }
+.ap-image-empty-status {
+    -fx-text-fill:#f0f5ff; -fx-background-color:rgba(16,21,30,.83);
+    -fx-background-radius:14; -fx-padding:7 12;
+}
+.ap-image-icon {
+    -fx-fill:transparent; -fx-stroke:#f0f5ff; -fx-stroke-width:1.5;
+    -fx-stroke-line-cap:round; -fx-stroke-line-join:round;
+}
+.ap-pointer-card { -fx-background-color: transparent; }
+.ap-pointer-fill { -fx-fill: -color-bg-default; }
+.ap-pointer-edge { -fx-fill: transparent; -fx-stroke: -color-border-default; -fx-stroke-width: 1px; }

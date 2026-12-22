@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: MIT
+
+@use "sass:list";
+@use "sass:map";
+
+$profile: null !default;
+
+// 只配置六套扩展主题。顺序：基础圆角、标准数据行高、步骤行最低高度、边框卡片阴影。
+$profiles: (
+  "clear-day":      (8px, 31px, 48px, none),
+  "focus-oasis":   (11px, 35px, 54px, dropshadow(gaussian, rgba(22, 80, 53, 0.13), 10, 0.08, 0, 3)),
+  "amber-review":   (5px, 33px, 50px, dropshadow(gaussian, rgba(123, 73, 20, 0.18), 7, 0.08, 0, 3)),
+  "midnight-blue":  (7px, 36px, 56px, dropshadow(gaussian, rgba(3, 10, 28, 0.54), 13, 0.12, 0, 5)),
+  "graphite-night": (3px, 29px, 46px, dropshadow(gaussian, rgba(0, 0, 0, 0.48), 5, 0.10, 0, 2)),
+  "mist-blue":     (14px, 38px, 58px, dropshadow(gaussian, rgba(60, 91, 158, 0.18), 14, 0.08, 0, 5))
+);
+@if not map.has-key($profiles, $profile) {
+  @error "未知的控件几何配置：#{$profile}";
+}
+
+$spec: map.get($profiles, $profile);
+$radius: list.nth($spec, 1);
+$row-height: list.nth($spec, 2);
+$step-min-height: list.nth($spec, 3);
+$frame-shadow: list.nth($spec, 4);
+
+// 仅补充扩展控件未在自身样式里声明的属性。标准步骤以最低高度为准，
+// 不设最大高度；说明换行、自定义大图标或大字号都可以自然撑开。简洁模式保留内容高度。
+@mixin puls-controls() {
+  /*! @module:scaffold-puls:start */
+
+  .ap-steps .ap-step-row {
+    -fx-min-height: $step-min-height;
+  }
+
+  .ap-steps:simple .ap-step-row {
+    -fx-min-height: -1px;
+  }
+
+  @if $frame-shadow != none {
+    .ap-border-frame {
+      -fx-effect: $frame-shadow;
+    }
+  }
+
+  /*! @module:scaffold-puls:end */
+}

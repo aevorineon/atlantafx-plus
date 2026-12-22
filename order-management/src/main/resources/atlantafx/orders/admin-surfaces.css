@@ -1,0 +1,34 @@
+/* SPDX-License-Identifier: MIT */
+/* 从已选择的 AtlantaFX 主题继承色板；同一页面不增加额外的外壳。 */
+.admin-page, .admin-page-heading, .admin-page-footer, .admin-panel, .admin-toolbar {
+    -admin-line: -color-border-default;
+    -admin-fill: -color-bg-default;
+}
+.admin-page { -fx-padding: 24; }
+.admin-page:admin-narrow { -fx-padding: 18; }
+.admin-page-heading { -fx-padding: 20 24 12; }
+.admin-page-heading:admin-narrow { -fx-padding: 17 18 10; }
+.admin-page-footer {
+    -fx-padding: 11 24;
+    -fx-border-color: -admin-line transparent transparent transparent;
+    -fx-background-color: -admin-fill;
+}
+.admin-page-footer:admin-narrow { -fx-padding: 9 18; }
+.admin-panel {
+    -fx-padding: 14 16;
+    -fx-border-color: -admin-line;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-insets: 1;
+    -fx-background-radius: 7;
+}
+.admin-toolbar { -fx-padding: 0; }
+.admin-page-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+.admin-page-scroll > .viewport { -fx-background-color: transparent; }

@@ -1,0 +1,59 @@
+name: 发布中文文档到 GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs-zh/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 生成并验证中文文档
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 生成并检查文档
+        run: |
+          python3 docs-zh/build.py
+          python3 docs-zh/build.py --check
+          python3 docs-zh/check-illustrations.py
+          python3 docs-zh/check-public.py
+          test -f docs-zh/site/index.html
+          test -z "$(find docs-zh/site -type l -print -quit)"
+      - name: 仅上传生成的网站
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs-zh/site
+
+  deploy:
+    name: 部署到 GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 发布中文文档
+        id: deployment
+        uses: actions/deploy-pages@v4

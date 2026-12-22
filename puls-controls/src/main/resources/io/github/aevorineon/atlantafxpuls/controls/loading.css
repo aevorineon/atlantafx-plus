@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: MIT */
+.ap-loading-mask .ap-loading-scrim {
+    -fx-background-color: ladder(-color-bg-default, rgba(11, 16, 28, 0.76) 45%, rgba(255, 255, 255, 0.76) 55%);
+}
+.ap-loading-mask .ap-loading-card {
+    /* 仅有遮罩和进度内容，不拿不透明卡片遮挡原页面。 */
+    -fx-padding: 8px;
+}
+.ap-loading-mask .ap-loading-text {
+    -fx-text-fill: -color-fg-default;
+    -fx-font-weight: bold;
+}
+.ap-loading-mask .ap-loading-cancel {
+    -fx-padding: 7px 13px;
+    -fx-text-fill: -color-fg-default;
+    -fx-background-color: -color-bg-overlay;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1.5px;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 8px;
+}
+.ap-loading-mask .ap-loading-cancel:hover {
+    -fx-background-color: -color-bg-subtle;
+    -fx-border-color: -color-accent-fg;
+}
+.ap-loading-mask .ap-loading-cancel:pressed {
+    -fx-background-color: -color-accent-muted;
+}
+.ap-loading-mask .ap-loading-cancel:focused {
+    -fx-border-color: -color-accent-fg;
+}

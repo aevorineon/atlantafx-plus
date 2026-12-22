@@ -1,0 +1,88 @@
+name: GitHub Release 草稿
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: '填写已存在的版本标签，如 v3.0.0'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 构建（${{ matrix.os }}）
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: 检出标签源码
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ format('refs/tags/{0}', inputs.tag_name || github.ref_name) }}
+          persist-credentials: false
+
+      - name: 配置 Java
+        uses: ./.github/actions/prepare-java
+
+      - name: 构建并测试（Linux）
+        if: runner.os == 'Linux'
+        run: xvfb-run -a mvn -B -ntp -Pupstream-extras clean install
+
+      - name: 构建并测试（Windows）
+        if: runner.os == 'Windows'
+        run: mvn -B -ntp -Pupstream-extras clean install
+
+      - name: 保存 Sampler
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.os }}
+          path: sampler/target/release/*
+          if-no-files-found: error
+
+      - name: 保存主题与 Scene Builder 插件
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: resources
+          path: |
+            styles/target/*-themes.zip
+            scene-builder/target/release/*.jar
+          if-no-files-found: error
+
+  release:
+    name: 创建 GitHub Release 草稿
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 取回构建产物
+        uses: actions/download-artifact@v4
+
+      - name: 创建草稿
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          tag_name: ${{ inputs.tag_name || github.ref_name }}
+          fail_on_unmatched_files: true
+          files: |
+            dist-ubuntu-latest/*
+            dist-windows-latest/*
+            resources/styles/target/*-themes.zip
+            resources/scene-builder/target/release/*.jar
+          body: |
+            ## AtlantaFX PLUS ${{ inputs.tag_name || github.ref_name }}
+
+            JavaFX 桌面主题、PLUS 扩展控件和开发脚手架。此 GitHub Release 附带 Sampler、主题压缩包和 Scene Builder 插件。
+
+            - [版本说明](https://github.com/${{ github.repository }}/blob/${{ inputs.tag_name || github.ref_name }}/docs-zh/guide/reference/release-notes.md)
+            - [中文文档](https://github.com/${{ github.repository }}/blob/${{ inputs.tag_name || github.ref_name }}/docs-zh/guide/index.md)
+            - [源码启动](https://github.com/${{ github.repository }}/blob/${{ inputs.tag_name || github.ref_name }}/docs-zh/guide/start/install.md)

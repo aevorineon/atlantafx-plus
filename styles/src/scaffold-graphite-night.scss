@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: MIT
+
+@use "scaffold/palettes";
+@use "scaffold/native" with ($palette: palettes.$graphite-night, $profile: "graphite-night");

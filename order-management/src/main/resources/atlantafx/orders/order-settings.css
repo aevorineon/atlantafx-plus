@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: MIT */
+.orders-personal-page { -fx-background-color: -color-bg-default; }
+.admin-page.orders-profile-body { -fx-padding: 3 24 24; }
+.admin-page.orders-profile-body:admin-narrow { -fx-padding: 3 18 18; }
+.orders-profile-scroll, .orders-profile-scroll > .viewport { -fx-background-color: -color-bg-default; }
+.orders-profile-scroll { -fx-border-color: transparent; -fx-padding: 0; }
+.orders-profile-preview { -fx-background-color: -color-bg-subtle; -fx-background-radius: 6; -fx-padding: 9 12; }
+.orders-profile-popover { -fx-padding: 12 14; }
+.orders-settings-status { -fx-text-fill: -color-fg-muted; }
+.orders-settings-status:invalid { -fx-text-fill: -color-danger-fg; }
+.orders-personal-page .custom-text-field:invalid { -fx-border-color: -color-danger-emphasis; -fx-border-radius: 5; }
+.orders-profile-preview > .puls-avatar { -fx-border-color: -color-border-default; -fx-border-radius: 999; -fx-border-width: 1; }

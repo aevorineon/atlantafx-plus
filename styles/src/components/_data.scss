@@ -1,0 +1,644 @@
+// SPDX-License-Identifier: MIT
+
+/*! @module:data:start */
+@use "../settings/config" as cfg;
+@use "../settings/icons";
+
+$color-cell-bg:                  -color-bg-default !default;
+$color-cell-fg:                  -color-fg-default !default;
+$color-cell-bg-selected:         if(cfg.$darkMode, -color-base-6, -color-base-1) !default;
+$color-cell-fg-selected:         -color-fg-default !default;
+$color-cell-bg-selected-focused: $color-cell-bg-selected !default;
+$color-cell-fg-selected-focused: $color-cell-fg-selected !default;
+$color-cell-bg-odd:              -color-bg-subtle      !default;
+$color-cell-border:              -color-border-default !default;
+$color-disclosure:               -color-fg-muted       !default;
+
+$color-header-bg: -color-bg-subtle  !default;
+$color-header-fg: -color-fg-default !default;
+
+$color-resize-line:  -color-accent-emphasis !default;
+$color-drag-header:  -color-accent-muted    !default;
+$color-drag-overlay: -color-accent-muted    !default;
+
+// 警告:在“它们” 中设置页眉大小有时会打破边框
+$header-size-normal: 40px !default;
+$header-size-dense: 34px  !default;
+
+$cell-size-normal: 3em   !default;
+$cell-size-dense:  2em   !default;
+$cell-padding-x:   0.5em !default;
+
+// .tree-cell doesn't support -fx-cell-size,
+// 其高度应通过垂直垫起设置
+$tree-cell-padding-x:        0.5em  !default;
+$tree-cell-padding-y-normal: 0.5em  !default;
+$tree-cell-padding-y-dense:  0.25em !default;
+
+// 这个变量用于“ -fx-indent ” 操纵。 理想的情况是,每个子孙都披露
+// 节点应该与其祖先的文本( 图形) 起始位置相匹配。例如 :
+//
+// > ⬛ foo
+//   > ⬛ bar
+//     > ⬛ baz
+//
+// Sadly, JavaFX doesn't do this programmatically and with CSS it's not possible
+// 以定义通用缩进大小,该大小与任何披露都看似完美
+// 图标或单元格图形图标,因为任何图标都有自己的边距,或者您可能没有
+// 使用图标。
+//
+// 如果您觉得您的树格内容不匹配,请玩
+// '-fx-indent'并离开'.tree-cell' 活起.
+$tree-cell-indent: 1.2em !default; // 默认 JavaFX 值为 18px
+
+@mixin _base() {
+
+  -color-cell-bg: $color-cell-bg;
+  -color-cell-fg: $color-cell-fg;
+  -color-cell-bg-selected: $color-cell-bg-selected;
+  -color-cell-fg-selected: $color-cell-fg-selected;
+  -color-cell-bg-selected-focused: $color-cell-bg-selected-focused;
+  -color-cell-fg-selected-focused: $color-cell-fg-selected-focused;
+  -color-cell-bg-odd: $color-cell-bg-odd;
+  -color-cell-border: $color-cell-border;
+  -color-disclosure:  $color-disclosure;
+
+  -fx-border-color: -color-cell-border;
+  -fx-border-width: cfg.$border-width;
+  -fx-border-radius: 0;
+
+  >.virtual-flow {
+    >.corner {
+      -fx-background-color: -color-cell-border;
+      -fx-opacity: cfg.$opacity-disabled;
+    }
+
+    // 除控制边界外,对所有边界适用不透明
+    &:disabled {
+      -fx-opacity: cfg.$opacity-disabled;
+    }
+  }
+
+  // #tweak/edge-to-edge
+  &.edge-to-edge {
+    -fx-border-width: 0;
+  }
+}
+
+// 行选择 (cellSelectionEnabled = false)
+.list-view>.virtual-flow>.clipped-container>.sheet>.list-cell:filled:selected,
+.tree-view>.virtual-flow>.clipped-container>.sheet>.tree-cell:filled:selected,
+.table-view>.virtual-flow>.clipped-container>.sheet>.table-row-cell:filled:selected,
+.tree-table-view>.virtual-flow>.clipped-container>.sheet>.tree-table-row-cell:filled:selected {
+  -color-cell-fg: -color-cell-fg-selected;
+  -fx-background-color: -color-cell-border, -color-cell-bg-selected;
+}
+.list-view:focused>.virtual-flow>.clipped-container>.sheet>.list-cell:filled:selected,
+.tree-view:focused>.virtual-flow>.clipped-container>.sheet>.tree-cell:filled:selected,
+.table-view:focused>.virtual-flow>.clipped-container>.sheet>.table-row-cell:filled:selected,
+.tree-table-view:focused>.virtual-flow>.clipped-container>.sheet>.tree-table-row-cell:filled:selected {
+  -color-cell-fg: -color-cell-fg-selected-focused;
+  -fx-background-color: -color-cell-border, -color-cell-bg-selected-focused;
+}
+
+// 单个单元格选择 (cellSelectionEnabled = true)
+.table-view>.virtual-flow>.clipped-container>.sheet>.table-row-cell .table-cell:selected,
+.tree-table-view>.virtual-flow>.clipped-container>.sheet>.tree-table-row-cell .tree-table-cell:selected {
+  -fx-background-color: -color-cell-border, -color-cell-bg-selected;
+  // 显示下.表-行-单元格边框的比值,
+  -fx-background-insets: 0, 0 0 1 0;
+}
+.table-view:focused>.virtual-flow>.clipped-container>.sheet>.table-row-cell .table-cell:selected,
+.tree-table-view:focused>.virtual-flow>.clipped-container>.sheet>.tree-table-row-cell .tree-table-cell:selected {
+  -fx-background-color: -color-cell-border, -color-cell-bg-selected-focused;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//  自定义 CSS 用于直接放在单元格内的控制 //
+///////////////////////////////////////////////////////////////////////////////
+
+// 嵌入式控制器应该没有背景或边界
+.cell {
+
+  // NOTE:
+  // .tree-cell中的控件_有图形_ 将被包裹成额外的
+  // 不使用 hgrow 并显示弹出后调整其宽度的容器。
+  // It looks rather ugly, but there's nothing could be fixed with CSS.
+  // 这也是为什么我们不在这里使用儿童梳理器的原因.
+  // #javafx-bug
+
+  .text-input {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0;
+  }
+
+  .check-box {
+    -fx-padding: 0 cfg.$graphic-gap 0 0;
+  }
+
+  .choice-box {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0 cfg.$padding-x 0 0;
+    -fx-alignment: CENTER_LEFT;
+    -fx-content-display: LEFT;
+  }
+
+  .combo-box {
+    -fx-background-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+    -fx-content-display: LEFT;
+    -fx-background-radius: 0;
+
+    // must be more specific than ".list-view .list-cell" selector (see below)
+    .cell.list-cell {
+      -fx-background-color: transparent;
+      -fx-padding: 0;
+      -fx-background-insets: 0;
+      -fx-background-radius: 0;
+    }
+  }
+}
+
+// The styles for focused editable cells. For now only TextFieldTableCell is supported,
+// 因为其它所有可编辑的单元格都被窃听. . #javafx-bug
+// - ChoiceBoxTableCell -不支持: 焦点 - 内部
+// - ComboBoxTableCell - 不一致地激活 : 重心 - 弹出后内置( 几乎无用)
+// - TextFieldListCell -当TextField不处于可编辑状态时,激活:焦点-在内部(与焦点相同,几乎无用)
+// . . . 更进一步地懒于检查,一般所有可编辑的单元格都是对bug的汇编.
+.table-view>.virtual-flow>.clipped-container>.sheet>.table-row-cell .text-field-table-cell:focus-within {
+  -fx-background-insets: 0, 1, 2;
+  -fx-background-color: -color-bg-default, -color-accent-emphasis, -color-bg-default;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//  ListView                                                                 //
+///////////////////////////////////////////////////////////////////////////////
+
+.list-view {
+
+  @include _base();
+
+  .list-cell {
+    -fx-background-color: -color-cell-bg;
+    -fx-text-fill: -color-cell-fg;
+    -fx-padding: 0 $cell-padding-x 0 $cell-padding-x;
+    -fx-cell-size: $cell-size-normal;
+
+    // 没有":第一"或"最后"的细胞伪类,
+    // 所以我们不能避免双边的底部
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: transparent;
+  }
+
+  &.bordered {
+    .list-cell {
+      -fx-border-color: -color-cell-border;
+
+      &:empty {
+        -fx-border-color: transparent;
+      }
+    }
+  }
+
+  &.dense {
+    .list-cell {
+      -fx-cell-size: $cell-size-dense;
+    }
+  }
+
+  &.striped {
+    .list-cell {
+      -fx-border-width: 0;
+    }
+
+    .list-cell:filled:odd {
+      -fx-background-color: -color-cell-bg-odd;
+    }
+  }
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//  TableView                                                                //
+///////////////////////////////////////////////////////////////////////////////
+
+@mixin _generic-table {
+
+  @include _base();
+
+  -color-header-bg: $color-header-bg;
+  -color-header-fg: $color-header-fg;
+
+  &.bordered {
+    >.column-header-background {
+      .column-header {
+        -fx-background-color: -color-cell-border, -color-header-bg;
+        -fx-background-insets: 0, 0 1 0 0;
+      }
+    }
+  }
+
+  // the column header row is made up of a number of .column-header, one for each TableColumn
+  >.column-header-background {
+
+    -fx-background-color: -color-cell-border, -color-header-bg;
+    -fx-background-insets: 0, 0 0 1 0;
+
+    // 还有
+    // .nested-column-header { }
+
+    // 柱头可以被嵌入,所以这里没有儿童梳理器
+    .column-header {
+      -fx-background-color: transparent;
+      -fx-background-insets: 0;
+      -fx-size: $header-size-normal;
+      -fx-padding: 0;
+      -fx-font-weight: bold;
+      -fx-border-color: -color-cell-border;
+      -fx-border-width: 0 1 1 0;
+
+      // 列标题中的任何标签,包括标题和排序标签
+      .label {
+        -fx-text-fill: -color-header-fg;
+        -fx-alignment: CENTER_LEFT;
+        -fx-padding: 0 $cell-padding-x 0 $cell-padding-x;
+      }
+
+      // 排序容器
+      GridPane {
+        -fx-padding: 0 4px 0 0;
+      }
+
+      // 列排序箭头
+      .arrow {
+        -fx-background-color: -color-header-fg;
+        -fx-padding: 3px 4px 3px 4px;
+        -fx-shape: "M 0 0 h 7 l -3.5 4 z";
+      }
+
+      // 点用于表示最多3个多排序列
+      .sort-order-dots-container {
+        -fx-padding: 2px 0 2px 0;
+
+        >.sort-order-dot {
+          -fx-background-color: -color-header-fg;
+          -fx-padding: 0.115em;
+          -fx-background-radius: 0.115em;
+        }
+      }
+
+      // 数字用来表示3个以上的多排序列
+      .sort-order {
+        -fx-padding: 0 0 0 2px;
+      }
+    }
+
+    // .填充区域从最右侧的一栏延伸至表格视图的边缘
+    >.filler {
+      -fx-background-color: transparent;
+      -fx-border-color: -color-cell-border;
+      -fx-border-width: 0 0 1 0;
+    }
+
+    // 表格菜单按钮
+    >.show-hide-columns-button {
+      -fx-border-color: -color-cell-border;
+      -fx-border-width: 0 0 1 0;
+      -fx-cursor: hand;
+
+      // NOTE:
+      // 如果要增加右比值,请考虑
+      // E.g. 垫子、透明套件或边框
+      // aren't working. Just be sure you have enough time to tackle this problem.
+
+      >.show-hide-column-image {
+        -fx-background-color: -color-header-fg;
+        @include icons.get("more-vert", true);
+        -fx-padding: 0.4em 0.115em 0.4em 0.115em;
+      }
+    }
+  }
+
+  // 当用户试图调整一列大小时,会显示栏-调整行
+  .column-resize-line {
+    -fx-background-color: $color-resize-line;
+    -fx-padding: 0 1 0 1;
+  }
+
+  // 当一列被拖放到不同的位置时,有一个区域
+  // ,然后沿着列头区域来显示将降出列的位置
+  .column-drag-header {
+    // -color-accent-muted must be RGBA color for this to work, because
+    // 将不透明性应用到整个窗格,使标签文本无法读取
+    -fx-background-color: $color-drag-header;
+  }
+
+  // 半透明覆盖以显示当前移动的列
+  .column-overlay {
+    -fx-background-color: $color-drag-overlay;
+  }
+
+  // 当表格无行和/或无列时显示此值
+  .placeholder>.label {
+    -fx-font-size: cfg.$font-title-4;
+  }
+}
+
+.table-view {
+
+  @include _generic-table();
+
+  &.bordered {
+    .table-row-cell>.table-cell {
+      -fx-border-color: transparent -color-cell-border transparent transparent;
+
+      &:empty {
+        -fx-border-color: transparent;
+      }
+    }
+  }
+
+  &.dense {
+    >.column-header-background {
+      .column-header {
+        -fx-size: $header-size-dense;
+      }
+    }
+
+    .table-row-cell {
+      -fx-cell-size: $cell-size-dense;
+    }
+  }
+
+
+  &.striped {
+    .table-row-cell {
+      -fx-background-insets: 0;
+    }
+
+    &.bordered {
+      .table-row-cell {
+        -fx-background-insets: 0, 0 0 1 0;
+      }
+    }
+
+    .table-row-cell:filled:odd {
+      -fx-background-color: -color-cell-border, -color-cell-bg-odd;
+    }
+  }
+
+  // Add support for NO_HEADER tweak in tables
+  &.no-header {
+    >.column-header-background {
+      -fx-max-height: 0;
+      -fx-pref-height: 0;
+      -fx-min-height: 0;
+    }
+  }
+
+  // 桌子上的每一行都是个.table-row-cell,
+  // .表-行细胞是任意个.表-行细胞
+  .table-row-cell {
+    -fx-background-color: -color-cell-border, -color-cell-bg;
+    -fx-background-insets: 0, 0 0 1 0;
+    -fx-padding: 0;
+    -fx-cell-size: $cell-size-normal;
+
+    // 隐藏空行
+    &:empty {
+      -fx-background-color: transparent;
+      -fx-background-insets: 0;
+
+      >.table-cell {
+        -fx-border-color: transparent;
+      }
+    }
+
+    >.table-cell {
+      -fx-padding: 0 $cell-padding-x 0 $cell-padding-x;
+      -fx-text-fill: -color-cell-fg;
+      -fx-alignment: BASELINE_LEFT;
+
+      // #tweak/align-left
+      &.table-column.align-left {
+        -fx-alignment: BASELINE_LEFT;
+      }
+
+      // #tweak/align-center
+      &.table-column.align-center {
+        -fx-alignment: BASELINE_CENTER;
+      }
+
+      // #tweak/align-right
+      &.table-column.align-right {
+        -fx-alignment: BASELINE_RIGHT;
+      }
+    }
+  }
+}
+
+// 当在受限制的调整模式下,最右侧可见的单元格不应有右侧边框,
+// 因为如果不引入水平滚动条, 就不可能把这里清理干净地从视图中取出。
+.table-view:constrained-resize>.virtual-flow>.clipped-container>.sheet>.table-row-cell>.table-cell:last-visible,
+.tree-table-view:constrained-resize>.virtual-flow>.clipped-container>.sheet>.tree-table-row-cell>.tree-table-cell:last-visible {
+  -fx-border-color: transparent;
+}
+
+// 重置上下文菜单的已继承字体权重
+.table-view .column-header .context-menu,
+.tree-table-view .column-header .context-menu,
+.table-view>.column-header-background>.show-hide-columns-button .context-menu,
+.tree-table-view>.column-header-background>.show-hide-columns-button .context-menu {
+  -fx-font-weight: null;
+}
+
+// 表格单元格
+.table-view .table-row-cell>.table-cell.check-box-table-cell,
+.table-view .table-row-cell>.table-cell.font-icon-table-cell,
+.tree-table-view .tree-table-row-cell>.tree-table-cell.check-box-tree-table-cell {
+  -fx-alignment: BASELINE_LEFT;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//  TreeView                                                                 //
+///////////////////////////////////////////////////////////////////////////////
+
+.tree-view {
+  @include _base();
+
+  &.dense {
+    .tree-cell {
+      -fx-padding: $tree-cell-padding-y-dense 0 $tree-cell-padding-y-dense 0;
+    }
+  }
+
+  &.alt-icon {
+    .tree-cell {
+      >.tree-disclosure-node {
+        -fx-padding: 0.3em $tree-cell-padding-x 0 $tree-cell-padding-x;
+      }
+    }
+
+    .tree-cell>.tree-disclosure-node>.arrow {
+      @include icons.get("chevron-right", false);
+      -fx-padding: 0.333333em;
+    }
+
+    .tree-cell:expanded>.tree-disclosure-node>.arrow {
+      @include icons.get("expand-more", false);
+      -fx-padding: 0.333333em;
+    }
+  }
+}
+
+.tree-cell {
+  -fx-background-color: -color-cell-bg;
+  -fx-text-fill: -color-cell-fg;
+  -fx-padding: $tree-cell-padding-y-normal 0 $tree-cell-padding-y-normal 0;
+  -fx-indent: $tree-cell-indent;
+
+  // NOTE:
+  // Instead of simply applying vertical alignment programmatically the TreeView
+  // 期待你也会做同样的事情,通过调整.tree - 披露 - 节点
+  // paddings manually ¯\_(ツ)_/¯. The below values are adjusted for the theme
+  // 默认字体大小( 14px)。如果您更改了字体大小, 则您应该
+  // re-adjust paddings as well. Also learn about TreeCellSkin#maxDisclosureWidthMap.
+  // #javafx-bug
+  >.tree-disclosure-node {
+    -fx-padding: 0.35em $tree-cell-padding-x 0 $tree-cell-padding-x;
+    -fx-background-color: transparent;
+  }
+}
+
+.tree-cell>.tree-disclosure-node>.arrow,
+.tree-table-row-cell>.tree-disclosure-node>.arrow {
+  @include icons.get("arrow-right", false);
+  -fx-background-color: -color-disclosure;
+  -fx-padding: 0.333333em 0.229em 0.333333em 0.229em;
+}
+
+.tree-cell:expanded>.tree-disclosure-node>.arrow,
+.tree-table-row-cell:expanded>.tree-disclosure-node>.arrow {
+  @include icons.get("arrow-drop-down", false);
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//  TreeTableView                                                            //
+///////////////////////////////////////////////////////////////////////////////
+
+// NOTE:
+// TreeTableView 与可编辑的单元格不兼容。 任意一栏
+// you use as first, if it's not ordinary TreeTableCell, there will always
+// 是一个关于树的披露节点的问题:对齐、大小等。
+// There's nothing that can be fixed with CSS.
+.tree-table-view {
+
+  @include _generic-table();
+
+  &.bordered {
+    .tree-table-row-cell>.tree-table-cell {
+      -fx-border-color: transparent -color-cell-border transparent transparent;
+
+      &:empty {
+        -fx-border-color: transparent;
+      }
+    }
+  }
+
+  &.dense {
+    >.column-header-background {
+      .column-header {
+        -fx-size: $header-size-dense;
+      }
+    }
+
+    .tree-table-row-cell {
+      -fx-cell-size: $cell-size-dense;
+
+      >.tree-disclosure-node {
+        -fx-padding: 0.6em $tree-cell-padding-x 0 $tree-cell-padding-x;
+      }
+    }
+  }
+
+  &.striped {
+    .tree-table-row-cell {
+      -fx-background-insets: 0;
+    }
+
+    &.bordered {
+      .tree-table-row-cell {
+        -fx-background-insets: 0, 0 0 1 0;
+      }
+    }
+
+    .tree-table-row-cell:filled:odd {
+      -fx-background-color: -color-cell-border, -color-cell-bg-odd;
+    }
+  }
+
+  &.no-header {
+    >.column-header-background {
+      -fx-max-height: 0;
+      -fx-pref-height: 0;
+      -fx-min-height: 0;
+    }
+  }
+
+  .tree-table-row-cell {
+    -fx-background-color: -color-cell-border, -color-cell-bg;
+    -fx-background-insets: 0, 0 0 1 0;
+    -fx-padding: 0;
+    -fx-cell-size: $cell-size-normal;
+    -fx-indent: 1em;
+
+    // 隐藏空行
+    &:empty {
+      -fx-background-color: transparent;
+      -fx-background-insets: 0;
+    }
+
+    // 见上文关于披露节点对齐的部分。
+    >.tree-disclosure-node {
+      -fx-padding: 1em $tree-cell-padding-x 0 $tree-cell-padding-x;
+      -fx-background-color: transparent;
+    }
+
+    >.tree-table-cell {
+      -fx-padding: 0 $cell-padding-x 0 $cell-padding-x;
+      -fx-text-fill: -color-cell-fg;
+      -fx-alignment: BASELINE_LEFT;
+
+      // #tweak/align-left
+      &.table-column.align-left {
+        -fx-alignment: BASELINE_LEFT;
+      }
+
+      // #tweak/align-center
+      &.table-column.align-center {
+        -fx-alignment: BASELINE_CENTER;
+      }
+
+      // #tweak/align-right
+      &.table-column.align-right {
+        -fx-alignment: BASELINE_RIGHT;
+      }
+    }
+  }
+
+  &.alt-icon {
+    .tree-table-row-cell>.tree-disclosure-node>.arrow {
+      @include icons.get("chevron-right", false);
+      -fx-padding: 0.333333em;
+    }
+
+    .tree-table-row-cell:expanded>.tree-disclosure-node>.arrow {
+      @include icons.get("expand-more", false);
+      -fx-padding: 0.333333em;
+    }
+  }
+}
+/*! @module:data:end */

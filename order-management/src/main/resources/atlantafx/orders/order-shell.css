@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: MIT */
+.orders-shell { -fx-background-color: -color-bg-default; -fx-border-color: -color-border-default; }
+.orders-titlebar { -fx-padding: 9 16; -fx-background-color: -color-bg-default; -fx-border-color: transparent transparent -color-border-default transparent; }
+.orders-brand-chip { -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 5 9; -fx-background-color: -color-accent-muted; -fx-text-fill: -color-accent-fg; -fx-background-radius: 6; }
+.orders-brand { -fx-font-size: 15px; -fx-font-weight: bold; }
+.orders-breadcrumb { -fx-padding: 7 16 5; }
+.orders-breadcrumb .button { -fx-font-size: 12px; }
+.orders-muted { -fx-text-fill: -color-fg-muted; }
+.orders-window-button { -fx-background-color: transparent; -fx-border-color: transparent; -fx-min-width: 28; -fx-padding: 3 7; }
+.orders-window-button:hover { -fx-background-color: -color-neutral-subtle; }
+.orders-window-button:focused { -fx-border-color: -color-accent-emphasis; -fx-border-radius: 5; }
+.orders-sidebar { -fx-padding: 7 5 6; -fx-pref-width: 182; -fx-min-width: 168; -fx-background-color: -color-bg-subtle; -fx-border-color: transparent -color-border-default transparent transparent; }
+.root:dense .orders-sidebar { -fx-pref-width: 164; -fx-min-width: 147; -fx-padding: 5 2 4; }
+.orders-nav-icon, .orders-group-icon, .orders-nav-brand { -fx-alignment: center; -fx-min-width: 23; -fx-min-height: 22; -fx-font-size: 14px; -fx-text-fill: -color-fg-muted; }
+.orders-nav-icon:current, .orders-nav-brand { -fx-text-fill: -color-accent-fg; -fx-font-weight: bold; }
+.orders-nav-brand { -fx-background-color: -color-accent-muted; -fx-background-radius: 6; }
+#orders-tab-line { -fx-border-color: transparent transparent -color-border-default transparent; }
+.orders-content { -fx-background-color: -color-bg-default; }
+.orders-page-title { -fx-font-size: 24px; -fx-font-weight: bold; }
+.orders-section { -fx-font-size: 15px; -fx-font-weight: bold; }
+.orders-kpi { -fx-padding: 13 16; -fx-min-width: 175; -fx-pref-width: 217; -fx-background-color: -color-bg-subtle; -fx-border-color: -color-border-default; -fx-background-radius: 8; -fx-border-radius: 8; }
+.orders-kpi-value { -fx-font-size: 26px; -fx-font-weight: bold; }
+.orders-dashboard-scroll { -fx-background-color: -color-bg-default; -fx-border-color: transparent; }
+.orders-signal { -fx-padding: 6 9; -fx-background-color: -color-warning-muted; -fx-text-fill: -color-warning-fg; -fx-background-radius: 6; }
+.orders-data-path { -fx-font-family: monospace; -fx-padding: 6; -fx-border-color: -color-border-default; -fx-border-radius: 4; }
+.orders-role-label { -fx-text-fill: -color-fg-muted; -fx-font-size: 12px; -fx-padding: 0 2 0 0; }
+#admin-demo-profile { -fx-pref-height: 38; -fx-min-height: 38; }
+
+/* 单一导航层及快速查找；查找内部列表不另画第二个弹框。 */
+.admin-workspace-header { -fx-background-color: -color-bg-subtle; }
+.admin-search-button { -fx-min-height: 34; -fx-padding: 4 10; }
+.admin-route-search .list-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 6;
+    -fx-padding: 2;
+}
+.admin-route-search .list-cell { -fx-padding: 6 9; -fx-cell-size: 32; }
+.admin-route-search #admin-route-search-empty { -fx-text-fill: -color-fg-muted; -fx-padding: 10; }
+.admin-overview-metric { -fx-min-height: 76; }
+.admin-overview-order { -fx-padding: 5 2; -fx-border-color: transparent transparent -color-border-default transparent; }
+.admin-overview-order.admin-overview-last-order { -fx-border-color: transparent; }
+
+.admin-overview-card > .container {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-insets: 1;
+    -fx-background-radius: 7;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}

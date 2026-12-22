@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: MIT
+
+/*! @module:text:start */
+
+@use "../settings/config" as cfg;
+
+// 文本节点
+.text {
+  // enable LCD text rendering
+  -fx-font-smoothing-type: lcd;
+
+  // 在文本节点范围内调整文本对齐,
+  // 使文本始终垂直地位于界限之内
+  -fx-bounds-type: logical_vertical_center;
+}
+
+// 默认文本颜色
+Text {
+  -fx-fill: -color-fg-default;
+}
+
+// 字体大小
+.title-1 {
+  -fx-font-size: cfg.$font-title-1;
+  -fx-font-weight: bolder;
+}
+.title-2 {
+  -fx-font-size: cfg.$font-title-2;
+  -fx-font-weight: bolder;
+}
+.title-3 {
+  -fx-font-size: cfg.$font-title-3;
+  -fx-font-weight: bolder;
+}
+.title-4 {
+  -fx-font-size: cfg.$font-title-4;
+  -fx-font-weight: normal;
+}
+.text-caption {
+  -fx-font-size: 1em;
+  -fx-font-weight: bold;
+}
+.text-small {
+  -fx-font-size: cfg.$font-small;
+}
+
+// 文本颜色
+.text.accent {
+  -fx-fill: -color-accent-fg;
+}
+.text.success {
+  -fx-fill: -color-success-fg;
+}
+.text.warning {
+  -fx-fill: -color-warning-fg;
+}
+.text.danger {
+  -fx-fill: -color-danger-fg;
+}
+.text-muted {
+  -fx-fill: -color-fg-muted;
+}
+.text-subtle {
+  -fx-fill: -color-fg-subtle;
+}
+.text-on-emphasis {
+  -fx-fill: -color-fg-emphasis;
+}
+
+// 字体重量
+// JavaFX CSS 解析器识别所有值,但 JavaFX 引擎
+// 只支持正常而大胆.
+.text-bold {
+  -fx-font-weight: bold;
+}
+.text-bolder {
+  -fx-font-weight: bolder;
+}
+.text-normal {
+  -fx-font-weight: normal;
+}
+.text-lighter {
+  -fx-font-weight: lighter;
+}
+
+// 字体样式
+.text-italic {
+  -fx-font-style: italic;
+}
+.text-oblique {
+  -fx-font-style: oblique;
+}
+// only applied to javafx.scene.Text
+.text-underlined {
+  -fx-underline: true;
+}
+.text-strikethrough {
+  -fx-strikethrough: true;
+}
+
+/*! @module:text:end */

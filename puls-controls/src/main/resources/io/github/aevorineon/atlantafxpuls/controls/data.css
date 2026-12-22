@@ -1,0 +1,142 @@
+/* 局部生效的可组合扩展样式，使用 AtlantaFX 的查找式颜色。 */
+
+.puls-avatar {
+    -fx-background-color: -color-accent-emphasis;
+    -fx-background-radius: 999;
+}
+.puls-avatar:square { -fx-background-radius: 0; }
+.puls-avatar .puls-avatar-initials { -fx-text-fill: -color-fg-emphasis; -fx-font-weight: bold; }
+
+.puls-badge .puls-badge-value {
+    -fx-background-color: -color-bg-default, -color-danger-emphasis;
+    -fx-background-radius: 999;
+    -fx-background-insets: -1.3, 0;
+    -fx-min-width: 1.45em;
+    -fx-padding: .08em .44em;
+    -fx-text-fill: -color-fg-emphasis;
+    -fx-alignment: center;
+    -fx-font-weight: bold;
+    -fx-font-size: .84em;
+}
+.puls-badge .puls-badge-value:dot {
+    -fx-padding: 0;
+    -fx-min-width: .7em; -fx-min-height: .7em;
+    -fx-pref-width: .7em; -fx-pref-height: .7em;
+}
+.puls-timeline .puls-timeline-marker { -fx-min-width: 1.25em; -fx-min-height: 1.25em; }
+.puls-timeline .puls-timeline-dot {
+    -fx-background-color: -color-accent-emphasis;
+    -fx-background-radius: 999;
+    -fx-min-width: .76em; -fx-min-height: .76em;
+    -fx-max-width: .76em; -fx-max-height: .76em;
+}
+.puls-timeline .puls-timeline-stem {
+    -fx-background-color: -color-border-default;
+    -fx-min-width: 2px; -fx-max-width: 2px;
+}
+.puls-timeline .puls-timeline-time, .puls-statistic .puls-statistic-title { -fx-text-fill: -color-fg-muted; }
+.puls-timeline .puls-timeline-detail { -fx-padding: 0 0 1em 0; }
+.puls-statistic .puls-statistic-value { -fx-text-fill: -color-fg-default; -fx-font-size: 2.15em; -fx-font-weight: bold; }
+
+
+/* 上传文件行和照片墙分别呈现，交互状态不改变按钮或图像几何。 */
+.puls-upload .puls-upload-drop {
+    -fx-background-color: -color-bg-default; -fx-background-radius: 6;
+    -fx-border-color: -color-border-default; -fx-border-radius: 6; -fx-border-style: dashed;
+    -fx-padding: 24 16; -fx-cursor: hand;
+}
+.puls-upload .puls-upload-drop .puls-upload-operations { -fx-alignment: center; }
+.puls-upload:picker-only .puls-upload-drop .puls-upload-operations { -fx-alignment: center-left; }
+.puls-upload .puls-upload-drop:hover { -fx-border-color: -color-accent-emphasis; }
+.puls-upload .puls-upload-drop:dragging { -fx-background-color: -color-accent-subtle; -fx-border-color: -color-accent-emphasis; }
+.puls-upload:picker-only .puls-upload-drop {
+    -fx-background-color: transparent; -fx-border-width: 0; -fx-padding: 0; -fx-alignment: center-left; -fx-cursor: default;
+}
+.puls-upload .puls-upload-cloud {
+    -fx-fill: transparent; -fx-stroke: -color-fg-muted; -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round; -fx-stroke-width: 1.5; -fx-scale-x: 1.5; -fx-scale-y: 1.5;
+}
+.puls-upload .puls-upload-description, .puls-upload .puls-upload-picture-state { -fx-text-fill: -color-fg-muted; }
+.puls-upload .puls-upload-file-list {
+    -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-width: 0; -fx-padding: 0;
+}
+.puls-upload .puls-upload-file-list .puls-upload-file-cell {
+    -fx-background-color: transparent; -fx-background-radius: 4; -fx-padding: 2 6;
+}
+.puls-upload .puls-upload-file-list .puls-upload-file-cell:filled:file-action {
+    -fx-background-color: -color-bg-subtle;
+}
+.puls-upload .puls-upload-file-row .label { -fx-font-weight: normal; }
+.puls-upload .puls-upload-file-end { -fx-min-width: 24; -fx-pref-width: 24; -fx-max-width: 24; }
+.puls-upload .puls-upload-file-success {
+    -fx-background-color: -color-success-emphasis;
+    -fx-background-radius: 20; -fx-min-width: 15; -fx-pref-width: 15; -fx-max-width: 15;
+    -fx-min-height: 15; -fx-pref-height: 15; -fx-max-height: 15;
+}
+.puls-upload .puls-upload-file-remove {
+    -fx-padding: 0; -fx-border-width: 0; -fx-background-color: transparent; -fx-background-insets: 0;
+    -fx-min-width: 24; -fx-pref-width: 24; -fx-min-height: 23; -fx-pref-height: 23;
+}
+.puls-upload .puls-upload-file-icon, .puls-upload .puls-upload-file-remove .puls-upload-remove-icon {
+    -fx-fill: transparent; -fx-stroke: -color-fg-muted; -fx-stroke-width: 1.55; -fx-stroke-line-cap: round;
+}
+.puls-upload .puls-upload-file-remove:hover .puls-upload-remove-icon,
+.puls-upload .puls-upload-file-remove:focused .puls-upload-remove-icon { -fx-stroke: -color-fg-default; }
+.puls-upload .puls-upload-success-icon, .puls-upload .puls-upload-corner-tick, .puls-upload .puls-upload-light-icon {
+    -fx-fill: transparent; -fx-stroke: white; -fx-stroke-width: 1.5; -fx-stroke-line-cap: round; -fx-stroke-line-join: round;
+}
+.puls-upload .puls-upload-cards { -fx-padding: 4; }
+.puls-upload .puls-upload-card-add {
+    -fx-background-color: -color-bg-subtle; -fx-border-color: -color-border-default;
+    -fx-border-radius: 6; -fx-background-radius: 6;
+    -fx-min-width: 148; -fx-min-height: 148; -fx-border-style: dashed; -fx-text-alignment: center;
+}
+.puls-upload .puls-upload-card-add:hover, .puls-upload .puls-upload-card-add:focused {
+    -fx-border-color: -color-accent-emphasis;
+}
+.puls-upload .puls-upload-picture-trigger { -fx-padding: 0; -fx-border-color: transparent; -fx-background-color: transparent; }
+.puls-upload .puls-upload-picture-frame {
+    -fx-border-color: -color-border-default; -fx-background-color: -color-bg-inset;
+    -fx-background-radius: 6; -fx-border-radius: 6;
+}
+.puls-upload .puls-upload-corner-fill { -fx-fill: -color-success-emphasis; }
+.puls-upload .puls-upload-picture-actions { -fx-background-color: #00000080; -fx-background-radius: 6; }
+.puls-upload .puls-upload-picture-actions .puls-upload-card-action {
+    -fx-padding: 0; -fx-min-width: 34; -fx-min-height: 34; -fx-background-insets: 0;
+    -fx-border-color: transparent; -fx-background-color: transparent;
+}
+.puls-upload .puls-upload-picture-actions .puls-upload-card-action:hover,
+.puls-upload .puls-upload-picture-actions .puls-upload-card-action:focused {
+    -fx-background-color: #ffffff32; -fx-background-radius: 99;
+}
+.puls-upload .puls-upload-picture-title { -fx-font-weight: bold; }
+.puls-upload .puls-upload-picture-art { -fx-background-color: -color-bg-default; -fx-background-radius: 6; }
+
+.puls-badge .puls-badge-value.puls-tone-neutral { -fx-background-color: -color-bg-default, -color-neutral-emphasis; }
+.puls-timeline .puls-timeline-dot.puls-tone-neutral { -fx-background-color: -color-neutral-emphasis; }
+.puls-badge .puls-badge-value.puls-tone-accent { -fx-background-color: -color-bg-default, -color-accent-emphasis; }
+.puls-timeline .puls-timeline-dot.puls-tone-accent { -fx-background-color: -color-accent-emphasis; }
+.puls-badge .puls-badge-value.puls-tone-warning { -fx-background-color: -color-bg-default, -color-warning-emphasis; }
+.puls-timeline .puls-timeline-dot.puls-tone-warning { -fx-background-color: -color-warning-emphasis; }
+.puls-badge .puls-badge-value.puls-tone-success { -fx-background-color: -color-bg-default, -color-success-emphasis; }
+.puls-timeline .puls-timeline-dot.puls-tone-success { -fx-background-color: -color-success-emphasis; }
+.puls-badge .puls-badge-value.puls-tone-danger { -fx-background-color: -color-bg-default, -color-danger-emphasis; }
+.puls-timeline .puls-timeline-dot.puls-tone-danger { -fx-background-color: -color-danger-emphasis; }
+
+/* 头像组合、空心标记以及统计卡片继续使用原生主题颜色。 */
+.puls-avatar-group .puls-avatar-overflow { -fx-background-color: -color-bg-inset; }
+.puls-avatar-group .puls-avatar-overflow .puls-avatar-initials { -fx-text-fill: -color-fg-default; }
+.puls-timeline .puls-timeline-dot.puls-timeline-hollow {
+    -fx-background-color: -color-bg-default;
+    -fx-border-color: -color-accent-emphasis;
+    -fx-border-width: 2;
+    -fx-border-radius: 999;
+}
+.puls-statistic-card {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: -color-border-default;
+    -fx-padding: 14 18 14 18;
+    -fx-min-width: 170;
+}

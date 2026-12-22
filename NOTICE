@@ -1,0 +1,15 @@
+AtlantaFX Puls
+
+This source distribution extends AtlantaFX v3.0.0 by mkpaz and contributors.
+Original baseline: https://github.com/mkpaz/atlantafx/tree/61a48371c2873613a6a654e625fda156e3cbdf3f
+The upstream MIT license remains in LICENSE.
+
+The gallery's image canvas adapts FX Admin Scaffold 0.11.0 / Aurora-FX.
+Its original attribution and Apache License 2.0 are preserved in
+puls-controls/src/main/resources/META-INF/NOTICE-Aurora-FX-ImageViewer.txt
+and puls-controls/src/main/resources/META-INF/LICENSE-Aurora-FX-Apache-2.0.txt.
+Details: docs-zh/guide/reference/credits.md.
+
+The quickstart workbench adapts ViewModel lifecycle, Draft, CallbackCommand,
+UiState and ViewController from the user's FX Admin Scaffold 0.11.0.
+Adapted source files are identified in the order-management module.

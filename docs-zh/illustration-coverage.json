@@ -1,0 +1,721 @@
+{
+  "schema": 1,
+  "pages": {
+    "base/animations.md": {
+      "mode": "integration",
+      "note": "动效工厂：截图显示在原版标签上的淡入终点。",
+      "image": "assets/components/base/animations.png"
+    },
+    "base/bbcode.md": {
+      "mode": "integration",
+      "note": "富文本解析器：借宿主布局显示真实的粗体与普通文本。",
+      "image": "assets/components/base/bbcode.png"
+    },
+    "base/breadcrumbs.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/breadcrumbs.png"
+    },
+    "base/calendar.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/calendar.png"
+    },
+    "base/caption-menu-item.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/caption-menu-item.png"
+    },
+    "base/card.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/card.png"
+    },
+    "base/custom-text-field.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/custom-text-field.png"
+    },
+    "base/deck-pane.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/deck-pane.png"
+    },
+    "base/index.md": {
+      "mode": "index",
+      "note": "导航索引，不作为单个组件计数。"
+    },
+    "base/input-group.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/input-group.png"
+    },
+    "base/mask-text-field.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/mask-text-field.png"
+    },
+    "base/message.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/message.png"
+    },
+    "base/modal-box.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/modal-box.png"
+    },
+    "base/modal-pane.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/modal-pane.png"
+    },
+    "base/notification.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/notification.png"
+    },
+    "base/password-text-field.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/password-text-field.png"
+    },
+    "base/popover.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/popover.png"
+    },
+    "base/progress-slider-skin.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/progress-slider-skin.png"
+    },
+    "base/ring-progress-indicator.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/ring-progress-indicator.png"
+    },
+    "base/segmented-control.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/segmented-control.png"
+    },
+    "base/selectable-text-flow.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/selectable-text-flow.png"
+    },
+    "base/sidebar-footer.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/sidebar-footer.png"
+    },
+    "base/sidebar-group.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/sidebar-group.png"
+    },
+    "base/sidebar-header.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/sidebar-header.png"
+    },
+    "base/sidebar-item.md": {
+      "mode": "integration",
+      "note": "抽象基类：用真实 SidebarNav 呈现公共属性。",
+      "image": "assets/components/base/sidebar-item.png"
+    },
+    "base/sidebar-nav.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/sidebar-nav.png"
+    },
+    "base/sidebar-section.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/sidebar-section.png"
+    },
+    "base/sidebar.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/sidebar.png"
+    },
+    "base/spacer.md": {
+      "mode": "integration",
+      "note": "无自绘内容的布局辅助：由两侧实际控件显示分距结果。",
+      "image": "assets/components/base/spacer.png"
+    },
+    "base/spin.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/spin.png"
+    },
+    "base/tab-context-menu.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/tab-context-menu.png"
+    },
+    "base/tab-line.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/tab-line.png"
+    },
+    "base/tab-menu-button.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/tab-menu-button.png"
+    },
+    "base/tab.md": {
+      "mode": "integration",
+      "note": "数据模型：由实际 TabLine 呈现固定页签。",
+      "image": "assets/components/base/tab.png"
+    },
+    "base/themed-javafx.md": {
+      "mode": "integration",
+      "note": "主题兼容文档：显示原生 JavaFX 节点使用 AtlantaFX 主题。",
+      "image": "assets/components/base/themed-javafx.png"
+    },
+    "base/themes.md": {
+      "mode": "integration",
+      "note": "主题与令牌：用当前主题的原生控件表现，不把 CSS 当成部件。",
+      "image": "assets/components/base/themes.png"
+    },
+    "base/tile.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/tile.png"
+    },
+    "base/toggle-label.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/toggle-label.png"
+    },
+    "base/toggle-switch.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/toggle-switch.png"
+    },
+    "base/typography.md": {
+      "mode": "integration",
+      "note": "排版工具：显示正在应用标题和提示样式的文本。",
+      "image": "assets/components/base/typography.png"
+    },
+    "extras/decoration.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/decoration.png"
+    },
+    "extras/header-button-group.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/header-button-group.png"
+    },
+    "extras/header-button.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/base/header-button.png"
+    },
+    "extras/index.md": {
+      "mode": "index",
+      "note": "导航索引，不作为单个组件计数。"
+    },
+    "extras/rule.md": {
+      "mode": "integration",
+      "note": "校验规则：用真实字段及校验结果说明，不把 Rule 说成控件。",
+      "image": "assets/components/base/rule.png"
+    },
+    "extras/ruleset.md": {
+      "mode": "integration",
+      "note": "规则集合：示例字段组成同一表单，显示实际合并校验结果。",
+      "image": "assets/components/base/ruleset.png"
+    },
+    "extras/scene-builder.md": {
+      "mode": "upstream",
+      "note": "沿用仓库中 Scene Builder 上游截图；不是本轮重新启动或安装。",
+      "image": "assets/components/base/scene-builder.png"
+    },
+    "extras/validation-actions.md": {
+      "mode": "integration",
+      "note": "校验动作：用 TextAction 在实窗字段旁展示失败结果。",
+      "image": "assets/components/base/validation-actions.png"
+    },
+    "extras/validation-checks.md": {
+      "mode": "integration",
+      "note": "校验谓词：在示例界面展示检查表达式及实际返回值。",
+      "image": "assets/components/base/validation-checks.png"
+    },
+    "plus/atlanta-descriptions.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/atlanta-descriptions.png"
+    },
+    "plus/atlanta-span-report.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/atlanta-span-report.png"
+    },
+    "plus/atlanta-table.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/atlanta-table.png"
+    },
+    "plus/autocomplete.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/autocomplete.png"
+    },
+    "plus/avatar-group.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/avatar-group.png"
+    },
+    "plus/avatar.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/avatar.png"
+    },
+    "plus/badge.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/badge.png"
+    },
+    "plus/border.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/border.png"
+    },
+    "plus/borders.md": {
+      "mode": "integration",
+      "note": "流式边框组合器：截图显示应用到真实任务摘要后的效果。",
+      "image": "assets/components/plus/borders.png"
+    },
+    "plus/bubble-placement.md": {
+      "mode": "integration",
+      "note": "定位模型：由实际气泡宿主显示所选位置。",
+      "image": "assets/components/plus/bubble-placement.png"
+    },
+    "plus/cascader.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/cascader.png"
+    },
+    "plus/chart-crosshair.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/chart-crosshair.png"
+    },
+    "plus/chart-css.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/puls-chart-appearance.png"
+    },
+    "plus/chart-extended.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/kind-histogram.png"
+    },
+    "plus/chart-types.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/kind-line.png"
+    },
+    "plus/countdown.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/countdown.png"
+    },
+    "plus/expandable-table-rows.md": {
+      "mode": "integration",
+      "note": "增强表格辅助 API：实际打开行内详情。",
+      "image": "assets/components/plus/expandable-table-rows.png"
+    },
+    "plus/forms-recipes.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/puls-form.png"
+    },
+    "plus/gauge-calendar.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/puls-gauge.png"
+    },
+    "plus/image-crop-pane.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/image-crop-pane.png"
+    },
+    "plus/image-view-pane.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/image-view-pane.png"
+    },
+    "plus/index.md": {
+      "mode": "index",
+      "note": "导航索引，不作为单个组件计数。"
+    },
+    "plus/keyed-table-selection.md": {
+      "mode": "integration",
+      "note": "表格选择快照模型：实际表内行选择表现。",
+      "image": "assets/components/plus/keyed-table-selection.png"
+    },
+    "plus/loading-recipes.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/puls-loading.png"
+    },
+    "plus/mention-area.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/mention-area.png"
+    },
+    "plus/mention.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/mention.png"
+    },
+    "plus/message-box.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/message-box.png"
+    },
+    "plus/messagebox-recipes.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/message-box.png"
+    },
+    "plus/notification-recipes.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/puls-notification.png"
+    },
+    "plus/overflow-table-cell.md": {
+      "mode": "integration",
+      "note": "TableCell 工厂：以重用中的真实表格单元格展示。",
+      "image": "assets/components/plus/overflow-table-cell.png"
+    },
+    "plus/plus-tray-notification.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/plus-tray-notification.png"
+    },
+    "plus/popconfirm.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/popconfirm.png"
+    },
+    "plus/puls-chart-appearance.md": {
+      "mode": "integration",
+      "note": "图表配置模型：图中的控件应用标记、留白或配色等参数。",
+      "image": "assets/components/plus/puls-chart-appearance.png"
+    },
+    "plus/puls-chart.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-chart.png"
+    },
+    "plus/puls-close-button.md": {
+      "mode": "integration",
+      "note": "按钮工厂：真实的 JavaFX 按钮用在示例面板。",
+      "image": "assets/components/plus/puls-close-button.png"
+    },
+    "plus/puls-config.md": {
+      "mode": "integration",
+      "note": "配置组合器：由实际控件反映应用的设置。",
+      "image": "assets/components/plus/puls-config.png"
+    },
+    "plus/puls-contribution-heatmap.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-contribution-heatmap.png"
+    },
+    "plus/puls-form-model.md": {
+      "mode": "integration",
+      "note": "表单模型：结合实际字段及状态展示。",
+      "image": "assets/components/plus/puls-form-model.png"
+    },
+    "plus/puls-form.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-form.png"
+    },
+    "plus/puls-gauge.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-gauge.png"
+    },
+    "plus/puls-input-number.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-input-number.png"
+    },
+    "plus/puls-input-otp.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-input-otp.png"
+    },
+    "plus/puls-input-tag.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-input-tag.png"
+    },
+    "plus/puls-loading.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-loading.png"
+    },
+    "plus/puls-message-toast.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-message-toast.png"
+    },
+    "plus/puls-notification.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-notification.png"
+    },
+    "plus/puls-scroll-bars.md": {
+      "mode": "integration",
+      "note": "滚动条行为策略：图中宿主采用真实滚动条。",
+      "image": "assets/components/plus/puls-scroll-bars.png"
+    },
+    "plus/puls-statistic-card.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/puls-statistic-card.png"
+    },
+    "plus/puls-styles.md": {
+      "mode": "integration",
+      "note": "样式安装辅助：真实控件显示所安装的 CSS。",
+      "image": "assets/components/plus/puls-styles.png"
+    },
+    "plus/puls-tag-palette.md": {
+      "mode": "integration",
+      "note": "标签配色模型：由真实标签控件呈现配色。",
+      "image": "assets/components/plus/puls-tag-palette.png"
+    },
+    "plus/rate.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/rate.png"
+    },
+    "plus/scrollbar-recipes.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/puls-scroll-bars.png"
+    },
+    "plus/statistic.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/statistic.png"
+    },
+    "plus/steps.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/steps.png"
+    },
+    "plus/system-tray-notifications.md": {
+      "mode": "system-bridge",
+      "note": "原生气泡由操作系统托管；主图为实窗显示 AWT 支持性的诊断结果，不是原生托盘截图。",
+      "image": "assets/components/plus/system-tray-notifications.png"
+    },
+    "plus/table-checks.md": {
+      "mode": "integration",
+      "note": "TableView 桥接：真实表格提供多选勾选。",
+      "image": "assets/components/plus/table-checks.png"
+    },
+    "plus/table-column-filter.md": {
+      "mode": "integration",
+      "note": "表头筛选辅助：搭配真实表格、筛选动作与反馈。",
+      "image": "assets/components/plus/table-column-filter.png"
+    },
+    "plus/table-column-summary.md": {
+      "mode": "integration",
+      "note": "表格汇总辅助：搭配真实表格按当前数据合计。",
+      "image": "assets/components/plus/table-column-summary.png"
+    },
+    "plus/table-data-pipeline.md": {
+      "mode": "integration",
+      "note": "表格处理链：实际表格呈现筛选、排序或汇总结果。",
+      "image": "assets/components/plus/table-data-pipeline.png"
+    },
+    "plus/table-recipes.md": {
+      "mode": "guide",
+      "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
+      "image": "assets/components/plus/table-column-summary.png"
+    },
+    "plus/timeline.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/timeline.png"
+    },
+    "plus/tour.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/tour.png"
+    },
+    "plus/transfer.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/transfer.png"
+    },
+    "plus/upload.md": {
+      "mode": "native",
+      "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
+      "image": "assets/components/plus/upload.png"
+    },
+    "spins/accordion-balls-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/accordion-balls-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/bars-equalizer-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/bars-equalizer-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/bars-scale-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/bars-scale-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/chasing-squares-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/chasing-squares-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/clock-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/clock-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/coffee-cup-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/coffee-cup-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/comet-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/comet-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/diamond-fill-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/diamond-fill-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/double-arc-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/double-arc-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/eclipse-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/eclipse-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/flip-square-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/flip-square-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/four-squares-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/four-squares-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/gears-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/gears-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/hourglass-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/hourglass-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/index.md": {
+      "mode": "index",
+      "note": "导航索引，不作为单个组件计数。"
+    },
+    "spins/inner-arc-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/inner-arc-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/loupe-search-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/loupe-search-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/merging-balls-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/merging-balls-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/pacman-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/pacman-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/perimeter-ball-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/perimeter-ball-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/pie-fill-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/pie-fill-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/planes-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/planes-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/pulsating-dots-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/pulsating-dots-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/puzzle-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/puzzle-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/radiating-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/radiating-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/ripple-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/ripple-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/rolling-balls-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/rolling-balls-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/text-dots-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/text-dots-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/text-fill-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/text-fill-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/text-progress-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/text-progress-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    },
+    "spins/zebra-spin.md": {
+      "mode": "native-composite",
+      "image": "assets/components/spins/zebra-spin.png",
+      "note": "相同真实 JavaFX 皮肤的多个静态运行相位。"
+    }
+  }
+}

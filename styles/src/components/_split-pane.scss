@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: MIT
+
+/*! @module:split-pane:start */
+@use "../settings/config" as cfg;
+
+$color-divider:         cfg.$scrollbar-color-track !default;
+$color-divider-pressed: -color-accent-emphasis !default;
+
+$color-grabber:         cfg.$scrollbar-color-thumb !default;
+$color-grabber-pressed: -color-accent-emphasis !default;
+
+$divider-thickness:     2px !default;
+$grabber-length:        10px !default;
+
+.split-pane {
+  -color-split-divider:         $color-divider;
+  -color-split-divider-pressed: $color-divider-pressed;
+  -color-split-grabber:         $color-grabber;
+  -color-split-grabber-pressed: $color-grabber-pressed;
+
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-padding: 0;
+
+  >.split-pane-divider {
+    -fx-background-color: -color-split-divider;
+    -fx-padding: 0 $divider-thickness 0 $divider-thickness;
+    -fx-opacity: cfg.$scrollbar-opacity-inactive;
+
+    // 举例来说,这就是我们可以增加抓取区域而不增加分宽的方法。
+    // 可悲的是,只有在允许平面板物品有水平贴上时才合适.
+    //-fx-border-color: -color-xxx;
+    //-fx-border-width: 0 5 0 5;
+
+    >.horizontal-grabber {
+      -fx-background-color: -color-split-grabber;
+      -fx-padding: $grabber-length $divider-thickness $grabber-length $divider-thickness;
+    }
+
+    >.vertical-grabber {
+      -fx-background-color: -color-split-grabber;
+      -fx-padding: $divider-thickness $grabber-length $divider-thickness $grabber-length;
+    }
+
+    &:pressed {
+      -fx-background-color: -color-split-divider-pressed;
+
+      >.horizontal-grabber,
+      >.vertical-grabber {
+        -fx-background-color: -color-split-grabber-pressed;
+      }
+    }
+
+    &:hover {
+      -fx-opacity: 1;
+    }
+
+    &:disabled {
+      -fx-opacity: cfg.$scrollbar-opacity-disabled;
+    }
+  }
+}
+/*! @module:split-pane:end */

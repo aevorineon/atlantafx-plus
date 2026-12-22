@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: MIT
+
+// 任何模块变量都可以在编译时定制.
+// Note that SASS is only loading any module just once so customization order does matter.
+// E.g. if A module uses B and B uses C then we should override C variables first, then B,
+// 否则,我们将有一个例外,即我们试图改变一个变量。
+// 在已装入的模块中。
+//
+// 色彩定制.
+// @forward "sets/color-vars" 与( )
+//   ...
+// );
+//
+// 共有财产定制。
+// @ forward "sets/ config" 与 (帮助)
+//   ...
+// );
+
+// 这应先于组件定制,因为它保证
+// 在组件样式之前,将使用.root样式。
+@use "general";
+
+// 单个组件属性定制.
+// @ forward "组件/分页" with ()
+//   ...
+// );
+
+@use "components";

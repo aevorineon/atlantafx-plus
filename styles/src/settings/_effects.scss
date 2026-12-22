@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: MIT
+
+$popup-shadow-color: -color-shadow-default !default;
+
+// 为弹出层添加投影。
+@mixin shadow($color, $radius, $spread: 0.5, $offsetX: 0, $offsetY: 2) {
+  -fx-effect: unquote("dropshadow(three-pass-box, #{$color}, #{$radius}, #{$spread}, #{$offsetX}, #{$offsetY})");
+}

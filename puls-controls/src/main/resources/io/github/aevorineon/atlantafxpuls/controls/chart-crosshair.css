@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: MIT */
+.puls-chart-crosshair-theme-stroke {
+    -fx-stroke: -color-fg-muted;
+}
+.puls-chart-crosshair-label {
+    -fx-background-color: -color-bg-overlay;
+    -fx-border-color: -color-border-default;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-text-fill: -color-fg-default;
+    -fx-font-size: .9em;
+    -fx-padding: 2px 5px;
+}

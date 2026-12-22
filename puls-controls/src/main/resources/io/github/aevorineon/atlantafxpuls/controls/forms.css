@@ -1,0 +1,92 @@
+/* 语义颜色由当前的 AtlantaFX 主题提供，规则仅对当前控件生效。 */
+.puls-form .puls-form-label { -fx-padding: 0; -fx-text-fill: -color-fg-muted; }
+.puls-form .puls-form-label.puls-form-label-right { -fx-alignment: center-right; -fx-text-alignment: right; }
+.puls-form .puls-form-label.puls-form-label-top { -fx-padding: 0 0 2 0; }
+.puls-form .puls-form-error, .puls-form .puls-form-required { -fx-text-fill: -color-danger-fg; }
+.puls-form .puls-form-required { -fx-font-weight: bold; }
+.puls-form .puls-form-body:invalid .text-field { -fx-border-color: -color-danger-emphasis; }
+.puls-form .puls-form-status-icon { -fx-min-width: 20; -fx-min-height: 20; -fx-alignment: center; -fx-background-color: -color-bg-subtle; -fx-background-radius: 10; -fx-text-fill: -color-success-fg; -fx-font-weight: bold; }
+.puls-form .puls-form-status-icon:invalid { -fx-text-fill: -color-danger-fg; }
+.puls-form .puls-form-status-icon:validating { -fx-text-fill: -color-accent-fg; }
+.puls-form .puls-form-item.puls-form-size-small { -fx-font-size: 12px; }
+.puls-form .puls-form-item.puls-form-size-large { -fx-font-size: 16px; }
+/* 一个外框；可编辑文字和增减键共用背景，只以细分隔线区分。 */
+.puls-input-number {
+    -fx-background-color: -color-bg-default;
+    -fx-background-radius: 5;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 5;
+    -fx-padding: 1;
+}
+.puls-input-number:hover { -fx-border-color: -color-fg-muted; }
+.puls-input-number:focus-within { -fx-border-color: -color-accent-emphasis; }
+.puls-input-number:invalid { -fx-border-color: -color-danger-emphasis; }
+.puls-input-number > .text-field,
+.puls-input-number > .text-field:focused {
+    -fx-alignment: center;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-effect: null;
+}
+.puls-input-number.puls-number-text-left > .text-field { -fx-alignment: center-left; }
+.puls-input-number.puls-number-text-right > .text-field { -fx-alignment: center-right; }
+.puls-input-number .puls-number-minus,
+.puls-input-number .puls-number-plus {
+    -fx-min-width: 31px;
+    -fx-padding: 3 7;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-muted;
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-effect: null;
+}
+.puls-input-number.puls-number-both > .puls-number-minus {
+    -fx-background-radius: 4 0 0 4;
+    -fx-border-color: transparent -color-border-default transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+.puls-input-number.puls-number-both > .puls-number-plus {
+    -fx-background-radius: 0 4 4 0;
+    -fx-border-color: transparent transparent transparent -color-border-default;
+    -fx-border-width: 0 0 0 1;
+}
+.puls-input-number .puls-number-stepper {
+    -fx-border-color: transparent transparent transparent -color-border-default;
+    -fx-border-width: 0 0 0 1;
+}
+.puls-input-number .puls-number-stepper .button { -fx-min-height: 15px; -fx-padding: 0 6; }
+.puls-input-number .puls-number-stepper .puls-number-plus {
+    -fx-background-radius: 0 4 0 0;
+    -fx-border-color: transparent transparent -color-border-default transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.puls-input-number .puls-number-stepper .puls-number-minus { -fx-background-radius: 0 0 4 0; }
+.puls-input-number .button:hover, .puls-input-number .button:focused {
+    -fx-background-color: -color-accent-subtle;
+    -fx-text-fill: -color-accent-fg;
+}
+.puls-input-tag { -fx-padding: 4 7; -fx-border-color: -color-border-default; -fx-border-radius: 5; -fx-background-color: -color-bg-default; -fx-background-radius: 5; }
+.puls-input-tag > .text-field { -fx-background-color: transparent; -fx-border-color: transparent; }
+.puls-input-tag .puls-input-tag-chip { -fx-background-color: -color-bg-subtle; -fx-background-radius: 4; -fx-padding: 2 4 2 7; }
+.puls-input-tag .puls-tag-remove { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 1 4; -fx-text-fill: -color-fg-muted; }
+.puls-input-tag .puls-tag-remove:focused { -fx-border-color: -color-accent-emphasis; }
+.puls-input-otp .puls-otp-cell { -fx-font-weight: bold; -fx-alignment: center; }
+.puls-input-otp.puls-otp-filled .puls-otp-cell { -fx-background-color: -color-bg-subtle; }
+.puls-input-otp.puls-otp-underlined .puls-otp-cell { -fx-background-color: transparent; -fx-border-color: transparent transparent -color-border-default transparent; -fx-border-radius: 0; }
+.puls-input-otp.puls-otp-underlined .puls-otp-cell:focused { -fx-border-color: transparent transparent -color-accent-emphasis transparent; }
+
+.puls-input-number.puls-number-small .text-field, .puls-input-tag.puls-tag-small .text-field { -fx-font-size: 12px; -fx-padding: 3 6; }
+.puls-input-number.puls-number-large .text-field, .puls-input-tag.puls-tag-large .text-field { -fx-font-size: 16px; -fx-padding: 7 10; }
+
+.puls-input-tag .puls-input-tag-chip.puls-input-tag-colored {
+    -fx-background-color: -puls-tag-bg;
+    -fx-border-color: -puls-tag-border;
+    -fx-border-radius: 4;
+}
+.puls-input-tag .puls-input-tag-colored .label,
+.puls-input-tag .puls-input-tag-colored .puls-tag-remove { -fx-text-fill: -puls-tag-fg; }
+.puls-input-tag .puls-input-tag-colored .puls-tag-remove:hover { -fx-background-color: rgba(0,0,0,.10); }
