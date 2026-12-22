@@ -3,9 +3,9 @@ import atlantafx.sampler.Resources;
 import atlantafx.sampler.event.DefaultEventBus;
 import atlantafx.sampler.event.NavEvent;
 import atlantafx.sampler.layout.ApplicationWindow;
-import atlantafx.sampler.page.puls.PulsPages;
+import atlantafx.sampler.page.plus.PlusPages;
 import atlantafx.sampler.theme.ThemeManager;
-import io.github.aevorineon.atlantafxpuls.controls.Transfer;
+import io.github.aevorineon.atlantafxplus.controls.Transfer;
 import java.nio.file.Path;
 import java.util.Properties;
 import javafx.animation.PauseTransition;
@@ -36,32 +36,32 @@ public class TransferGalleryVisibilityProbe extends Application {
         scene.getStylesheets().add(Resources.resolve("assets/styles/index.css"));
         stage.setScene(scene);stage.show();
         later(()->{
-            DefaultEventBus.getInstance().publish(new NavEvent(PulsPages.TransferPage.class));
+            DefaultEventBus.getInstance().publish(new NavEvent(PlusPages.TransferPage.class));
             later(this::verify,600);
         },450);
     }
     private void verify(){
         root.applyCss();root.layout();
-        var sample=root.lookup("#puls-example-basic");
-        if(sample==null||sample.lookup(".puls-transfer")==null) {
+        var sample=root.lookup("#plus-example-basic");
+        if(sample==null||sample.lookup(".plus-transfer")==null) {
             if(++retries>9)throw new AssertionError("默认预览未挂载");
             later(this::verify,320);return;
         }
-        var transfer=(Transfer<?>)sample.lookup(".puls-transfer");
-        var left=(ListView<?>)transfer.lookup(".puls-transfer-available");
-        var right=(ListView<?>)transfer.lookup(".puls-transfer-chosen");
+        var transfer=(Transfer<?>)sample.lookup(".plus-transfer");
+        var left=(ListView<?>)transfer.lookup(".plus-transfer-available");
+        var right=(ListView<?>)transfer.lookup(".plus-transfer-chosen");
         var available=visibleLabels(left);
         var chosen=visibleLabels(right);
         System.out.println("Transfer " + Math.round(scene.getWidth()) + "px " + left.getWidth()+"x"+left.getHeight()+"/"+right.getWidth()+"x"+right.getHeight()
             +" models="+left.getItems().size()+"/"+right.getItems().size()+" cells="+available+" / "+chosen);
-        String screenshots=System.getProperty("puls.transfer.screens","");
+        String screenshots=System.getProperty("plus.transfer.screens","");
         if(!screenshots.isBlank())try {
             javax.imageio.ImageIO.write(javafx.embed.swing.SwingFXUtils.fromFXImage(scene.snapshot(null),null),"png",Path.of(screenshots,"transfer-"+step+".png").toFile());
         }catch(Exception error){throw new IllegalStateException(error);}
         if(!available.contains("安娜")||!chosen.contains("陈一"))
             throw new AssertionError("有数据但默认预览不显示实际项目：" + available+" / "+chosen);
-        if(Boolean.getBoolean("puls.transfer.polished")){
-            if(transfer.lookupAll(".puls-transfer-header").size()!=2||transfer.lookupAll(".puls-transfer-arrow").size()!=2)
+        if(Boolean.getBoolean("plus.transfer.polished")){
+            if(transfer.lookupAll(".plus-transfer-header").size()!=2||transfer.lookupAll(".plus-transfer-arrow").size()!=2)
                 throw new AssertionError("默认采样器未加载真实标题、计数及方向图形");
             long loaded=scene.getStylesheets().stream().filter(url->url.endsWith("/transfer.css")).count();
             if(loaded!=1)throw new AssertionError("采样器未恰好应用一份穿梭框独立样式："+loaded);
@@ -88,7 +88,7 @@ public class TransferGalleryVisibilityProbe extends Application {
         var area=list.lookup(".clipped-container");
         if(area==null) return labels;
         var viewport=area.localToScene(area.getBoundsInLocal());
-        var page=root.lookup("#puls-viewport-transfer");
+        var page=root.lookup("#plus-viewport-transfer");
         var docView=page.lookup(".viewport");
         if(docView==null)return labels;
         var document=docView.localToScene(docView.getBoundsInLocal());

@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 import atlantafx.base.theme.PrimerDark;
 import atlantafx.base.theme.PrimerLight;
-import io.github.aevorineon.atlantafxpuls.controls.Transfer;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStyles;
+import io.github.aevorineon.atlantafxplus.controls.Transfer;
+import io.github.aevorineon.atlantafxplus.controls.PlusStyles;
 import java.util.*;
 import javafx.animation.PauseTransition;
 import javafx.application.Application;
@@ -33,7 +33,7 @@ public class TransferPolishProbe extends Application {
         transfer.setFilterable(true);
         var scene=new Scene(content,710,510);
         setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
-        PulsStyles.install(scene,PulsStyles.Area.TRANSFER);
+        PlusStyles.install(scene,PlusStyles.Area.TRANSFER);
         stage.setScene(scene);
         stage.show();stage.requestFocus();
         later(this::wide);
@@ -41,15 +41,15 @@ public class TransferPolishProbe extends Application {
 
     private void wide(){
         content.applyCss();content.layout();
-        need(transfer.lookupAll(".puls-transfer-header").size()==2,"缺少边框充分的标题区域");
-        need(transfer.lookupAll(".puls-transfer-arrow").size()==2,"箭头没有使用图形");
+        need(transfer.lookupAll(".plus-transfer-header").size()==2,"缺少边框充分的标题区域");
+        need(transfer.lookupAll(".plus-transfer-arrow").size()==2,"箭头没有使用图形");
         need(width(transfer.getAvailableList())>180&&width(transfer.getChosenList())>180,"宽窗列表不可读");
         need(transfer.getAvailableList().getHeight()>=100&&transfer.getChosenList().getHeight()>=100,"低于列表最小可见高度");
         need(visible(transfer.getAvailableList(),"安娜")&&visible(transfer.getChosenList(),"陈一"),"标题正常但默认行不可读");
         need(transfer.getChosenKeys().equals(List.of("B"))&&transfer.getAvailableCheckedKeys().equals(List.of("A")),"业务字段映射或默认勾选异常");
-        var header=transfer.lookup("#puls-transfer-all-available");
+        var header=transfer.lookup("#plus-transfer-all-available");
         need(header.getAccessibleText()!=null&&!header.getAccessibleText().isBlank(),"标题动作没有辅助技术标签");
-        var count=transfer.lookupAll(".puls-transfer-count").stream().map(n->(Label)n).filter(l->l.getText().equals("1/2")).findFirst();
+        var count=transfer.lookupAll(".plus-transfer-count").stream().map(n->(Label)n).filter(l->l.getText().equals("1/2")).findFirst();
         need(count.isPresent()&&count.get().getAccessibleText().contains("已勾选 1"),"勾选计数不对或不可朗读");
 
         transfer.setRawFilter((s,row)->{if("!".equals(s))throw new IllegalArgumentException("sensitive example");return row.text().contains(s);});
@@ -58,7 +58,7 @@ public class TransferPolishProbe extends Application {
         need(transfer.filterErrorProperty(Transfer.Side.AVAILABLE).get()!=null,"异常未暴露");
         need(transfer.filterErrorProperty(Transfer.Side.CHOSEN).get()==null,"左侧错误污染右侧");
         need(((Label)transfer.getAvailableList().getPlaceholder()).getText().equals("筛选失败，请检查查询条件"),"错误状态展示或泄露异常失败");
-        need(transfer.lookup("#puls-transfer-to-chosen").isDisabled(),"左侧筛选失败时不应启动含隐藏项的移动");
+        need(transfer.lookup("#plus-transfer-to-chosen").isDisabled(),"左侧筛选失败时不应启动含隐藏项的移动");
         transfer.clearQuery(Transfer.Side.AVAILABLE);
         need(transfer.getQuery(Transfer.Side.AVAILABLE).isEmpty()&&transfer.getQuery(Transfer.Side.CHOSEN).equals("陈"),"清理左侧搜索污染右侧");
         need(transfer.filterErrorProperty(Transfer.Side.AVAILABLE).get()==null&&transfer.getAvailableCheckedKeys().equals(List.of("A")),"清除搜索未恢复之前勾选");

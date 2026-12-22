@@ -42,7 +42,7 @@ cd atlantafx-plus
 从源码接入时，先在本仓库根目录把需要的模块安装到本机 Maven 仓库：
 
 ```shell
-mvn -pl "base,puls-controls" -am install
+mvn -pl "base,plus-controls" -am install
 ```
 
 然后在应用项目的 `pom.xml` 中加入以下依赖。示例使用当前源码的版本；接入其他版本时，请以对应源码中的 `pom.xml` 为准。
@@ -50,19 +50,19 @@ mvn -pl "base,puls-controls" -am install
 ```xml
 <dependencies>
     <dependency>
-        <groupId>io.github.aevorineon.atlantafxpuls</groupId>
+        <groupId>io.github.aevorineon.atlantafxplus</groupId>
         <artifactId>atlantafx-base</artifactId>
-        <version>3.0.0</version>
+        <version>3.0.1</version>
     </dependency>
     <dependency>
-        <groupId>io.github.aevorineon.atlantafxpuls</groupId>
-        <artifactId>atlantafx-puls-controls</artifactId>
-        <version>3.0.0</version>
+        <groupId>io.github.aevorineon.atlantafxplus</groupId>
+        <artifactId>atlantafx-plus-controls</artifactId>
+        <version>3.0.1</version>
     </dependency>
 </dependencies>
 ```
 
-GitHub 仓库名是 `atlantafx-plus`，**Maven groupId 仍为** `io.github.aevorineon.atlantafxpuls`。同一应用不要同时引入本项目和上游发行版的 `atlantafx-base`，两者有相同的 JPMS 模块名。JavaFX 依赖、模块声明、主题安装和完整源码见 [Maven 接入](docs-zh/guide/start/dependencies.md)与[第一个窗口](docs-zh/guide/start/first-app.md)。
+GitHub 仓库名是 `atlantafx-plus`，**Maven groupId 为** `io.github.aevorineon.atlantafxplus`。同一应用不要同时引入本项目和上游发行版的 `atlantafx-base`，两者有相同的 JPMS 模块名。JavaFX 依赖、模块声明、主题安装和完整源码见 [Maven 接入](docs-zh/guide/start/dependencies.md)与[第一个窗口](docs-zh/guide/start/first-app.md)。
 
 ## 文档与仓库结构
 
@@ -70,7 +70,7 @@ GitHub 仓库名是 `atlantafx-plus`，**Maven groupId 仍为** `io.github.aevor
 | --- | --- |
 | `base`、`styles` | AtlantaFX 控件、主题 API、Sass 源码与预编译主题 CSS |
 | `decorations`、`spins`、`validation` | 窗口装饰、加载指示器和输入校验 |
-| `puls-controls` | PLUS 扩展控件及样式 |
+| `plus-controls` | PLUS 扩展控件及样式 |
 | `sampler`、`order-management` | 组件浏览器、商品订单开发脚手架 |
 | `scene-builder` | 可选 Scene Builder 插件 |
 | `docs-zh`、`qa` | 中文指南、离线文档和回归检查 |

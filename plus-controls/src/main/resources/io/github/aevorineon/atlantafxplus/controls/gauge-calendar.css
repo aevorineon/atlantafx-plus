@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: MIT */
+.plus-gauge, .plus-contrib-heatmap {
+    -fx-background-color: -color-bg-overlay;
+    -fx-border-color: -color-border-default;
+    -fx-border-width: 1px;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-padding: 12 14;
+}
+.plus-gauge:embedded { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0; }
+.plus-gauge-title, .plus-contrib-title { -fx-font-weight: bold; -fx-font-size: 1.12em; -fx-text-fill: -color-fg-default; }
+.plus-gauge-subtitle, .plus-gauge-unit, .plus-gauge-tick-label,
+.plus-contrib-label, .plus-contrib-subtitle { -fx-text-fill: -color-fg-muted; -fx-font-size: .87em; }
+.plus-gauge-value-label { -fx-font-weight: bold; -fx-font-size: 1.63em; -fx-text-fill: -color-fg-default; }
+.plus-gauge-track { -fx-stroke: -color-border-default; }
+.plus-gauge-progress { -fx-stroke: -color-accent-fg; }
+.plus-gauge-neutral-band { -fx-stroke: -color-border-default; -fx-opacity: .9; }
+.plus-gauge-tick-major { -fx-stroke: -color-fg-muted; }
+.plus-gauge-tick-minor { -fx-stroke: -color-border-default; }
+.plus-gauge-needle { -fx-stroke: -color-fg-default; -fx-fill: -color-fg-default; }
+.plus-contrib-total { -fx-text-fill: -color-fg-default; -fx-font-weight: bold; }
+.plus-contrib-scroll, .plus-contrib-scroll > .viewport { -fx-background-color: transparent; -fx-padding: 0; }
+.plus-contrib-legend { -fx-padding: 3 1 0 1; }
+.plus-contrib-cell, .plus-contrib-swatch {
+    -fx-background-color: -plus-contrib-fill;
+    -fx-background-radius: 2px;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-width: 1;
+    -fx-border-color: transparent;
+    -fx-border-radius: 2px;
+    -fx-effect: null;
+}
+.plus-contrib-cell:hover, .plus-contrib-cell:focused { -fx-border-color: -color-fg-muted; }
+.plus-contrib-cell:selected { -fx-border-color: -color-fg-default; }
+.plus-contrib-level-0 { -plus-contrib-fill: -color-bg-subtle; }
+.plus-contrib-level-1 { -plus-contrib-fill: ladder(-color-bg-overlay, #173829 20%, #d3eedb 80%); }
+.plus-contrib-level-2 { -plus-contrib-fill: ladder(-color-bg-overlay, #1b4931 20%, #bce6c8 80%); }
+.plus-contrib-level-3 { -plus-contrib-fill: ladder(-color-bg-overlay, #225a38 20%, #a0dfaf 80%); }
+.plus-contrib-level-4 { -plus-contrib-fill: ladder(-color-bg-overlay, #276b42 20%, #87d59c 80%); }
+.plus-contrib-level-5 { -plus-contrib-fill: ladder(-color-bg-overlay, #2d814b 20%, #71c987 80%); }
+.plus-contrib-level-6 { -plus-contrib-fill: ladder(-color-bg-overlay, #319356 20%, #56bc71 80%); }
+.plus-contrib-level-7 { -plus-contrib-fill: ladder(-color-bg-overlay, #41a766 20%, #3baa60 80%); }
+.plus-contrib-level-8 { -plus-contrib-fill: ladder(-color-bg-overlay, #52bf79 20%, #23924b 80%); }
+.plus-gauge-progress:custom-stroke { -fx-stroke: -color-accent-fg; }

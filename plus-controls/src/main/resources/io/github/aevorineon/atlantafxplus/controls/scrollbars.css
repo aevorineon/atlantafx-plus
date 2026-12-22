@@ -1,0 +1,176 @@
+/* SPDX-License-Identifier: MIT */
+/* 只匹配由 PlusScrollBars 管理的皮肤结构。缩放隐藏不修改滚动逻辑或视口占位。 */
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-always > .scroll-bar,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-always > .scroll-pane > .scroll-bar,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-always > .virtual-flow > .scroll-bar,
+.plus-scroll-host.plus-scroll-single.plus-scroll-always.scroll-bar,
+.plus-scroll-host.plus-scroll-pane.plus-scroll-always > .corner,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-always > .scroll-pane > .corner,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-always > .virtual-flow > .corner {
+    -fx-opacity: 1;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-hidden > .scroll-bar,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-hidden > .scroll-pane > .scroll-bar,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-hidden > .virtual-flow > .scroll-bar,
+.plus-scroll-host.plus-scroll-single.plus-scroll-hidden.scroll-bar,
+.plus-scroll-host.plus-scroll-pane.plus-scroll-hidden > .corner,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-hidden > .scroll-pane > .corner,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-hidden > .virtual-flow > .corner {
+    -fx-opacity: 0;
+    -fx-scale-x: 0;
+    -fx-scale-y: 0;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-hover > .scroll-bar,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-hover > .scroll-pane > .scroll-bar,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-hover > .virtual-flow > .scroll-bar,
+.plus-scroll-host.plus-scroll-single.plus-scroll-hover.scroll-bar,
+.plus-scroll-host.plus-scroll-pane.plus-scroll-hover > .corner,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-hover > .scroll-pane > .corner,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-hover > .virtual-flow > .corner {
+    -fx-opacity: 0;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-hover:hover > .scroll-bar,
+.plus-scroll-host.plus-scroll-pane.plus-scroll-hover:focus-within > .scroll-bar,
+.plus-scroll-host.plus-scroll-pane.plus-scroll-hover > .scroll-bar:pressed,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-hover:hover > .scroll-pane > .scroll-bar,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-hover:focus-within > .scroll-pane > .scroll-bar,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-hover > .scroll-pane > .scroll-bar:pressed,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-hover:hover > .virtual-flow > .scroll-bar,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-hover:focus-within > .virtual-flow > .scroll-bar,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-hover > .virtual-flow > .scroll-bar:pressed,
+.plus-scroll-host.plus-scroll-single.plus-scroll-hover:hover.scroll-bar,
+.plus-scroll-host.plus-scroll-single.plus-scroll-hover:focus-within.scroll-bar,
+.plus-scroll-host.plus-scroll-single.plus-scroll-hover.scroll-bar:pressed {
+    -fx-opacity: 1;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-hover:hover > .corner,
+.plus-scroll-host.plus-scroll-pane.plus-scroll-hover:focus-within > .corner,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-hover:hover > .scroll-pane > .corner,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-hover:focus-within > .scroll-pane > .corner,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-hover:hover > .virtual-flow > .corner,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-hover:focus-within > .virtual-flow > .corner {
+    -fx-opacity: 1;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-pointer > .scroll-bar,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-pointer > .scroll-pane > .scroll-bar,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-pointer > .virtual-flow > .scroll-bar,
+.plus-scroll-host.plus-scroll-single.plus-scroll-pointer.scroll-bar,
+.plus-scroll-host.plus-scroll-pane.plus-scroll-pointer > .corner,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-pointer > .scroll-pane > .corner,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-pointer > .virtual-flow > .corner {
+    -fx-opacity: 0;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-pointer:hover > .scroll-bar,
+.plus-scroll-host.plus-scroll-pane.plus-scroll-pointer:focus-visible > .scroll-bar,
+.plus-scroll-host.plus-scroll-pane.plus-scroll-pointer > .scroll-bar:pressed,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-pointer:hover > .scroll-pane > .scroll-bar,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-pointer:focus-visible > .scroll-pane > .scroll-bar,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-pointer > .scroll-pane > .scroll-bar:pressed,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-pointer:hover > .virtual-flow > .scroll-bar,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-pointer:focus-visible > .virtual-flow > .scroll-bar,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-pointer > .virtual-flow > .scroll-bar:pressed,
+.plus-scroll-host.plus-scroll-single.plus-scroll-pointer:hover.scroll-bar,
+.plus-scroll-host.plus-scroll-single.plus-scroll-pointer:focus-visible.scroll-bar,
+.plus-scroll-host.plus-scroll-single.plus-scroll-pointer.scroll-bar:pressed {
+    -fx-opacity: 1;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-pointer:hover > .corner,
+.plus-scroll-host.plus-scroll-pane.plus-scroll-pointer:focus-visible > .corner,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-pointer:hover > .scroll-pane > .corner,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-pointer:focus-visible > .scroll-pane > .corner,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-pointer:hover > .virtual-flow > .corner,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-pointer:focus-visible > .virtual-flow > .corner {
+    -fx-opacity: 1;
+}
+
+/* 辅助预设采用在明暗表面均稳定的中性色；THEME 不覆盖宿主主题。 */
+
+.plus-scroll-host {
+    -plus-scroll-thumb: #64748b;
+    -plus-scroll-track: rgba(100,116,139,.18);
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-minimal > .scroll-bar,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-minimal > .scroll-pane > .scroll-bar,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-minimal > .virtual-flow > .scroll-bar,
+.plus-scroll-host.plus-scroll-single.plus-scroll-minimal.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-minimal > .scroll-bar:vertical,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-minimal > .scroll-pane > .scroll-bar:vertical,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-minimal > .virtual-flow > .scroll-bar:vertical,
+.plus-scroll-host.plus-scroll-single.plus-scroll-minimal.scroll-bar:vertical {
+    -fx-pref-width: 8px;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-minimal > .scroll-bar:horizontal,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-minimal > .scroll-pane > .scroll-bar:horizontal,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-minimal > .virtual-flow > .scroll-bar:horizontal,
+.plus-scroll-host.plus-scroll-single.plus-scroll-minimal.scroll-bar:horizontal {
+    -fx-pref-height: 8px;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-minimal > .scroll-bar > .thumb,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-minimal > .scroll-pane > .scroll-bar > .thumb,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-minimal > .virtual-flow > .scroll-bar > .thumb,
+.plus-scroll-host.plus-scroll-single.plus-scroll-minimal.scroll-bar > .thumb {
+    -fx-background-color: -plus-scroll-thumb;
+    -fx-background-radius: 99px;
+    -fx-background-insets: 1px;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-comfortable > .scroll-bar,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-comfortable > .scroll-pane > .scroll-bar,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-comfortable > .virtual-flow > .scroll-bar,
+.plus-scroll-host.plus-scroll-single.plus-scroll-comfortable.scroll-bar {
+    -fx-background-color: -plus-scroll-track;
+    -fx-background-radius: 99px;
+    -fx-background-insets: 0;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-comfortable > .scroll-bar:vertical,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-comfortable > .scroll-pane > .scroll-bar:vertical,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-comfortable > .virtual-flow > .scroll-bar:vertical,
+.plus-scroll-host.plus-scroll-single.plus-scroll-comfortable.scroll-bar:vertical {
+    -fx-pref-width: 14px;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-comfortable > .scroll-bar:horizontal,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-comfortable > .scroll-pane > .scroll-bar:horizontal,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-comfortable > .virtual-flow > .scroll-bar:horizontal,
+.plus-scroll-host.plus-scroll-single.plus-scroll-comfortable.scroll-bar:horizontal {
+    -fx-pref-height: 14px;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-comfortable > .scroll-bar > .thumb,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-comfortable > .scroll-pane > .scroll-bar > .thumb,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-comfortable > .virtual-flow > .scroll-bar > .thumb,
+.plus-scroll-host.plus-scroll-single.plus-scroll-comfortable.scroll-bar > .thumb {
+    -fx-background-color: -plus-scroll-thumb;
+    -fx-background-radius: 99px;
+    -fx-background-insets: 2px;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-comfortable > .scroll-bar > .track,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-comfortable > .scroll-pane > .scroll-bar > .track,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-comfortable > .virtual-flow > .scroll-bar > .track,
+.plus-scroll-host.plus-scroll-single.plus-scroll-comfortable.scroll-bar > .track {
+    -fx-background-color: transparent;
+}
+
+.plus-scroll-host.plus-scroll-pane.plus-scroll-minimal > .scroll-bar > .track,
+.plus-scroll-host.plus-scroll-edit.plus-scroll-minimal > .scroll-pane > .scroll-bar > .track,
+.plus-scroll-host.plus-scroll-virtual.plus-scroll-minimal > .virtual-flow > .scroll-bar > .track,
+.plus-scroll-host.plus-scroll-single.plus-scroll-minimal.scroll-bar > .track {
+    -fx-background-color: transparent;
+}

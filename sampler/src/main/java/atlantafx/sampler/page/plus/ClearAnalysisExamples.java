@@ -1,0 +1,760 @@
+/* SPDX-License-Identifier: MIT */
+package atlantafx.sampler.page.plus;
+
+import io.github.aevorineon.atlantafxplus.controls.PlusChart;
+import java.util.List;
+
+/** 从用户提供的清晰分析 exports JSON 转制的只读模拟样例；不执行模板脚本。 */
+final class ClearAnalysisExamples {
+    record ChartExample(String family, PlusChart.Kind kind, int example, String title, String unit,
+                        double target, List<PlusChart.Series> series) {}
+    record StatExample(String title, String unit, double value, Double previous, Double target,
+                       List<Double> trend, String note) {}
+
+    private ClearAnalysisExamples() {}
+
+    static List<ChartExample> charts() {
+        return List.of(
+        new ChartExample("折线图", PlusChart.Kind.LINE, 1, "每月营收走势", "万元", 100, List.of(
+          new PlusChart.Series("万元", List.of(
+            new PlusChart.Datum("1月", 30),
+            new PlusChart.Datum("2月", 47),
+            new PlusChart.Datum("3月", 32),
+            new PlusChart.Datum("4月", 32),
+            new PlusChart.Datum("5月", 56),
+            new PlusChart.Datum("6月", 55),
+            new PlusChart.Datum("7月", 41),
+            new PlusChart.Datum("8月", 58))))),
+        new ChartExample("折线图", PlusChart.Kind.LINE, 2, "服务响应延迟", "ms", 100, List.of(
+          new PlusChart.Series("实际 ms", List.of(
+            new PlusChart.Datum("1月", 49),
+            new PlusChart.Datum("2月", 46),
+            new PlusChart.Datum("3月", 33),
+            new PlusChart.Datum("4月", 52),
+            new PlusChart.Datum("5月", 66),
+            new PlusChart.Datum("6月", 51),
+            new PlusChart.Datum("7月", 53),
+            new PlusChart.Datum("8月", 77))),
+          new PlusChart.Series("参照 ms", List.of(
+            new PlusChart.Datum("1月", 43),
+            new PlusChart.Datum("2月", 41),
+            new PlusChart.Datum("3月", 31),
+            new PlusChart.Datum("4月", 46),
+            new PlusChart.Datum("5月", 56),
+            new PlusChart.Datum("6月", 45),
+            new PlusChart.Datum("7月", 46),
+            new PlusChart.Datum("8月", 65))))),
+        new ChartExample("折线图", PlusChart.Kind.LINE, 3, "每月用电趋势", "MWh", 100, List.of(
+          new PlusChart.Series("MWh", List.of(
+            new PlusChart.Datum("1月", 58),
+            new PlusChart.Datum("2月", 42),
+            new PlusChart.Datum("3月", 46),
+            new PlusChart.Datum("4月", 70),
+            new PlusChart.Datum("5月", 65),
+            new PlusChart.Datum("6月", 53),
+            new PlusChart.Datum("7月", 73),
+            new PlusChart.Datum("8月", 86))))),
+        new ChartExample("面积图", PlusChart.Kind.AREA, 1, "活跃用户规模", "千人", 100, List.of(
+          new PlusChart.Series("千人", List.of(
+            new PlusChart.Datum("1月", 30),
+            new PlusChart.Datum("2月", 47),
+            new PlusChart.Datum("3月", 32),
+            new PlusChart.Datum("4月", 32),
+            new PlusChart.Datum("5月", 56),
+            new PlusChart.Datum("6月", 55),
+            new PlusChart.Datum("7月", 41),
+            new PlusChart.Datum("8月", 58))))),
+        new ChartExample("面积图", PlusChart.Kind.AREA, 2, "集群吞吐趋势", "千次/秒", 100, List.of(
+          new PlusChart.Series("千次/秒", List.of(
+            new PlusChart.Datum("1月", 49),
+            new PlusChart.Datum("2月", 46),
+            new PlusChart.Datum("3月", 33),
+            new PlusChart.Datum("4月", 52),
+            new PlusChart.Datum("5月", 66),
+            new PlusChart.Datum("6月", 51),
+            new PlusChart.Datum("7月", 53),
+            new PlusChart.Datum("8月", 77))))),
+        new ChartExample("面积图", PlusChart.Kind.AREA, 3, "日间用能负荷", "MW", 100, List.of(
+          new PlusChart.Series("MW", List.of(
+            new PlusChart.Datum("1月", 58),
+            new PlusChart.Datum("2月", 42),
+            new PlusChart.Datum("3月", 46),
+            new PlusChart.Datum("4月", 70),
+            new PlusChart.Datum("5月", 65),
+            new PlusChart.Datum("6月", 53),
+            new PlusChart.Datum("7月", 73),
+            new PlusChart.Datum("8月", 86))))),
+        new ChartExample("柱状图", PlusChart.Kind.BAR, 1, "季度业务收入", "万元", 100, List.of(
+          new PlusChart.Series("万元", List.of(
+            new PlusChart.Datum("华东", 30),
+            new PlusChart.Datum("华南", 47),
+            new PlusChart.Datum("华北", 32),
+            new PlusChart.Datum("西南", 32),
+            new PlusChart.Datum("华中", 56),
+            new PlusChart.Datum("西北", 55))))),
+        new ChartExample("柱状图", PlusChart.Kind.BAR, 2, "节点请求数量", "万次", 100, List.of(
+          new PlusChart.Series("万次", List.of(
+            new PlusChart.Datum("华东", 49),
+            new PlusChart.Datum("华南", 46),
+            new PlusChart.Datum("华北", 33),
+            new PlusChart.Datum("西南", 52),
+            new PlusChart.Datum("华中", 66),
+            new PlusChart.Datum("西北", 51))))),
+        new ChartExample("柱状图", PlusChart.Kind.BAR, 3, "区域减排量", "吨", 100, List.of(
+          new PlusChart.Series("吨", List.of(
+            new PlusChart.Datum("华东", 58),
+            new PlusChart.Datum("华南", 42),
+            new PlusChart.Datum("华北", 46),
+            new PlusChart.Datum("西南", 70),
+            new PlusChart.Datum("华中", 65),
+            new PlusChart.Datum("西北", 53))))),
+        new ChartExample("条形图", PlusChart.Kind.HORIZONTAL_BAR, 1, "渠道成交排名", "万元", 100, List.of(
+          new PlusChart.Series("万元", List.of(
+            new PlusChart.Datum("自然搜索", 92),
+            new PlusChart.Datum("合作伙伴", 78),
+            new PlusChart.Datum("付费搜索", 62),
+            new PlusChart.Datum("直接访问", 44),
+            new PlusChart.Datum("社区推荐", 28))))),
+        new ChartExample("条形图", PlusChart.Kind.HORIZONTAL_BAR, 2, "服务请求排名", "万次", 100, List.of(
+          new PlusChart.Series("万次", List.of(
+            new PlusChart.Datum("网关服务", 94),
+            new PlusChart.Datum("账户服务", 80),
+            new PlusChart.Datum("交易服务", 64),
+            new PlusChart.Datum("消息服务", 46),
+            new PlusChart.Datum("搜索服务", 30))))),
+        new ChartExample("条形图", PlusChart.Kind.HORIZONTAL_BAR, 3, "设备能耗排名", "MWh", 100, List.of(
+          new PlusChart.Series("MWh", List.of(
+            new PlusChart.Datum("生产车间", 96),
+            new PlusChart.Datum("研发中心", 82),
+            new PlusChart.Datum("办公楼宇", 66),
+            new PlusChart.Datum("物流中心", 48),
+            new PlusChart.Datum("辅助设施", 32))))),
+        new ChartExample("堆叠柱状图", PlusChart.Kind.STACKED_BAR, 1, "渠道收入构成", "万元", 100, List.of(
+          new PlusChart.Series("基础", List.of(
+            new PlusChart.Datum("华东", 30),
+            new PlusChart.Datum("华南", 47),
+            new PlusChart.Datum("华北", 32),
+            new PlusChart.Datum("西南", 32),
+            new PlusChart.Datum("华中", 56),
+            new PlusChart.Datum("西北", 55))),
+          new PlusChart.Series("增值", List.of(
+            new PlusChart.Datum("华东", 12),
+            new PlusChart.Datum("华南", 19),
+            new PlusChart.Datum("华北", 26),
+            new PlusChart.Datum("西南", 33),
+            new PlusChart.Datum("华中", 18),
+            new PlusChart.Datum("西北", 25))))),
+        new ChartExample("堆叠柱状图", PlusChart.Kind.STACKED_BAR, 2, "请求状态构成", "万次", 100, List.of(
+          new PlusChart.Series("基础", List.of(
+            new PlusChart.Datum("华东", 49),
+            new PlusChart.Datum("华南", 46),
+            new PlusChart.Datum("华北", 33),
+            new PlusChart.Datum("西南", 52),
+            new PlusChart.Datum("华中", 66),
+            new PlusChart.Datum("西北", 51))),
+          new PlusChart.Series("增值", List.of(
+            new PlusChart.Datum("华东", 17),
+            new PlusChart.Datum("华南", 24),
+            new PlusChart.Datum("华北", 31),
+            new PlusChart.Datum("西南", 16),
+            new PlusChart.Datum("华中", 23),
+            new PlusChart.Datum("西北", 30))))),
+        new ChartExample("堆叠柱状图", PlusChart.Kind.STACKED_BAR, 3, "供能结构构成", "MWh", 100, List.of(
+          new PlusChart.Series("基础", List.of(
+            new PlusChart.Datum("华东", 58),
+            new PlusChart.Datum("华南", 42),
+            new PlusChart.Datum("华北", 46),
+            new PlusChart.Datum("西南", 70),
+            new PlusChart.Datum("华中", 65),
+            new PlusChart.Datum("西北", 53))),
+          new PlusChart.Series("增值", List.of(
+            new PlusChart.Datum("华东", 22),
+            new PlusChart.Datum("华南", 29),
+            new PlusChart.Datum("华北", 14),
+            new PlusChart.Datum("西南", 21),
+            new PlusChart.Datum("华中", 28),
+            new PlusChart.Datum("西北", 13))))),
+        new ChartExample("环形图", PlusChart.Kind.DONUT, 1, "营收渠道占比", "%", 100, List.of(
+          new PlusChart.Series("%", List.of(
+            new PlusChart.Datum("来源 A", 42),
+            new PlusChart.Datum("来源 B", 28),
+            new PlusChart.Datum("来源 C", 18),
+            new PlusChart.Datum("来源 D", 12))))),
+        new ChartExample("环形图", PlusChart.Kind.DONUT, 2, "请求来源占比", "%", 100, List.of(
+          new PlusChart.Series("%", List.of(
+            new PlusChart.Datum("来源 A", 36),
+            new PlusChart.Datum("来源 B", 32),
+            new PlusChart.Datum("来源 C", 21),
+            new PlusChart.Datum("来源 D", 11))))),
+        new ChartExample("环形图", PlusChart.Kind.DONUT, 3, "能源来源占比", "%", 100, List.of(
+          new PlusChart.Series("%", List.of(
+            new PlusChart.Datum("来源 A", 48),
+            new PlusChart.Datum("来源 B", 26),
+            new PlusChart.Datum("来源 C", 16),
+            new PlusChart.Datum("来源 D", 10))))),
+        new ChartExample("散点图", PlusChart.Kind.SCATTER, 1, "获客成本与留存", "留存率 %", 100, List.of(
+          new PlusChart.Series("留存率 %", List.of(
+            PlusChart.Datum.xy("样本 1", 8, 12),
+            PlusChart.Datum.xy("样本 2", 39, 35),
+            PlusChart.Datum.xy("样本 3", 70, 58),
+            PlusChart.Datum.xy("样本 4", 12, 15),
+            PlusChart.Datum.xy("样本 5", 43, 38),
+            PlusChart.Datum.xy("样本 6", 74, 61),
+            PlusChart.Datum.xy("样本 7", 16, 18),
+            PlusChart.Datum.xy("样本 8", 47, 41),
+            PlusChart.Datum.xy("样本 9", 78, 64),
+            PlusChart.Datum.xy("样本 10", 20, 21),
+            PlusChart.Datum.xy("样本 11", 51, 44),
+            PlusChart.Datum.xy("样本 12", 82, 67),
+            PlusChart.Datum.xy("样本 13", 24, 24),
+            PlusChart.Datum.xy("样本 14", 55, 47),
+            PlusChart.Datum.xy("样本 15", 86, 70),
+            PlusChart.Datum.xy("样本 16", 28, 27),
+            PlusChart.Datum.xy("样本 17", 59, 50),
+            PlusChart.Datum.xy("样本 18", 90, 73),
+            PlusChart.Datum.xy("样本 19", 32, 30),
+            PlusChart.Datum.xy("样本 20", 63, 53))))),
+        new ChartExample("散点图", PlusChart.Kind.SCATTER, 2, "负载与延迟", "延迟 ms", 100, List.of(
+          new PlusChart.Series("延迟 ms", List.of(
+            PlusChart.Datum.xy("样本 1", 15, 23),
+            PlusChart.Datum.xy("样本 2", 46, 46),
+            PlusChart.Datum.xy("样本 3", 77, 69),
+            PlusChart.Datum.xy("样本 4", 19, 26),
+            PlusChart.Datum.xy("样本 5", 50, 49),
+            PlusChart.Datum.xy("样本 6", 81, 72),
+            PlusChart.Datum.xy("样本 7", 23, 29),
+            PlusChart.Datum.xy("样本 8", 54, 52),
+            PlusChart.Datum.xy("样本 9", 85, 75),
+            PlusChart.Datum.xy("样本 10", 27, 32),
+            PlusChart.Datum.xy("样本 11", 58, 55),
+            PlusChart.Datum.xy("样本 12", 89, 78),
+            PlusChart.Datum.xy("样本 13", 31, 35),
+            PlusChart.Datum.xy("样本 14", 62, 58),
+            PlusChart.Datum.xy("样本 15", 93, 81),
+            PlusChart.Datum.xy("样本 16", 35, 38),
+            PlusChart.Datum.xy("样本 17", 66, 61),
+            PlusChart.Datum.xy("样本 18", 8, 84),
+            PlusChart.Datum.xy("样本 19", 39, 41),
+            PlusChart.Datum.xy("样本 20", 70, 64))))),
+        new ChartExample("散点图", PlusChart.Kind.SCATTER, 3, "温度与耗电", "耗电 kWh", 100, List.of(
+          new PlusChart.Series("耗电 kWh", List.of(
+            PlusChart.Datum.xy("样本 1", 22, 34),
+            PlusChart.Datum.xy("样本 2", 53, 57),
+            PlusChart.Datum.xy("样本 3", 84, 80),
+            PlusChart.Datum.xy("样本 4", 26, 37),
+            PlusChart.Datum.xy("样本 5", 57, 60),
+            PlusChart.Datum.xy("样本 6", 88, 83),
+            PlusChart.Datum.xy("样本 7", 30, 40),
+            PlusChart.Datum.xy("样本 8", 61, 63),
+            PlusChart.Datum.xy("样本 9", 92, 86),
+            PlusChart.Datum.xy("样本 10", 34, 43),
+            PlusChart.Datum.xy("样本 11", 65, 66),
+            PlusChart.Datum.xy("样本 12", 96, 89),
+            PlusChart.Datum.xy("样本 13", 38, 46),
+            PlusChart.Datum.xy("样本 14", 69, 69),
+            PlusChart.Datum.xy("样本 15", 11, 13),
+            PlusChart.Datum.xy("样本 16", 42, 49),
+            PlusChart.Datum.xy("样本 17", 73, 72),
+            PlusChart.Datum.xy("样本 18", 15, 16),
+            PlusChart.Datum.xy("样本 19", 46, 52),
+            PlusChart.Datum.xy("样本 20", 77, 75))))),
+        new ChartExample("气泡图", PlusChart.Kind.BUBBLE, 1, "渠道投入与收益", "收益指数", 100, List.of(
+          new PlusChart.Series("收益指数", List.of(
+            PlusChart.Datum.bubble("样本 1", 8, 12, 10),
+            PlusChart.Datum.bubble("样本 2", 39, 35, 27),
+            PlusChart.Datum.bubble("样本 3", 70, 58, 44),
+            PlusChart.Datum.bubble("样本 4", 12, 15, 61),
+            PlusChart.Datum.bubble("样本 5", 43, 38, 18),
+            PlusChart.Datum.bubble("样本 6", 74, 61, 35),
+            PlusChart.Datum.bubble("样本 7", 16, 18, 52),
+            PlusChart.Datum.bubble("样本 8", 47, 41, 69),
+            PlusChart.Datum.bubble("样本 9", 78, 64, 26),
+            PlusChart.Datum.bubble("样本 10", 20, 21, 43),
+            PlusChart.Datum.bubble("样本 11", 51, 44, 60),
+            PlusChart.Datum.bubble("样本 12", 82, 67, 17),
+            PlusChart.Datum.bubble("样本 13", 24, 24, 34),
+            PlusChart.Datum.bubble("样本 14", 55, 47, 51),
+            PlusChart.Datum.bubble("样本 15", 86, 70, 68),
+            PlusChart.Datum.bubble("样本 16", 28, 27, 25),
+            PlusChart.Datum.bubble("样本 17", 59, 50, 42),
+            PlusChart.Datum.bubble("样本 18", 90, 73, 59),
+            PlusChart.Datum.bubble("样本 19", 32, 30, 16),
+            PlusChart.Datum.bubble("样本 20", 63, 53, 33))))),
+        new ChartExample("气泡图", PlusChart.Kind.BUBBLE, 2, "服务负载与延迟", "延迟指数", 100, List.of(
+          new PlusChart.Series("延迟指数", List.of(
+            PlusChart.Datum.bubble("样本 1", 15, 23, 10),
+            PlusChart.Datum.bubble("样本 2", 46, 46, 27),
+            PlusChart.Datum.bubble("样本 3", 77, 69, 44),
+            PlusChart.Datum.bubble("样本 4", 19, 26, 61),
+            PlusChart.Datum.bubble("样本 5", 50, 49, 18),
+            PlusChart.Datum.bubble("样本 6", 81, 72, 35),
+            PlusChart.Datum.bubble("样本 7", 23, 29, 52),
+            PlusChart.Datum.bubble("样本 8", 54, 52, 69),
+            PlusChart.Datum.bubble("样本 9", 85, 75, 26),
+            PlusChart.Datum.bubble("样本 10", 27, 32, 43),
+            PlusChart.Datum.bubble("样本 11", 58, 55, 60),
+            PlusChart.Datum.bubble("样本 12", 89, 78, 17),
+            PlusChart.Datum.bubble("样本 13", 31, 35, 34),
+            PlusChart.Datum.bubble("样本 14", 62, 58, 51),
+            PlusChart.Datum.bubble("样本 15", 93, 81, 68),
+            PlusChart.Datum.bubble("样本 16", 35, 38, 25),
+            PlusChart.Datum.bubble("样本 17", 66, 61, 42),
+            PlusChart.Datum.bubble("样本 18", 8, 84, 59),
+            PlusChart.Datum.bubble("样本 19", 39, 41, 16),
+            PlusChart.Datum.bubble("样本 20", 70, 64, 33))))),
+        new ChartExample("气泡图", PlusChart.Kind.BUBBLE, 3, "设施用能与产出", "产出指数", 100, List.of(
+          new PlusChart.Series("产出指数", List.of(
+            PlusChart.Datum.bubble("样本 1", 22, 34, 10),
+            PlusChart.Datum.bubble("样本 2", 53, 57, 27),
+            PlusChart.Datum.bubble("样本 3", 84, 80, 44),
+            PlusChart.Datum.bubble("样本 4", 26, 37, 61),
+            PlusChart.Datum.bubble("样本 5", 57, 60, 18),
+            PlusChart.Datum.bubble("样本 6", 88, 83, 35),
+            PlusChart.Datum.bubble("样本 7", 30, 40, 52),
+            PlusChart.Datum.bubble("样本 8", 61, 63, 69),
+            PlusChart.Datum.bubble("样本 9", 92, 86, 26),
+            PlusChart.Datum.bubble("样本 10", 34, 43, 43),
+            PlusChart.Datum.bubble("样本 11", 65, 66, 60),
+            PlusChart.Datum.bubble("样本 12", 96, 89, 17),
+            PlusChart.Datum.bubble("样本 13", 38, 46, 34),
+            PlusChart.Datum.bubble("样本 14", 69, 69, 51),
+            PlusChart.Datum.bubble("样本 15", 11, 13, 68),
+            PlusChart.Datum.bubble("样本 16", 42, 49, 25),
+            PlusChart.Datum.bubble("样本 17", 73, 72, 42),
+            PlusChart.Datum.bubble("样本 18", 15, 16, 59),
+            PlusChart.Datum.bubble("样本 19", 46, 52, 16),
+            PlusChart.Datum.bubble("样本 20", 77, 75, 33))))),
+        new ChartExample("雷达图", PlusChart.Kind.RADAR, 1, "产品体验评分", "分", 100, List.of(
+          new PlusChart.Series("分", List.of(
+            new PlusChart.Datum("稳定性", 82),
+            new PlusChart.Datum("易用性", 68),
+            new PlusChart.Datum("效率", 91),
+            new PlusChart.Datum("可靠性", 73),
+            new PlusChart.Datum("覆盖度", 84),
+            new PlusChart.Datum("可维护性", 66))))),
+        new ChartExample("雷达图", PlusChart.Kind.RADAR, 2, "系统健康评分", "分", 100, List.of(
+          new PlusChart.Series("分", List.of(
+            new PlusChart.Datum("稳定性", 82),
+            new PlusChart.Datum("易用性", 67),
+            new PlusChart.Datum("效率", 89),
+            new PlusChart.Datum("可靠性", 70),
+            new PlusChart.Datum("覆盖度", 80),
+            new PlusChart.Datum("可维护性", 61))))),
+        new ChartExample("雷达图", PlusChart.Kind.RADAR, 3, "设备能效评分", "分", 100, List.of(
+          new PlusChart.Series("分", List.of(
+            new PlusChart.Datum("稳定性", 82),
+            new PlusChart.Datum("易用性", 66),
+            new PlusChart.Datum("效率", 87),
+            new PlusChart.Datum("可靠性", 67),
+            new PlusChart.Datum("覆盖度", 76),
+            new PlusChart.Datum("可维护性", 56))))),
+        new ChartExample("热力图", PlusChart.Kind.HEATMAP, 1, "访问活跃时段", "指数", 100, List.of(
+          new PlusChart.Series("周一", List.of(
+            new PlusChart.Datum("0:00", 0),
+            new PlusChart.Datum("2:00", 17),
+            new PlusChart.Datum("4:00", 34),
+            new PlusChart.Datum("6:00", 51),
+            new PlusChart.Datum("8:00", 68),
+            new PlusChart.Datum("10:00", 85),
+            new PlusChart.Datum("12:00", 2),
+            new PlusChart.Datum("14:00", 19),
+            new PlusChart.Datum("16:00", 36),
+            new PlusChart.Datum("18:00", 53),
+            new PlusChart.Datum("20:00", 70),
+            new PlusChart.Datum("22:00", 87))),
+          new PlusChart.Series("周二", List.of(
+            new PlusChart.Datum("0:00", 23),
+            new PlusChart.Datum("2:00", 40),
+            new PlusChart.Datum("4:00", 57),
+            new PlusChart.Datum("6:00", 74),
+            new PlusChart.Datum("8:00", 91),
+            new PlusChart.Datum("10:00", 8),
+            new PlusChart.Datum("12:00", 25),
+            new PlusChart.Datum("14:00", 42),
+            new PlusChart.Datum("16:00", 59),
+            new PlusChart.Datum("18:00", 76),
+            new PlusChart.Datum("20:00", 93),
+            new PlusChart.Datum("22:00", 10))),
+          new PlusChart.Series("周三", List.of(
+            new PlusChart.Datum("0:00", 46),
+            new PlusChart.Datum("2:00", 63),
+            new PlusChart.Datum("4:00", 80),
+            new PlusChart.Datum("6:00", 97),
+            new PlusChart.Datum("8:00", 14),
+            new PlusChart.Datum("10:00", 31),
+            new PlusChart.Datum("12:00", 48),
+            new PlusChart.Datum("14:00", 65),
+            new PlusChart.Datum("16:00", 82),
+            new PlusChart.Datum("18:00", 99),
+            new PlusChart.Datum("20:00", 16),
+            new PlusChart.Datum("22:00", 33))),
+          new PlusChart.Series("周四", List.of(
+            new PlusChart.Datum("0:00", 69),
+            new PlusChart.Datum("2:00", 86),
+            new PlusChart.Datum("4:00", 3),
+            new PlusChart.Datum("6:00", 20),
+            new PlusChart.Datum("8:00", 37),
+            new PlusChart.Datum("10:00", 54),
+            new PlusChart.Datum("12:00", 71),
+            new PlusChart.Datum("14:00", 88),
+            new PlusChart.Datum("16:00", 5),
+            new PlusChart.Datum("18:00", 22),
+            new PlusChart.Datum("20:00", 39),
+            new PlusChart.Datum("22:00", 56))),
+          new PlusChart.Series("周五", List.of(
+            new PlusChart.Datum("0:00", 92),
+            new PlusChart.Datum("2:00", 9),
+            new PlusChart.Datum("4:00", 26),
+            new PlusChart.Datum("6:00", 43),
+            new PlusChart.Datum("8:00", 60),
+            new PlusChart.Datum("10:00", 77),
+            new PlusChart.Datum("12:00", 94),
+            new PlusChart.Datum("14:00", 11),
+            new PlusChart.Datum("16:00", 28),
+            new PlusChart.Datum("18:00", 45),
+            new PlusChart.Datum("20:00", 62),
+            new PlusChart.Datum("22:00", 79))),
+          new PlusChart.Series("周六", List.of(
+            new PlusChart.Datum("0:00", 15),
+            new PlusChart.Datum("2:00", 32),
+            new PlusChart.Datum("4:00", 49),
+            new PlusChart.Datum("6:00", 66),
+            new PlusChart.Datum("8:00", 83),
+            new PlusChart.Datum("10:00", 0),
+            new PlusChart.Datum("12:00", 17),
+            new PlusChart.Datum("14:00", 34),
+            new PlusChart.Datum("16:00", 51),
+            new PlusChart.Datum("18:00", 68),
+            new PlusChart.Datum("20:00", 85),
+            new PlusChart.Datum("22:00", 2))),
+          new PlusChart.Series("周日", List.of(
+            new PlusChart.Datum("0:00", 38),
+            new PlusChart.Datum("2:00", 55),
+            new PlusChart.Datum("4:00", 72),
+            new PlusChart.Datum("6:00", 89),
+            new PlusChart.Datum("8:00", 6),
+            new PlusChart.Datum("10:00", 23),
+            new PlusChart.Datum("12:00", 40),
+            new PlusChart.Datum("14:00", 57),
+            new PlusChart.Datum("16:00", 74),
+            new PlusChart.Datum("18:00", 91),
+            new PlusChart.Datum("20:00", 8),
+            new PlusChart.Datum("22:00", 25))))),
+        new ChartExample("热力图", PlusChart.Kind.HEATMAP, 2, "集群负载时段", "%", 100, List.of(
+          new PlusChart.Series("周一", List.of(
+            new PlusChart.Datum("0:00", 13),
+            new PlusChart.Datum("2:00", 30),
+            new PlusChart.Datum("4:00", 47),
+            new PlusChart.Datum("6:00", 64),
+            new PlusChart.Datum("8:00", 81),
+            new PlusChart.Datum("10:00", 98),
+            new PlusChart.Datum("12:00", 15),
+            new PlusChart.Datum("14:00", 32),
+            new PlusChart.Datum("16:00", 49),
+            new PlusChart.Datum("18:00", 66),
+            new PlusChart.Datum("20:00", 83),
+            new PlusChart.Datum("22:00", 0))),
+          new PlusChart.Series("周二", List.of(
+            new PlusChart.Datum("0:00", 36),
+            new PlusChart.Datum("2:00", 53),
+            new PlusChart.Datum("4:00", 70),
+            new PlusChart.Datum("6:00", 87),
+            new PlusChart.Datum("8:00", 4),
+            new PlusChart.Datum("10:00", 21),
+            new PlusChart.Datum("12:00", 38),
+            new PlusChart.Datum("14:00", 55),
+            new PlusChart.Datum("16:00", 72),
+            new PlusChart.Datum("18:00", 89),
+            new PlusChart.Datum("20:00", 6),
+            new PlusChart.Datum("22:00", 23))),
+          new PlusChart.Series("周三", List.of(
+            new PlusChart.Datum("0:00", 59),
+            new PlusChart.Datum("2:00", 76),
+            new PlusChart.Datum("4:00", 93),
+            new PlusChart.Datum("6:00", 10),
+            new PlusChart.Datum("8:00", 27),
+            new PlusChart.Datum("10:00", 44),
+            new PlusChart.Datum("12:00", 61),
+            new PlusChart.Datum("14:00", 78),
+            new PlusChart.Datum("16:00", 95),
+            new PlusChart.Datum("18:00", 12),
+            new PlusChart.Datum("20:00", 29),
+            new PlusChart.Datum("22:00", 46))),
+          new PlusChart.Series("周四", List.of(
+            new PlusChart.Datum("0:00", 82),
+            new PlusChart.Datum("2:00", 99),
+            new PlusChart.Datum("4:00", 16),
+            new PlusChart.Datum("6:00", 33),
+            new PlusChart.Datum("8:00", 50),
+            new PlusChart.Datum("10:00", 67),
+            new PlusChart.Datum("12:00", 84),
+            new PlusChart.Datum("14:00", 1),
+            new PlusChart.Datum("16:00", 18),
+            new PlusChart.Datum("18:00", 35),
+            new PlusChart.Datum("20:00", 52),
+            new PlusChart.Datum("22:00", 69))),
+          new PlusChart.Series("周五", List.of(
+            new PlusChart.Datum("0:00", 5),
+            new PlusChart.Datum("2:00", 22),
+            new PlusChart.Datum("4:00", 39),
+            new PlusChart.Datum("6:00", 56),
+            new PlusChart.Datum("8:00", 73),
+            new PlusChart.Datum("10:00", 90),
+            new PlusChart.Datum("12:00", 7),
+            new PlusChart.Datum("14:00", 24),
+            new PlusChart.Datum("16:00", 41),
+            new PlusChart.Datum("18:00", 58),
+            new PlusChart.Datum("20:00", 75),
+            new PlusChart.Datum("22:00", 92))),
+          new PlusChart.Series("周六", List.of(
+            new PlusChart.Datum("0:00", 28),
+            new PlusChart.Datum("2:00", 45),
+            new PlusChart.Datum("4:00", 62),
+            new PlusChart.Datum("6:00", 79),
+            new PlusChart.Datum("8:00", 96),
+            new PlusChart.Datum("10:00", 13),
+            new PlusChart.Datum("12:00", 30),
+            new PlusChart.Datum("14:00", 47),
+            new PlusChart.Datum("16:00", 64),
+            new PlusChart.Datum("18:00", 81),
+            new PlusChart.Datum("20:00", 98),
+            new PlusChart.Datum("22:00", 15))),
+          new PlusChart.Series("周日", List.of(
+            new PlusChart.Datum("0:00", 51),
+            new PlusChart.Datum("2:00", 68),
+            new PlusChart.Datum("4:00", 85),
+            new PlusChart.Datum("6:00", 2),
+            new PlusChart.Datum("8:00", 19),
+            new PlusChart.Datum("10:00", 36),
+            new PlusChart.Datum("12:00", 53),
+            new PlusChart.Datum("14:00", 70),
+            new PlusChart.Datum("16:00", 87),
+            new PlusChart.Datum("18:00", 4),
+            new PlusChart.Datum("20:00", 21),
+            new PlusChart.Datum("22:00", 38))))),
+        new ChartExample("热力图", PlusChart.Kind.HEATMAP, 3, "建筑用能时段", "kWh", 100, List.of(
+          new PlusChart.Series("周一", List.of(
+            new PlusChart.Datum("0:00", 26),
+            new PlusChart.Datum("2:00", 43),
+            new PlusChart.Datum("4:00", 60),
+            new PlusChart.Datum("6:00", 77),
+            new PlusChart.Datum("8:00", 94),
+            new PlusChart.Datum("10:00", 11),
+            new PlusChart.Datum("12:00", 28),
+            new PlusChart.Datum("14:00", 45),
+            new PlusChart.Datum("16:00", 62),
+            new PlusChart.Datum("18:00", 79),
+            new PlusChart.Datum("20:00", 96),
+            new PlusChart.Datum("22:00", 13))),
+          new PlusChart.Series("周二", List.of(
+            new PlusChart.Datum("0:00", 49),
+            new PlusChart.Datum("2:00", 66),
+            new PlusChart.Datum("4:00", 83),
+            new PlusChart.Datum("6:00", 0),
+            new PlusChart.Datum("8:00", 17),
+            new PlusChart.Datum("10:00", 34),
+            new PlusChart.Datum("12:00", 51),
+            new PlusChart.Datum("14:00", 68),
+            new PlusChart.Datum("16:00", 85),
+            new PlusChart.Datum("18:00", 2),
+            new PlusChart.Datum("20:00", 19),
+            new PlusChart.Datum("22:00", 36))),
+          new PlusChart.Series("周三", List.of(
+            new PlusChart.Datum("0:00", 72),
+            new PlusChart.Datum("2:00", 89),
+            new PlusChart.Datum("4:00", 6),
+            new PlusChart.Datum("6:00", 23),
+            new PlusChart.Datum("8:00", 40),
+            new PlusChart.Datum("10:00", 57),
+            new PlusChart.Datum("12:00", 74),
+            new PlusChart.Datum("14:00", 91),
+            new PlusChart.Datum("16:00", 8),
+            new PlusChart.Datum("18:00", 25),
+            new PlusChart.Datum("20:00", 42),
+            new PlusChart.Datum("22:00", 59))),
+          new PlusChart.Series("周四", List.of(
+            new PlusChart.Datum("0:00", 95),
+            new PlusChart.Datum("2:00", 12),
+            new PlusChart.Datum("4:00", 29),
+            new PlusChart.Datum("6:00", 46),
+            new PlusChart.Datum("8:00", 63),
+            new PlusChart.Datum("10:00", 80),
+            new PlusChart.Datum("12:00", 97),
+            new PlusChart.Datum("14:00", 14),
+            new PlusChart.Datum("16:00", 31),
+            new PlusChart.Datum("18:00", 48),
+            new PlusChart.Datum("20:00", 65),
+            new PlusChart.Datum("22:00", 82))),
+          new PlusChart.Series("周五", List.of(
+            new PlusChart.Datum("0:00", 18),
+            new PlusChart.Datum("2:00", 35),
+            new PlusChart.Datum("4:00", 52),
+            new PlusChart.Datum("6:00", 69),
+            new PlusChart.Datum("8:00", 86),
+            new PlusChart.Datum("10:00", 3),
+            new PlusChart.Datum("12:00", 20),
+            new PlusChart.Datum("14:00", 37),
+            new PlusChart.Datum("16:00", 54),
+            new PlusChart.Datum("18:00", 71),
+            new PlusChart.Datum("20:00", 88),
+            new PlusChart.Datum("22:00", 5))),
+          new PlusChart.Series("周六", List.of(
+            new PlusChart.Datum("0:00", 41),
+            new PlusChart.Datum("2:00", 58),
+            new PlusChart.Datum("4:00", 75),
+            new PlusChart.Datum("6:00", 92),
+            new PlusChart.Datum("8:00", 9),
+            new PlusChart.Datum("10:00", 26),
+            new PlusChart.Datum("12:00", 43),
+            new PlusChart.Datum("14:00", 60),
+            new PlusChart.Datum("16:00", 77),
+            new PlusChart.Datum("18:00", 94),
+            new PlusChart.Datum("20:00", 11),
+            new PlusChart.Datum("22:00", 28))),
+          new PlusChart.Series("周日", List.of(
+            new PlusChart.Datum("0:00", 64),
+            new PlusChart.Datum("2:00", 81),
+            new PlusChart.Datum("4:00", 98),
+            new PlusChart.Datum("6:00", 15),
+            new PlusChart.Datum("8:00", 32),
+            new PlusChart.Datum("10:00", 49),
+            new PlusChart.Datum("12:00", 66),
+            new PlusChart.Datum("14:00", 83),
+            new PlusChart.Datum("16:00", 0),
+            new PlusChart.Datum("18:00", 17),
+            new PlusChart.Datum("20:00", 34),
+            new PlusChart.Datum("22:00", 51))))),
+        new ChartExample("矩形树图", PlusChart.Kind.TREEMAP, 1, "业务收入分布", "%", 100, List.of(
+          new PlusChart.Series("%", List.of(
+            new PlusChart.Datum("分区1", 40),
+            new PlusChart.Datum("分区2", 25),
+            new PlusChart.Datum("分区3", 20),
+            new PlusChart.Datum("分区4", 15))))),
+        new ChartExample("矩形树图", PlusChart.Kind.TREEMAP, 2, "服务资源占用", "%", 100, List.of(
+          new PlusChart.Series("%", List.of(
+            new PlusChart.Datum("分区1", 35),
+            new PlusChart.Datum("分区2", 30),
+            new PlusChart.Datum("分区3", 20),
+            new PlusChart.Datum("分区4", 15))))),
+        new ChartExample("矩形树图", PlusChart.Kind.TREEMAP, 3, "区域耗能份额", "%", 100, List.of(
+          new PlusChart.Series("%", List.of(
+            new PlusChart.Datum("分区1", 45),
+            new PlusChart.Datum("分区2", 20),
+            new PlusChart.Datum("分区3", 20),
+            new PlusChart.Datum("分区4", 15))))),
+        new ChartExample("漏斗图", PlusChart.Kind.FUNNEL, 1, "访客到付费", "人", 100, List.of(
+          new PlusChart.Series("人", List.of(
+            new PlusChart.Datum("访问", 1200),
+            new PlusChart.Datum("注册", 860),
+            new PlusChart.Datum("试用", 520),
+            new PlusChart.Datum("付费", 240))))),
+        new ChartExample("漏斗图", PlusChart.Kind.FUNNEL, 2, "请求到成功", "次", 100, List.of(
+          new PlusChart.Series("次", List.of(
+            new PlusChart.Datum("接入", 1500),
+            new PlusChart.Datum("校验", 1240),
+            new PlusChart.Datum("路由", 980),
+            new PlusChart.Datum("成功", 820))))),
+        new ChartExample("漏斗图", PlusChart.Kind.FUNNEL, 3, "线索到改造", "项", 100, List.of(
+          new PlusChart.Series("项", List.of(
+            new PlusChart.Datum("线索", 800),
+            new PlusChart.Datum("诊断", 580),
+            new PlusChart.Datum("立项", 340),
+            new PlusChart.Datum("完成", 180))))),
+        new ChartExample("桑基图", PlusChart.Kind.SANKEY, 1, "渠道流量去向", "百人", 100, List.of(
+          new PlusChart.Series("来源1", List.of(
+            new PlusChart.Datum("目标1", 25),
+            new PlusChart.Datum("目标2", 17))),
+          new PlusChart.Series("来源2", List.of(
+            new PlusChart.Datum("目标1", 20),
+            new PlusChart.Datum("目标2", 13))),
+          new PlusChart.Series("来源3", List.of(
+            new PlusChart.Datum("目标1", 16),
+            new PlusChart.Datum("目标2", 9))))),
+        new ChartExample("桑基图", PlusChart.Kind.SANKEY, 2, "请求路由分配", "千次", 100, List.of(
+          new PlusChart.Series("来源1", List.of(
+            new PlusChart.Datum("目标1", 28),
+            new PlusChart.Datum("目标2", 12))),
+          new PlusChart.Series("来源2", List.of(
+            new PlusChart.Datum("目标1", 18),
+            new PlusChart.Datum("目标2", 17))),
+          new PlusChart.Series("来源3", List.of(
+            new PlusChart.Datum("目标1", 14),
+            new PlusChart.Datum("目标2", 11))))),
+        new ChartExample("桑基图", PlusChart.Kind.SANKEY, 3, "能源流向分配", "MWh", 100, List.of(
+          new PlusChart.Series("来源1", List.of(
+            new PlusChart.Datum("目标1", 22),
+            new PlusChart.Datum("目标2", 23))),
+          new PlusChart.Series("来源2", List.of(
+            new PlusChart.Datum("目标1", 17),
+            new PlusChart.Datum("目标2", 13))),
+          new PlusChart.Series("来源3", List.of(
+            new PlusChart.Datum("目标1", 11),
+            new PlusChart.Datum("目标2", 14))))),
+        new ChartExample("仪表盘", PlusChart.Kind.GAUGE, 1, "季度目标达成", "%", 100, List.of(
+          new PlusChart.Series("%", List.of(
+            new PlusChart.Datum("已完成", 76))))),
+        new ChartExample("仪表盘", PlusChart.Kind.GAUGE, 2, "容量使用比例", "%", 100, List.of(
+          new PlusChart.Series("%", List.of(
+            new PlusChart.Datum("已完成", 62))))),
+        new ChartExample("仪表盘", PlusChart.Kind.GAUGE, 3, "节能目标进度", "%", 100, List.of(
+          new PlusChart.Series("%", List.of(
+            new PlusChart.Datum("已完成", 84))))),
+        new ChartExample("瀑布图", PlusChart.Kind.WATERFALL, 1, "利润变化拆解", "万元", 100, List.of(
+          new PlusChart.Series("万元", List.of(
+            new PlusChart.Datum("期初", 82),
+            new PlusChart.Datum("新增", 35),
+            new PlusChart.Datum("损耗", -19),
+            new PlusChart.Datum("优化", 28),
+            new PlusChart.Datum("其他", -12))))),
+        new ChartExample("瀑布图", PlusChart.Kind.WATERFALL, 2, "资源变化拆解", "GB", 100, List.of(
+          new PlusChart.Series("GB", List.of(
+            new PlusChart.Datum("期初", 94),
+            new PlusChart.Datum("新增", 35),
+            new PlusChart.Datum("损耗", -19),
+            new PlusChart.Datum("优化", 28),
+            new PlusChart.Datum("其他", -12))))),
+        new ChartExample("瀑布图", PlusChart.Kind.WATERFALL, 3, "碳排变化拆解", "吨", 100, List.of(
+          new PlusChart.Series("吨", List.of(
+            new PlusChart.Datum("期初", 106),
+            new PlusChart.Datum("新增", 35),
+            new PlusChart.Datum("损耗", -19),
+            new PlusChart.Datum("优化", 28),
+            new PlusChart.Datum("其他", -12))))),
+        new ChartExample("箱线图", PlusChart.Kind.BOX_PLOT, 1, "交付耗时分布", "小时", 100, List.of(
+          new PlusChart.Series("小时", List.of(
+            PlusChart.Datum.box("A组", 10, 22, 32, 45, 60),
+            PlusChart.Datum.box("B组", 13, 25, 36, 49, 64),
+            PlusChart.Datum.box("C组", 16, 28, 40, 53, 68),
+            PlusChart.Datum.box("D组", 19, 31, 44, 57, 72),
+            PlusChart.Datum.box("E组", 22, 34, 48, 61, 76))))),
+        new ChartExample("箱线图", PlusChart.Kind.BOX_PLOT, 2, "请求耗时分布", "ms", 100, List.of(
+          new PlusChart.Series("ms", List.of(
+            PlusChart.Datum.box("A组", 13, 25, 35, 48, 63),
+            PlusChart.Datum.box("B组", 16, 28, 39, 52, 67),
+            PlusChart.Datum.box("C组", 19, 31, 43, 56, 71),
+            PlusChart.Datum.box("D组", 22, 34, 47, 60, 75),
+            PlusChart.Datum.box("E组", 25, 37, 51, 64, 79))))),
+        new ChartExample("箱线图", PlusChart.Kind.BOX_PLOT, 3, "工序耗能分布", "kWh", 100, List.of(
+          new PlusChart.Series("kWh", List.of(
+            PlusChart.Datum.box("A组", 16, 28, 38, 51, 66),
+            PlusChart.Datum.box("B组", 19, 31, 42, 55, 70),
+            PlusChart.Datum.box("C组", 22, 34, 46, 59, 74),
+            PlusChart.Datum.box("D组", 25, 37, 50, 63, 78),
+            PlusChart.Datum.box("E组", 28, 40, 54, 67, 82))))),
+        new ChartExample("饼图（扩展）", PlusChart.Kind.PIE, 1, "营收渠道占比", "%", 100, List.of(
+          new PlusChart.Series("%", List.of(
+            new PlusChart.Datum("来源 A", 42),
+            new PlusChart.Datum("来源 B", 28),
+            new PlusChart.Datum("来源 C", 18),
+            new PlusChart.Datum("来源 D", 12)))))
+        );
+    }
+
+    static List<StatExample> statistics() {
+        return List.of(
+        new StatExample("本月成交额", "元", 128640, 118452.0, null, List.of(), "与上月成交额比较；模拟数据。"),
+        new StatExample("近7日访问量", "次", 8520, 7900.0, null, List.of(820.0, 1020.0, 960.0, 1340.0, 1180.0, 1520.0, 1680.0), "七日加总与前一期比较；模拟数据。"),
+        new StatExample("已完成", "项", 760, null, 1000.0, List.of(), "季度目标：完成率 76%，剩余 240 项；模拟数据。")
+        );
+    }
+}

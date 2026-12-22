@@ -2,7 +2,7 @@
 
 从折线、柱形到桑基和箱线，查看每一类图表接收的数据、交互和真实边界。
 
-这两个新增组件与原有 `Statistic` 并行，留在 `puls-controls` 模块，使用 JavaFX Region、Shape、Label、Tooltip 等节点，不嵌 WebView、不执行模板代码、无需脚本/图表依赖。它们复刻附件 A 版的卡片/坐标/语义图例以及 16 种图表和 3 种统计呈现；原版另有历史方向，当前实现没有把它们作为新的主题。Sampler 的 51 个例子使用附件导出的 51 组模拟数据。订单工作台报表则读取真实工作区的数据。
+这两个新增组件与原有 `Statistic` 并行，留在 `plus-controls` 模块，使用 JavaFX Region、Shape、Label、Tooltip 等节点，不嵌 WebView、不执行模板代码、无需脚本/图表依赖。它们复刻附件 A 版的卡片/坐标/语义图例以及 16 种图表和 3 种统计呈现；原版另有历史方向，当前实现没有把它们作为新的主题。Sampler 的 51 个例子使用附件导出的 51 组模拟数据。订单工作台报表则读取真实工作区的数据。
 
 ## 数据和类型
 
@@ -26,18 +26,18 @@
 ## 常见配置
 
 ```java
-var chart = new PulsChart(PulsChart.Kind.LINE);
+var chart = new PlusChart(PlusChart.Kind.LINE);
 chart.setTitle("履约量");
 chart.setSubtitle("最近三个月");
 chart.setYAxisLabel("订单量");
 chart.setValueFormatter(n -> "%.0f 单".formatted(n));
 chart.setXAxisLabel("月份");
-chart.getSeries().setAll(new PulsChart.Series("已出库", List.of(
-    new PulsChart.Datum("1 月", 32),
-    new PulsChart.Datum("2 月", 28),
-    new PulsChart.Datum("3 月", 46)
+chart.getSeries().setAll(new PlusChart.Series("已出库", List.of(
+    new PlusChart.Datum("1 月", 32),
+    new PlusChart.Datum("2 月", 28),
+    new PlusChart.Datum("3 月", 46)
 )));
-chart.getReferenceLines().setAll(new PulsChart.ReferenceLine(40, "月目标"));
+chart.getReferenceLines().setAll(new PlusChart.ReferenceLine(40, "月目标"));
 chart.setLegendInteractive(true);
 chart.setOnSelection(selection -> System.out.println(selection.datum().category()));
 String report = chart.toCsv(); // 应用自行选择保存或复制
@@ -50,7 +50,7 @@ String report = chart.toCsv(); // 应用自行选择保存或复制
 - 点击数据点或聚焦后按 Enter / Space 触发 `setOnSelection`；也可用 `selectionProperty()`、`getSelection()` 和 `clearSelection()`。箭头或 Tab 顺序由宿主界面安排，图表不会强制占键。
 - `toCsv()` 返回数据而不强制写文件或访问剪贴板；CSV 文本字段转义并隔离会被表格软件当作公式的前缀。它导出全部输入系列（包括隐藏的数据）；不会误把派生项写成来源数据。JavaFX 可按标准 Node.snapshot 输出本地图像，当前实现没有直接实现 SVG 渲染或 JSON 输入 API。
 
-`PulsStatisticCard`：使用 `setTitle`、`setValue`、`setUnit`、`setValueFormatter` 显示主指标；可分别使用 `setPreviousValue`（环比）、`getTrend().setAll(...)`（迷你走势）、`setTargetValue`（目标进度）。`setHigherIsBetter(false)` 适用于耗时、缺货等下降为好的指标；可为空的比较值/目标传 `null` 隐藏；无数据用 `Double.NaN` 表示，而不误写成零。上一期为零时显示绝对变化。不依赖历史监听或模拟实时数据。
+`PlusStatisticCard`：使用 `setTitle`、`setValue`、`setUnit`、`setValueFormatter` 显示主指标；可分别使用 `setPreviousValue`（环比）、`getTrend().setAll(...)`（迷你走势）、`setTargetValue`（目标进度）。`setHigherIsBetter(false)` 适用于耗时、缺货等下降为好的指标；可为空的比较值/目标传 `null` 隐藏；无数据用 `Double.NaN` 表示，而不误写成零。上一期为零时显示绝对变化。不依赖历史监听或模拟实时数据。
 
 ## 各图型的实窗预览
 

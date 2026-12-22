@@ -1,6 +1,6 @@
 import atlantafx.base.theme.PrimerLight;
 import atlantafx.base.theme.PrimerDark;
-import io.github.aevorineon.atlantafxpuls.controls.*;
+import io.github.aevorineon.atlantafxplus.controls.*;
 import javafx.animation.*;
 import javafx.application.*;
 import javafx.scene.*;

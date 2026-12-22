@@ -17,7 +17,7 @@ AtlantaFX PLUS 把 AtlantaFX 原版控件、布局及主题，与本项目的 PL
 | --- | --- |
 | `base` | 原版控件、布局、主题入口和工具；包含本项目附带的主题。 |
 | `styles` | 主题源码及分发的 CSS。 |
-| `puls-controls` | PLUS 独立控件和组合 API：表单、数据展示、反馈、图表与滚动条等。 |
+| `plus-controls` | PLUS 独立控件和组合 API：表单、数据展示、反馈、图表与滚动条等。 |
 | `decorations`、`spins` | 可选窗口装饰和加载动画模块。 |
 | `validation` | 可选表单校验库，包含在默认构建中。 |
 | `scene-builder` | 可用 `upstream-extras` 配置加入 Maven 构建的可选工具。 |

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-import io.github.aevorineon.atlantafxpuls.controls.Cascader;
+import io.github.aevorineon.atlantafxplus.controls.Cascader;
 import javafx.application.*;
 import javafx.scene.Scene;
 import javafx.scene.control.*;

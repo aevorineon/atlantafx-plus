@@ -1,14 +1,14 @@
 /* SPDX-License-Identifier: MIT */
 import atlantafx.base.controls.ModalPane;
 import atlantafx.base.controls.Spin;
-import io.github.aevorineon.atlantafxpuls.controls.PulsLoading;
+import io.github.aevorineon.atlantafxplus.controls.PlusLoading;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import atlantafx.base.theme.PrimerDark;
 import atlantafx.sampler.Launcher;
 import atlantafx.sampler.event.DefaultEventBus;
 import atlantafx.sampler.event.NavEvent;
-import atlantafx.sampler.page.puls.PulsFeedbackPage;
+import atlantafx.sampler.page.plus.PlusFeedbackPage;
 import atlantafx.sampler.theme.SamplerTheme;
 import atlantafx.sampler.theme.ThemeManager;
 import java.util.List;
@@ -58,12 +58,12 @@ public final class FeedbackPanelsProbe {
                     ThemeManager.getInstance().setTheme(new SamplerTheme(new PrimerDark()));
                 }
                 root = stage.getScene().getRoot();
-                DefaultEventBus.getInstance().publish(new NavEvent(PulsFeedbackPage.class));
+                DefaultEventBus.getInstance().publish(new NavEvent(PlusFeedbackPage.class));
                 return null;
             });
-            until("反馈页面挂载", () -> root.lookup("#puls-feedback-page") instanceof Parent);
+            until("反馈页面挂载", () -> root.lookup("#plus-feedback-page") instanceof Parent);
             fx(() -> {
-                page = (Parent) root.lookup("#puls-feedback-page");
+                page = (Parent) root.lookup("#plus-feedback-page");
                 document = (ScrollPane) page.lookup(".scroll-pane");
                 return null;
             });
@@ -87,14 +87,14 @@ public final class FeedbackPanelsProbe {
     }
 
     private static void directions(String side) throws Exception {
-        reveal("puls-feedback-edge-" + side);
-        var modal = fx(() -> (ModalPane) page.lookup("#puls-feedback-modal"));
+        reveal("plus-feedback-edge-" + side);
+        var modal = fx(() -> (ModalPane) page.lookup("#plus-feedback-modal"));
         double scroll = fx(() -> document.getVvalue());
-        fx(() -> { click(find("puls-feedback-edge-" + side)); return null; });
+        fx(() -> { click(find("plus-feedback-edge-" + side)); return null; });
         until("模态开启 " + side, modal::isDisplay);
         Thread.sleep(320);
         fx(() -> {
-            var panel = bounds(find("puls-feedback-edge-panel"));
+            var panel = bounds(find("plus-feedback-edge-panel"));
             var viewport = bounds(modal);
             var toc = outlineLayer(modal);
             need(modal.getViewOrder() < toc.getViewOrder(),
@@ -105,9 +105,9 @@ public final class FeedbackPanelsProbe {
                 case "bottom" -> near(panel.getMaxY(), viewport.getMaxY()) && panel.getWidth() > 0.8 * viewport.getWidth();
                 default -> near(panel.getMinX(), viewport.getMinX()) && panel.getHeight() > 0.8 * viewport.getHeight();
             }, "工作面板几何 " + side + " " + panel + " / " + viewport);
-            var bar = (MenuBar) find("puls-feedback-edge-menu");
+            var bar = (MenuBar) find("plus-feedback-edge-menu");
             bar.getMenus().getFirst().getItems().getFirst().fire();
-            var input = (TextField) find("puls-feedback-edge-input");
+            var input = (TextField) find("plus-feedback-edge-input");
             need(!input.getText().isEmpty() && input.isEditable(), "菜单真实填入文本");
             if ("right".equals(side)) screenshot("feedback-right");
             input.requestFocus();
@@ -115,11 +115,11 @@ public final class FeedbackPanelsProbe {
             new Robot().keyType(KeyCode.A);
             return null;
         });
-        until("输入真实按键", () -> ((TextField)find("puls-feedback-edge-input")).getText().endsWith("a"));
-        fx(() -> { click(find("puls-feedback-edge-save")); return null; });
+        until("输入真实按键", () -> ((TextField)find("plus-feedback-edge-input")).getText().endsWith("a"));
+        fx(() -> { click(find("plus-feedback-edge-save")); return null; });
         until("模态结束及目录层还原", () -> !modal.isDisplay() && outlineLayer(modal).getViewOrder() == -20.0);
         fx(() -> {
-            need(((Label)find("puls-feedback-edge-value")).getText().endsWith("a"), "保存实际输入");
+            need(((Label)find("plus-feedback-edge-value")).getText().endsWith("a"), "保存实际输入");
             need(Math.abs(document.getVvalue()-scroll)<.025, "后台翻到另一段");
             return null;
         });
@@ -133,23 +133,23 @@ public final class FeedbackPanelsProbe {
     }
 
     private static void styleStates() throws Exception {
-        reveal("puls-feedback-progress-ring");
+        reveal("plus-feedback-progress-ring");
         fx(() -> {
-            need(((ProgressIndicator)find("puls-feedback-progress-ring")).getProgress()==.72, "圆环");
-            need(((ProgressBar)find("puls-feedback-meter-success")).getProgress()==1, "完成");
-            need(((ProgressBar)find("puls-feedback-meter-warning")).getProgress()==.68, "待确认");
-            need(((ProgressBar)find("puls-feedback-meter-danger")).getProgress()==.52, "异常");
-            need(((ProgressBar)find("puls-feedback-meter-unknown")).isIndeterminate(), "未知");
+            need(((ProgressIndicator)find("plus-feedback-progress-ring")).getProgress()==.72, "圆环");
+            need(((ProgressBar)find("plus-feedback-meter-success")).getProgress()==1, "完成");
+            need(((ProgressBar)find("plus-feedback-meter-warning")).getProgress()==.68, "待确认");
+            need(((ProgressBar)find("plus-feedback-meter-danger")).getProgress()==.52, "异常");
+            need(((ProgressBar)find("plus-feedback-meter-unknown")).isIndeterminate(), "未知");
             return null;
         });
     }
 
     private static void fullLoader() throws Exception {
-        reveal("puls-feedback-fullscreen-loading-open");
-        var open = fx(() -> find("puls-feedback-fullscreen-loading-open"));
+        reveal("plus-feedback-fullscreen-loading-open");
+        var open = fx(() -> find("plus-feedback-fullscreen-loading-open"));
         double scroll = fx(document::getVvalue);
         fx(() -> { click(open); return null; });
-        String maskId = "#puls-feedback-fullscreen-loading-mask";
+        String maskId = "#plus-feedback-fullscreen-loading-mask";
         until("全窗口覆盖", () -> root.lookup(maskId) != null);
         until("全窗口原生不确定进度", () -> root.lookup(maskId).lookup(".ap-loading-spinner") instanceof ProgressIndicator i
             && i.isIndeterminate());
@@ -171,17 +171,17 @@ public final class FeedbackPanelsProbe {
             return null;
         });
         until("全窗口停止", () -> root.lookup(maskId) == null
-            && ((Label)find("puls-feedback-fullscreen-loading-result")).getText().startsWith("已取消"));
+            && ((Label)find("plus-feedback-fullscreen-loading-result")).getText().startsWith("已取消"));
         until("关闭后返回来源焦点", () -> stage.getScene().getFocusOwner() == open);
     }
 
     private static void dataLoader() throws Exception {
-        reveal("puls-feedback-data-loading-open");
-        fx(() -> { click(find("puls-feedback-data-loading-open")); return null; });
-        String maskId = "#puls-feedback-data-loading-mask";
-        var table = fx(() -> (TableView<?>)find("puls-feedback-loading-table"));
+        reveal("plus-feedback-data-loading-open");
+        fx(() -> { click(find("plus-feedback-data-loading-open")); return null; });
+        String maskId = "#plus-feedback-data-loading-mask";
+        var table = fx(() -> (TableView<?>)find("plus-feedback-loading-table"));
         until("数据遮罩显示", () -> root.lookup(maskId) != null);
-        reveal("puls-feedback-data-loading-stop");
+        reveal("plus-feedback-data-loading-stop");
         fx(() -> {
             var overlay = bounds(root.lookup(maskId));
             var data = bounds(table);
@@ -196,14 +196,14 @@ public final class FeedbackPanelsProbe {
             need(mask.getAccessibleText().equals("正在读取示例表格")
                 && fill.equals(javafx.scene.paint.Color.rgb(81, 113, 150, .45)), "自定义提示和遮罩背景生效");
             screenshot("feedback-data-loading");
-            click(find("puls-feedback-data-loading-stop"));
+            click(find("plus-feedback-data-loading-stop"));
             return null;
         });
         until("取消后旧数据", () -> root.lookup(maskId) == null && table.getItems().size()==2 && !table.isDisabled());
-        reveal("puls-feedback-data-loading-custom");
-        fx(() -> { click(find("puls-feedback-data-loading-custom")); return null; });
-        reveal("puls-feedback-data-loading-open");
-        fx(() -> { click(find("puls-feedback-data-loading-open")); return null; });
+        reveal("plus-feedback-data-loading-custom");
+        fx(() -> { click(find("plus-feedback-data-loading-custom")); return null; });
+        reveal("plus-feedback-data-loading-open");
+        fx(() -> { click(find("plus-feedback-data-loading-open")); return null; });
         until("关掉自定义后改用标准旋转指示", () -> root.lookup(maskId) != null
             && root.lookup(maskId).lookup(".ap-loading-spinner") instanceof ProgressIndicator i && i.isIndeterminate());
         until("第二轮加载后数据替换", () -> root.lookup(maskId) == null && table.getItems().size()==3);
@@ -233,7 +233,7 @@ public final class FeedbackPanelsProbe {
     }
 
     private static void screenshot(String name) {
-        var folder = System.getProperty("puls.feedback.screens", "");
+        var folder = System.getProperty("plus.feedback.screens", "");
         if (folder.isBlank()) return;
         try {
             var path = java.nio.file.Path.of(folder);

@@ -11,7 +11,7 @@
 | `AdminFeedback` | `message(node, text, tone)`、`notify(stack, title, text, tone)` | 短提示与有标题的通知；返回底层 Handle。 |
 | `AdminFeedback` | `confirm(pane, title, text)`、`alert(pane, title, text, tone)`、`popconfirm(anchor, text, configure)` | 确认、提示框和锚点气泡。确认返回 `MessageBox.Session`，可判断明确的动作。 |
 | `AdminFeedback` | `trackLoading(stack, text, task)` | 将已有的异步操作与独立宿主的遮罩绑定。 |
-| `AdminForms` | `create()`、`create(layout)`、`section(title, description, fields...)`、`submit(form, save)` | 初始化 `PulsForm`；校验通过后才交接给保存用例。 |
+| `AdminForms` | `create()`、`create(layout)`、`section(title, description, fields...)`、`submit(form, save)` | 初始化 `PlusForm`；校验通过后才交接给保存用例。 |
 | `AdminTables` | `column(title, getter)`、`observableColumn(title, getter)`、`frame(table)`、`table(columns, rows)`、`query(columns, options)` | 类型安全的表格列、`AtlantaTable`、本地查询分页组合。 |
 | `AdminImages` | `preview(stack, image, title)`、`preview(stack, items, index)` | 在同一窗口使用 PLUS 图片预览；当前方法不会发出网络请求或读文件。 |
 
@@ -54,20 +54,20 @@ AdminDialogs.show(host, preview);
 
 ```java
 import atlantafx.orders.scaffold.ui.AdminFeedback;
-import io.github.aevorineon.atlantafxpuls.controls.MessageBox;
-import io.github.aevorineon.atlantafxpuls.controls.PulsMessageToast;
+import io.github.aevorineon.atlantafxplus.controls.MessageBox;
+import io.github.aevorineon.atlantafxplus.controls.PlusMessageToast;
 
 // 在按钮事件中：
 AdminFeedback.confirm(host, "提交申请", "要继续提交这份申请吗？",
         options -> options.confirmButtonText("提交").cancelButtonText("返回"))
     .result().thenAccept(result -> {
         if (result.action() == MessageBox.Action.CONFIRM) {
-            AdminFeedback.message(host, "已确认", PulsMessageToast.Tone.SUCCESS);
+            AdminFeedback.message(host, "已确认", PlusMessageToast.Tone.SUCCESS);
         }
     });
 ```
 
-接入实际写入时，把保存服务放在确认分支；当前示例只展示提示。关闭、取消和 Esc 都不视为确认。长耗时写入交给后台任务，并在服务层重新检查权限。调用成功之后再显示「保存成功」，不要把用户点了确认等同于业务写入成功。完整定制请看 [MessageBox](../plus/message-box.md)；`notify` 也有接受底层 `PulsNotification.Options` 的重载。
+接入实际写入时，把保存服务放在确认分支；当前示例只展示提示。关闭、取消和 Esc 都不视为确认。长耗时写入交给后台任务，并在服务层重新检查权限。调用成功之后再显示「保存成功」，不要把用户点了确认等同于业务写入成功。完整定制请看 [MessageBox](../plus/message-box.md)；`notify` 也有接受底层 `PlusNotification.Options` 的重载。
 
 ## 列定义、模糊搜索和分页
 
@@ -106,12 +106,12 @@ query.replaceRows(List.of(new Asset("EQ-001", "扫描仪"), new Asset("EQ-002", 
 
 ```java
 var form = AdminForms.create(new AdminForms.Layout(
-    PulsForm.LabelPosition.TOP, 120, PulsForm.Size.DEFAULT, false));
+    PlusForm.LabelPosition.TOP, 120, PlusForm.Size.DEFAULT, false));
 var section = AdminForms.section("基本资料", "名称和编号用于搜索。", form);
 // 页面表单可以挂 section；弹窗里的单组简单表单直接挂 form。
 ```
 
-按 [PulsForm](../plus/puls-form.md) 的用法加字段和规则。在已挂载的表单中调用 `AdminForms.submit(form, saveTask)`，其中 `saveTask` 立即返回一个 `CompletionStage<T>`。正常结束的 `Submission` 有五种状态：
+按 [PlusForm](../plus/plus-form.md) 的用法加字段和规则。在已挂载的表单中调用 `AdminForms.submit(form, saveTask)`，其中 `saveTask` 立即返回一个 `CompletionStage<T>`。正常结束的 `Submission` 有五种状态：
 
 | 状态 | 业务回调 |
 | --- | --- |

@@ -5,10 +5,10 @@ import atlantafx.orders.scaffold.ui.AdminFeedback;
 import atlantafx.orders.scaffold.ui.AdminForms;
 import atlantafx.orders.scaffold.ui.AdminImages;
 import atlantafx.orders.scaffold.ui.AdminTables;
-import io.github.aevorineon.atlantafxpuls.controls.MessageBox;
-import io.github.aevorineon.atlantafxpuls.controls.PulsForm;
-import io.github.aevorineon.atlantafxpuls.controls.PulsMessageToast;
-import io.github.aevorineon.atlantafxpuls.controls.PulsNotification;
+import io.github.aevorineon.atlantafxplus.controls.MessageBox;
+import io.github.aevorineon.atlantafxplus.controls.PlusForm;
+import io.github.aevorineon.atlantafxplus.controls.PlusMessageToast;
+import io.github.aevorineon.atlantafxplus.controls.PlusNotification;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -120,12 +120,12 @@ public final class OrdersScaffoldUiProbe {
                 ((Button) query.table().getPlaceholder().lookup("#admin-query-empty-reset")).fire();
                 check(names().equals(List.of("Recovered"))
                     && query.resultStateProperty().get() == AdminTables.ResultState.ROWS, "重试后退出失败态");
-                var toast = AdminFeedback.message(main, "已完成", PulsMessageToast.Tone.SUCCESS);
+                var toast = AdminFeedback.message(main, "已完成", PlusMessageToast.Tone.SUCCESS);
                 check(toast.isShowing(), "真实 toast");
                 toast.close();
                 var a = AdminFeedback.installNotifications(main);
                 var b = AdminFeedback.installNotifications(other);
-                var notice = AdminFeedback.notify(main, "入库记录", "已保存", PulsNotification.Tone.SUCCESS);
+                var notice = AdminFeedback.notify(main, "入库记录", "已保存", PlusNotification.Tone.SUCCESS);
                 check(a.getActiveCount() == 1 && b.getActiveCount() == 0, "仅指定宿主有通知");
                 notice.close();
                 check(a.getActiveCount() == 0, "通知可关闭");
@@ -141,8 +141,8 @@ public final class OrdersScaffoldUiProbe {
                 check(bubble.isShowing() && bubble.getWidth() == 250, "气泡锚定并保留配置");
                 bubble.dismiss();
                 var image = new WritableImage(20, 20);
-                var images = List.of(new io.github.aevorineon.atlantafxpuls.controls.ImageViewPane.Item(image, "第一张"),
-                    new io.github.aevorineon.atlantafxpuls.controls.ImageViewPane.Item(image, "第二张"));
+                var images = List.of(new io.github.aevorineon.atlantafxplus.controls.ImageViewPane.Item(image, "第一张"),
+                    new io.github.aevorineon.atlantafxplus.controls.ImageViewPane.Item(image, "第二张"));
                 check(AdminImages.preview(root, images, 1), "预览第二张");
                 check(!AdminImages.preview(root, image, "不能叠开"), "同宿主防止双预览");
                 ((Button) root.lookup("#ap-image-close")).fire();
@@ -153,7 +153,7 @@ public final class OrdersScaffoldUiProbe {
             var closedOnFx = new AtomicReference<>(false);
             fx(() -> {
                 completion.set(AdminFeedback.trackLoading(main,
-                    new io.github.aevorineon.atlantafxpuls.controls.PulsLoading.Options(
+                    new io.github.aevorineon.atlantafxplus.controls.PlusLoading.Options(
                         "读取", true, null, null, null, () -> closedOnFx.set(Platform.isFxApplicationThread())),
                     () -> task).toCompletableFuture());
                 check(main.lookup(".ap-loading-mask") != null, "加载遮罩已显示");
@@ -193,7 +193,7 @@ public final class OrdersScaffoldUiProbe {
             var form = AdminForms.create();
             var text = new TextField();
             form.addRulesField("name", "名称", text, text.textProperty(),
-                List.of(PulsForm.Rule.sync(value -> value.isBlank() ? "必填" : null, PulsForm.Trigger.SUBMIT)));
+                List.of(PlusForm.Rule.sync(value -> value.isBlank() ? "必填" : null, PlusForm.Trigger.SUBMIT)));
             var fieldSection = AdminForms.section("测试字段", "仅作验证", form);
             body.getChildren().add(fieldSection);
             check(fieldSection.getStyleClass().contains("admin-form-section") && form.getParent() == fieldSection,
@@ -214,7 +214,7 @@ public final class OrdersScaffoldUiProbe {
             var pending = AdminForms.create();
             var text = new TextField("有效值");
             pending.addRulesField("async", "异步字段", text, text.textProperty(),
-                List.of(PulsForm.Rule.async(_ -> validation, PulsForm.Trigger.SUBMIT)));
+                List.of(PlusForm.Rule.async(_ -> validation, PlusForm.Trigger.SUBMIT)));
             body.getChildren().add(pending);
             running.set(AdminForms.submit(pending, () -> CompletableFuture.completedFuture(saves.incrementAndGet()))
                 .toCompletableFuture());
@@ -228,7 +228,7 @@ public final class OrdersScaffoldUiProbe {
             var form = AdminForms.create();
             var input = new TextField("第二次异步验证");
             form.addRulesField("async", "字段", input, input.textProperty(),
-                List.of(PulsForm.Rule.async(_ -> cancelLater, PulsForm.Trigger.SUBMIT)));
+                List.of(PlusForm.Rule.async(_ -> cancelLater, PlusForm.Trigger.SUBMIT)));
             body.getChildren().add(form);
             running.set(AdminForms.submit(form, () -> CompletableFuture.completedFuture(saves.incrementAndGet()))
                 .toCompletableFuture());

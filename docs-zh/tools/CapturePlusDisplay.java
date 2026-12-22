@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 import atlantafx.base.theme.PrimerLight;
-import io.github.aevorineon.atlantafxpuls.controls.*;
-import io.github.aevorineon.atlantafxpuls.controls.PulsChart.*;
+import io.github.aevorineon.atlantafxplus.controls.*;
+import io.github.aevorineon.atlantafxplus.controls.PlusChart.*;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -44,7 +44,7 @@ public class CapturePlusDisplay extends Application {
     record Shot(String slug, String title, int width, int height, Consumer<StackPane> populate,
                 boolean useDesktop, boolean hoverChart) {}
     final ArrayDeque<Shot> queue = new ArrayDeque<>();
-    final Path output = Path.of(System.getProperty("puls.docs.shots", "docs-zh/guide/assets/components/plus"));
+    final Path output = Path.of(System.getProperty("plus.docs.shots", "docs-zh/guide/assets/components/plus"));
     Stage stage;
     PlusTrayNotification desktop;
     Popconfirm confirmation;
@@ -61,7 +61,7 @@ public class CapturePlusDisplay extends Application {
         stage.setTitle("AtlantaFX PLUS 文档实窗截图");
         stage.setX(60); stage.setY(58);
         prepare();
-        String only = System.getProperty("puls.docs.only");
+        String only = System.getProperty("plus.docs.only");
         if (only != null) {
             var selected = Set.of(only.split(","));
             queue.removeIf(shot -> !selected.contains(shot.slug()));
@@ -84,7 +84,7 @@ public class CapturePlusDisplay extends Application {
         var host = new StackPane();
         host.setStyle("-fx-background-color: -color-bg-default; -fx-padding: 22;");
         var scene = new Scene(host, shot.width(), shot.height());
-        PulsStyles.install(scene);
+        PlusStyles.install(scene);
         stage.setScene(scene);
         stage.setWidth(shot.width()); stage.setHeight(shot.height());
         stage.show();
@@ -95,7 +95,7 @@ public class CapturePlusDisplay extends Application {
         host.applyCss(); host.layout();
         defer(100, () -> {
             if (shot.hoverChart()) {
-                var marks = new ArrayList<>(host.lookupAll(".puls-chart-mark"));
+                var marks = new ArrayList<>(host.lookupAll(".plus-chart-mark"));
                 if (marks.isEmpty()) throw new AssertionError("没有数据标记");
                 var mark=marks.get(2);
                 var bounds = mark.localToScreen(mark.getBoundsInLocal());
@@ -121,7 +121,7 @@ public class CapturePlusDisplay extends Application {
         host.applyCss(); host.layout();
         if (confirmation != null && !confirmation.isShowing()) throw new AssertionError("气泡尚未显示：" + shot.slug());
         if (guide != null && !guide.isShowing()) throw new AssertionError("引导尚未显示");
-        if (shot.hoverChart() && ((PulsChart)host.getChildren().getFirst()).getCrosshairPosition() == null)
+        if (shot.hoverChart() && ((PlusChart)host.getChildren().getFirst()).getCrosshairPosition() == null)
             throw new AssertionError("鼠标未激活十字线");
         WritableImage screenshot;
         if (shot.slug().equals("plus-tray-notification")) {
@@ -194,12 +194,12 @@ public class CapturePlusDisplay extends Application {
             return row(a,b,c);
         });
         simple("border","边框 · 线型与分隔线",530,182,() -> stack(
-            new io.github.aevorineon.atlantafxpuls.controls.Border(label("待核对项目"), io.github.aevorineon.atlantafxpuls.controls.Border.Variant.DASHED),
-            io.github.aevorineon.atlantafxpuls.controls.Border.rule(Orientation.HORIZONTAL,
-                io.github.aevorineon.atlantafxpuls.controls.Border.Variant.SOLID,"交接记录",
-                io.github.aevorineon.atlantafxpuls.controls.Border.Caption.CENTER)));
+            new io.github.aevorineon.atlantafxplus.controls.Border(label("待核对项目"), io.github.aevorineon.atlantafxplus.controls.Border.Variant.DASHED),
+            io.github.aevorineon.atlantafxplus.controls.Border.rule(Orientation.HORIZONTAL,
+                io.github.aevorineon.atlantafxplus.controls.Border.Variant.SOLID,"交接记录",
+                io.github.aevorineon.atlantafxplus.controls.Border.Caption.CENTER)));
         simple("borders","边框组合 · 库存风险卡",500,155,() -> Borders.wrap(label("安全库存低于阈值"))
-            .lineBorder().style(io.github.aevorineon.atlantafxpuls.controls.Border.Variant.DASHED)
+            .lineBorder().style(io.github.aevorineon.atlantafxplus.controls.Border.Variant.DASHED)
             .color(AMBER).padding(15).title("库存风险").build().build());
         simple("countdown","倒计时 · 截止时间",500,165,() -> {
             Instant now = Instant.parse("2026-12-19T06:00:00Z");
@@ -220,7 +220,7 @@ public class CapturePlusDisplay extends Application {
         },false);
         overlay("plus-tray-notification","桌面角落通知",520,200,host -> {
             backdrop(host,"桌面角落通知","JavaFX 应用侧托盘通知");
-            desktop = new PlusTrayNotification(stage,"存档完成","保存了 4 份合成交接清单",PulsNotification.Tone.SUCCESS);
+            desktop = new PlusTrayNotification(stage,"存档完成","保存了 4 份合成交接清单",PlusNotification.Tone.SUCCESS);
             desktop.setAnimation(PlusTrayNotification.Animation.FADE); desktop.showPersistent();
         },true);
         overlay("popconfirm","气泡确认",560,320,host -> {
@@ -243,60 +243,60 @@ public class CapturePlusDisplay extends Application {
             confirmation.setPlacement(BubblePlacement.ABOVE_END);
             defer(40, () -> { if (!confirmation.show(anchor)) throw new AssertionError("无法显示气泡"); });
         },true);
-        simple("puls-chart","从数据到原生图表",630,320,() -> chart(Kind.LINE));
-        simple("puls-chart-appearance","图表外观 · 标记圆角、列宽和配色",620,315,() -> {
-            var chart=chart(Kind.BAR); var a=PulsChartAppearance.defaults();
+        simple("plus-chart","从数据到原生图表",630,320,() -> chart(Kind.LINE));
+        simple("plus-chart-appearance","图表外观 · 标记圆角、列宽和配色",620,315,() -> {
+            var chart=chart(Kind.BAR); var a=PlusChartAppearance.defaults();
             chart.setAppearance(a.withMarks(a.marks().withColumnFill(.54).withBarCorner(9)).withPalette(List.of(BLUE,GREEN)));
             return chart;
         });
-        simple("puls-close-button","关闭按钮 · 组合到详情页",520,154,() -> {
-            var close=PulsCloseButton.create("关闭商品详情");
+        simple("plus-close-button","关闭按钮 · 组合到详情页",520,154,() -> {
+            var close=PlusCloseButton.create("关闭商品详情");
             var filler=new Region(); HBox.setHgrow(filler,Priority.ALWAYS);
             var header=row(label("商品详情"),filler,close); header.setStyle("-fx-padding:12;-fx-border-color:-color-border-default;-fx-border-radius:6;"); return header;
         });
-        simple("puls-config","复用设置 · 同一徽标上限",560,163,() -> {
-            var cfg = PulsConfig.of(Badge.class).set(Badge::setMaximum,9);
+        simple("plus-config","复用设置 · 同一徽标上限",560,163,() -> {
+            var cfg = PlusConfig.of(Badge.class).set(Badge::setMaximum,9);
             var a=cfg.create(Badge::new); a.setContent(new Button("拣货待办")); a.setCount(12);
             var b=cfg.create(Badge::new); b.setContent(new Button("仓库异常")); b.setCount(23); return row(a,b);
         });
-        add("puls-contribution-heatmap","贡献日历 · 周列与每日色阶",660,335,host -> host.getChildren().setAll(heat()));
-        simple("puls-gauge","仪表盘 · 量程与目标色带",520,330,() -> gauge());
-        overlay("puls-loading","加载遮罩",540,250,host -> {
+        add("plus-contribution-heatmap","贡献日历 · 周列与每日色阶",660,335,host -> host.getChildren().setAll(heat()));
+        simple("plus-gauge","仪表盘 · 量程与目标色带",520,330,() -> gauge());
+        overlay("plus-loading","加载遮罩",540,250,host -> {
             backdrop(host, "订单列表", "正在刷新真实控件的遮罩层（模拟记录）");
-            PulsLoading.show(host,PulsLoading.Options.defaults("正在读取订单…"));
+            PlusLoading.show(host,PlusLoading.Options.defaults("正在读取订单…"));
         },false);
-        overlay("puls-message-toast","九方向轻消息",560,250,host -> {
+        overlay("plus-message-toast","九方向轻消息",560,250,host -> {
             var a=new Button("保存");
             host.getChildren().setAll(a); host.applyCss(); host.layout();
-            PulsMessageToast.show(a,"已保存设置",PulsMessageToast.Tone.SUCCESS,
-                PulsMessageToast.Position.TOP_CENTER,Duration.seconds(3));
-            PulsMessageToast.show(a,"2 条记录待复核",PulsMessageToast.Tone.INFO,
-                PulsMessageToast.Position.BOTTOM_RIGHT,Duration.seconds(3));
+            PlusMessageToast.show(a,"已保存设置",PlusMessageToast.Tone.SUCCESS,
+                PlusMessageToast.Position.TOP_CENTER,Duration.seconds(3));
+            PlusMessageToast.show(a,"2 条记录待复核",PlusMessageToast.Tone.INFO,
+                PlusMessageToast.Position.BOTTOM_RIGHT,Duration.seconds(3));
         },true);
-        overlay("puls-notification","应用内通知",560,264,host -> {
+        overlay("plus-notification","应用内通知",560,264,host -> {
             backdrop(host,"订单工作区","本窗通知 · 下方为模拟数据");
-            PulsNotification.install(host).show(new PulsNotification.Options("更新完成","已重新读取本地工作区",
-                PulsNotification.Tone.SUCCESS,PulsNotification.Position.TOP_RIGHT,Duration.ZERO));
+            PlusNotification.install(host).show(new PlusNotification.Options("更新完成","已重新读取本地工作区",
+                PlusNotification.Tone.SUCCESS,PlusNotification.Position.TOP_RIGHT,Duration.ZERO));
         },false);
-        simple("puls-scroll-bars","滚动策略 · 同窗三种显示方式",655,289,() -> {
+        simple("plus-scroll-bars","滚动策略 · 同窗三种显示方式",655,289,() -> {
             var results = new HBox(12);
-            var modes = List.of(PulsScrollBars.Visibility.ALWAYS,PulsScrollBars.Visibility.HOVER_OR_FOCUS,
-                PulsScrollBars.Visibility.HIDDEN);
+            var modes = List.of(PlusScrollBars.Visibility.ALWAYS,PlusScrollBars.Visibility.HOVER_OR_FOCUS,
+                PlusScrollBars.Visibility.HIDDEN);
             var labels = List.of("常显","悬停或焦点","隐藏但可滚动");
             for (int i=0;i<3;i++) {
                 var list=new ListView<String>(); for(int j=1;j<=18;j++) list.getItems().add("订单 #" + String.format("%03d",j));
-                PulsScrollBars.setLocal(list,new PulsScrollBars.Options(modes.get(i),PulsScrollBars.Style.MINIMAL));
+                PlusScrollBars.setLocal(list,new PlusScrollBars.Options(modes.get(i),PlusScrollBars.Style.MINIMAL));
                 list.setPrefSize(175,170); results.getChildren().add(stack(label(labels.get(i)),list));
             }
             return results;
         });
-        simple("puls-statistic-card","增强统计卡 · 趋势与目标",620,260,() -> {
-            var a=new PulsStatisticCard("拣货完成",76); a.setUnit("单"); a.setPreviousValue(61.0);
+        simple("plus-statistic-card","增强统计卡 · 趋势与目标",620,260,() -> {
+            var a=new PlusStatisticCard("拣货完成",76); a.setUnit("单"); a.setPreviousValue(61.0);
             a.setTargetValue(100.0); a.getTrend().setAll(17.0,37.0,54.0,76.0);
-            var b=new PulsStatisticCard("破损率",1.7); b.setUnit("%"); b.setPreviousValue(2.5); b.setHigherIsBetter(false);
+            var b=new PlusStatisticCard("破损率",1.7); b.setUnit("%"); b.setPreviousValue(2.5); b.setHigherIsBetter(false);
             a.setPrefWidth(240); b.setPrefWidth(240); return row(a,b);
         });
-        simple("puls-styles","同一场景 · JavaFX、AtlantaFX 与 PLUS",570,180,() -> {
+        simple("plus-styles","同一场景 · JavaFX、AtlantaFX 与 PLUS",570,180,() -> {
             var badge = new Badge(new Button("PLUS 待办")); badge.setCount(5);
             return row(new Button("原生按钮"),new atlantafx.base.controls.ToggleSwitch("原版控件"),badge);
         });
@@ -315,7 +315,7 @@ public class CapturePlusDisplay extends Application {
             result.setText(supported ? "SUPPORTED" : "UNSUPPORTED");
             result.setTone(supported ? Badge.Tone.SUCCESS : Badge.Tone.WARNING);
             return stack(row(result),label(supported ? "实际系统样式应在管理员启用通知后另验。":
-                "当前 Linux Xorg 图形会话无系统托盘；应用可退回窗内 PulsNotification。"));
+                "当前 Linux Xorg 图形会话无系统托盘；应用可退回窗内 PlusNotification。"));
         });
         simple("timeline","时间线 · 最近履约",540,232,() -> {
             var t=new Timeline(); t.getEntries().addAll(new Timeline.Entry("09:10","订单已确认",Badge.Tone.SUCCESS),
@@ -365,8 +365,8 @@ public class CapturePlusDisplay extends Application {
         return c.snapshot(null,null);
     }
 
-    static PulsContributionHeatmap heat() {
-        var start=LocalDate.of(2026,1,1); var heat=new PulsContributionHeatmap(start,start.plusDays(181));
+    static PlusContributionHeatmap heat() {
+        var start=LocalDate.of(2026,1,1); var heat=new PlusContributionHeatmap(start,start.plusDays(181));
         heat.setLocale(Locale.SIMPLIFIED_CHINESE); heat.setFirstDayOfWeek(DayOfWeek.MONDAY);
         var data=new LinkedHashMap<LocalDate,Integer>(); var random=new Random(67);
         for(int i=0;i<=181;i++) if(i%7<5||i%11==0) data.put(start.plusDays(i), random.nextInt(13));
@@ -374,11 +374,11 @@ public class CapturePlusDisplay extends Application {
         heat.setCellSize(13); heat.setCellGap(3); return heat;
     }
 
-    static PulsGauge gauge() {
-        var g=new PulsGauge(0,100,72); g.setTitle("拣货完成率"); g.setUnit("%");
+    static PlusGauge gauge() {
+        var g=new PlusGauge(0,100,72); g.setTitle("拣货完成率"); g.setUnit("%");
         g.setSubtitle("绿色为目标区间"); g.setMajorTickCount(6); g.setMinorTickCount(3);
-        g.getBands().setAll(new PulsGauge.Band(0,45,Color.web("#c78041"),"低位"),
-            new PulsGauge.Band(70,100,Color.web("#4a9c73"),"目标"));
+        g.getBands().setAll(new PlusGauge.Band(0,45,Color.web("#c78041"),"低位"),
+            new PlusGauge.Band(70,100,Color.web("#4a9c73"),"目标"));
         return g;
     }
 
@@ -386,8 +386,8 @@ public class CapturePlusDisplay extends Application {
     static List<Datum> week(double a,double b,double c,double d,double e) {
         return List.of(d("周一",a),d("周二",b),d("周三",c),d("周四",d),d("周五",e));
     }
-    static PulsChart chart(Kind k) {
-        var c=new PulsChart(k);
+    static PlusChart chart(Kind k) {
+        var c=new PlusChart(k);
         c.setTitle(switch(k) {
             case LINE->"折线图"; case AREA->"面积图"; case BAR->"柱状图"; case HORIZONTAL_BAR->"条形图";
             case STACKED_BAR->"堆叠柱状图"; case PIE->"饼图"; case DONUT->"环形图"; case SCATTER->"散点图";
@@ -414,7 +414,7 @@ public class CapturePlusDisplay extends Application {
             case FUNNEL -> base=List.of(d("浏览",100),d("咨询",76),d("下单",45),d("确认",31));
             case SANKEY -> {base=List.of(d("仓库 A",24),d("仓库 B",16));second=List.of(d("仓库 A",12),d("仓库 C",33));}
             case GAUGE -> {base=List.of(d("完成率",72));c.setGaugeConfigurator(g -> {
-                g.setUnit("%"); g.getBands().setAll(new PulsGauge.Band(68,100,GREEN));});}
+                g.setUnit("%"); g.getBands().setAll(new PlusGauge.Band(68,100,GREEN));});}
             case WATERFALL -> base=List.of(d("期初",85),d("到货",32),d("出库",-18),d("盘差",-9));
             case BOX_PLOT -> base=List.of(Datum.box("东区",5,14,21,27,37),Datum.box("西区",9,22,28,33,43),Datum.box("北区",6,12,20,33,39));
             case HISTOGRAM -> base=List.of(Datum.range("0-5",0,5,8),Datum.range("5-10",5,10,17),Datum.range("10-15",10,15,12),Datum.range("15-25",15,25,5));

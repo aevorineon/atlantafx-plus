@@ -8,10 +8,10 @@ import atlantafx.orders.scaffold.ui.AdminFeedback;
 import atlantafx.orders.scaffold.ui.AdminForms;
 import atlantafx.orders.scaffold.ui.AdminSurfaces;
 import atlantafx.orders.scaffold.ui.AdminTables;
-import io.github.aevorineon.atlantafxpuls.controls.MessageBox;
-import io.github.aevorineon.atlantafxpuls.controls.PulsForm;
-import io.github.aevorineon.atlantafxpuls.controls.PulsInputNumber;
-import io.github.aevorineon.atlantafxpuls.controls.PulsMessageToast;
+import io.github.aevorineon.atlantafxplus.controls.MessageBox;
+import io.github.aevorineon.atlantafxplus.controls.PlusForm;
+import io.github.aevorineon.atlantafxplus.controls.PlusInputNumber;
+import io.github.aevorineon.atlantafxplus.controls.PlusMessageToast;
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.util.List;
@@ -192,20 +192,20 @@ public final class SupplierWorkspace extends BorderPane implements View<Supplier
     }
 
     private VBox makeEditor() {
-        var form = AdminForms.create(new AdminForms.Layout(PulsForm.LabelPosition.RIGHT, 95, PulsForm.Size.DEFAULT, false));
+        var form = AdminForms.create(new AdminForms.Layout(PlusForm.LabelPosition.RIGHT, 95, PlusForm.Size.DEFAULT, false));
         form.setId("supplier-form");
         form.setStatusIcon(true);
         var code = input("supplier-form-code", "如 SUP-004");
         var name = input("supplier-form-name", "供应商简称或企业名称");
         var contact = input("supplier-form-contact", "便于采购人员联络");
         var phone = input("supplier-form-phone", "选填电话");
-        var leadDays = new PulsInputNumber();
+        var leadDays = new PlusInputNumber();
         leadDays.setId("supplier-form-days");
         leadDays.setAccessibleText("预计交货周期（天）");
         leadDays.setBounds(BigDecimal.ZERO, BigDecimal.valueOf(365));
         leadDays.setPrecision(0);
         leadDays.setValueOnClear(BigDecimal.ZERO);
-        leadDays.setControlsPosition(PulsInputNumber.ControlsPosition.RIGHT);
+        leadDays.setControlsPosition(PlusInputNumber.ControlsPosition.RIGHT);
         leadDays.setValue(model.leadDaysProperty().get());
         leadDays.valueProperty().addListener((_, previous, value) -> model.leadDaysProperty().set(value));
         model.leadDaysProperty().addListener((_, previous, value) -> {
@@ -235,7 +235,7 @@ public final class SupplierWorkspace extends BorderPane implements View<Supplier
         form.addField("note", "备注", note, () -> checked(() ->
             Supplier.string(note.getText(), 200, "备注")));
         for (var id : List.of("code", "name")) {
-            form.setFieldAppearance(id, new PulsForm.Appearance(null, null, true, null, null, null));
+            form.setFieldAppearance(id, new PlusForm.Appearance(null, null, true, null, null, null));
         }
 
         var error = notice();
@@ -246,7 +246,7 @@ public final class SupplierWorkspace extends BorderPane implements View<Supplier
         save.disableProperty().bind(model.canWriteProperty().not().or(AdminForms.submittingProperty(form)));
         save.setOnAction(_ -> AdminForms.submit(form, () -> CompletableFuture.completedFuture(model.save()))
             .whenComplete((result, failure) -> {
-                if (failure != null) inform("保存未完成，请检查表单或稍后重试。", PulsMessageToast.Tone.DANGER);
+                if (failure != null) inform("保存未完成，请检查表单或稍后重试。", PlusMessageToast.Tone.DANGER);
                 else if (Boolean.TRUE.equals(result.value())) announce("供应商档案已保存。");
             }));
         var cancel = button("supplier-form-cancel", "取消");
@@ -282,10 +282,10 @@ public final class SupplierWorkspace extends BorderPane implements View<Supplier
     }
 
     private void announce(String text) {
-        inform(text, PulsMessageToast.Tone.SUCCESS);
+        inform(text, PlusMessageToast.Tone.SUCCESS);
     }
 
-    private void inform(String text, PulsMessageToast.Tone tone) {
+    private void inform(String text, PlusMessageToast.Tone tone) {
         if (getScene() != null && getScene().getWindow() != null && getScene().getWindow().isShowing()) {
             AdminFeedback.message(this, text, tone);
         }

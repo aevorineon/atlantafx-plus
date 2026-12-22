@@ -2,11 +2,11 @@
 import atlantafx.base.controls.Calendar;
 import atlantafx.base.controls.SelectableTextFlow;
 import atlantafx.base.theme.PrimerLight;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaDescriptions;
-import io.github.aevorineon.atlantafxpuls.controls.PulsForm;
-import io.github.aevorineon.atlantafxpuls.controls.Steps;
-import io.github.aevorineon.atlantafxpuls.controls.Timeline;
-import io.github.aevorineon.atlantafxpuls.controls.Transfer;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaDescriptions;
+import io.github.aevorineon.atlantafxplus.controls.PlusForm;
+import io.github.aevorineon.atlantafxplus.controls.Steps;
+import io.github.aevorineon.atlantafxplus.controls.Timeline;
+import io.github.aevorineon.atlantafxplus.controls.Transfer;
 import atlantafx.orders.OrderWorkspace;
 import atlantafx.orders.domain.OrderStore;
 import atlantafx.orders.domain.OrderStore.Product;
@@ -37,7 +37,7 @@ import java.util.concurrent.TimeUnit;
 /** 触发真实界面按钮和原生子对话框；模型断言只读，实际业务写入全部经过可见 UI。 */
 public final class OrderWorkspaceProbe {
     public static void main(String[] args) throws Exception {
-        var directory=Files.createTempDirectory("puls-order-workspace-probe");
+        var directory=Files.createTempDirectory("plus-order-workspace-probe");
         var file=directory.resolve("orders.db");
         var store=OrderStore.open(file);
         var start=new FutureTask<>(()->null);
@@ -99,8 +99,8 @@ public final class OrderWorkspaceProbe {
             stage.getScene().setRoot(orders);
             modal(stage,()->button(orders,"orders-new").fire(),pane->{
                 button(pane,"commerce-save").fire();
-                check(find(pane,"order-edit-form",PulsForm.class).getErrors().containsKey("customer"),
-                    "空客户必须触发真实 PulsForm 字段级错误");
+                check(find(pane,"order-edit-form",PlusForm.class).getErrors().containsKey("customer"),
+                    "空客户必须触发真实 PlusForm 字段级错误");
                 check(store.orders().isEmpty(),"不合法时不得写入草稿");
                 text(pane,"order-customer","验收客户");
                 find(pane,"order-note",TextArea.class).setText("客服记录 #QA-STOCK");
@@ -108,7 +108,7 @@ public final class OrderWorkspaceProbe {
                 modal(editor,()->button(pane,"order-bulk-lines").fire(),chooser->{
                     var transfer=transfer(chooser);
                     transfer.setAvailableCheckedKeys(List.of("QA-STOCK"));
-                    button(chooser,"puls-transfer-to-chosen").fire();
+                    button(chooser,"plus-transfer-to-chosen").fire();
                     check(transfer.getChosenKeys().equals(List.of("QA-STOCK")),"穿梭选择真实商品");
                     button(chooser,"commerce-save").fire();
                 });

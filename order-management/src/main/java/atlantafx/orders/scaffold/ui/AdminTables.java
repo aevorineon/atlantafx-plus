@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 package atlantafx.orders.scaffold.ui;
 
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaTable;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaTable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;

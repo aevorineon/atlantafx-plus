@@ -10,7 +10,7 @@ Linux JavaFX 27 · Primer Light · 合成数据，不是夜间或 Windows 外观
 
 ## 接入与验收细节
 
-用 value 的实际 Number 保持排序与业务运算，precision 只决定展示和小数位。必要时与本地化小数及分组分隔符配合，勿从 UI 切分文本回算库存。需要趋势、目标或上期时换 PulsStatisticCard。
+用 value 的实际 Number 保持排序与业务运算，precision 只决定展示和小数位。必要时与本地化小数及分组分隔符配合，勿从 UI 切分文本回算库存。需要趋势、目标或上期时换 PlusStatisticCard。
 
 
 ## 学习步骤
@@ -39,7 +39,7 @@ count.setGroupSeparator(",");
 
 ## 下一步
 
-[PulsStatisticCard 增强统计卡](puls-statistic-card.md) · [Countdown 倒计时](countdown.md) · [PLUS 组件总览](index.md)
+[PlusStatisticCard 增强统计卡](plus-statistic-card.md) · [Countdown 倒计时](countdown.md) · [PLUS 组件总览](index.md)
 
 ## 公开签名
 

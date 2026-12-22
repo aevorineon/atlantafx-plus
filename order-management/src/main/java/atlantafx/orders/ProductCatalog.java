@@ -15,17 +15,17 @@ import atlantafx.base.layout.InputGroup;
 import atlantafx.orders.domain.OrderStore;
 import atlantafx.orders.domain.OrderStore.CatalogDetails;
 import atlantafx.orders.domain.OrderStore.CatalogProduct;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaDescriptions;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaTable;
-import io.github.aevorineon.atlantafxpuls.controls.Avatar;
-import io.github.aevorineon.atlantafxpuls.controls.Badge;
-import io.github.aevorineon.atlantafxpuls.controls.Cascader;
-import io.github.aevorineon.atlantafxpuls.controls.ImageCropPane;
-import io.github.aevorineon.atlantafxpuls.controls.Popconfirm;
-import io.github.aevorineon.atlantafxpuls.controls.PulsForm;
-import io.github.aevorineon.atlantafxpuls.controls.PulsInputNumber;
-import io.github.aevorineon.atlantafxpuls.controls.PulsInputTag;
-import io.github.aevorineon.atlantafxpuls.controls.Upload;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaDescriptions;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaTable;
+import io.github.aevorineon.atlantafxplus.controls.Avatar;
+import io.github.aevorineon.atlantafxplus.controls.Badge;
+import io.github.aevorineon.atlantafxplus.controls.Cascader;
+import io.github.aevorineon.atlantafxplus.controls.ImageCropPane;
+import io.github.aevorineon.atlantafxplus.controls.Popconfirm;
+import io.github.aevorineon.atlantafxplus.controls.PlusForm;
+import io.github.aevorineon.atlantafxplus.controls.PlusInputNumber;
+import io.github.aevorineon.atlantafxplus.controls.PlusInputTag;
+import io.github.aevorineon.atlantafxplus.controls.Upload;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -366,14 +366,14 @@ final class ProductCatalog {
             int separator=value.indexOf('/');
             category.selectValues(separator<0?List.of(value):List.of(value.substring(0,separator),value));
         }
-        var tags=new PulsInputTag();
+        var tags=new PlusInputTag();
         tags.setId("product-tags");
         tags.setMaxTags(8);tags.setAutomaticColors(true);tags.setSaveOnBlur(true);
         tags.getEditor().setPromptText("输入后按 Enter 添加");
         tags.getTags().setAll(attributes.tags());
         var cover=new CoverPick(attributes.cover());
 
-        var form=new PulsForm();
+        var form=new PlusForm();
         form.setId("products-form");
         form.getStyleClass().add("commerce-editor-form");
         form.setLabelWidth(95);
@@ -553,9 +553,9 @@ final class ProductCatalog {
         notice.getStyleClass().add(error?"commerce-error":"commerce-success");
         notice.setVisible(true);
     }
-    private static PulsInputNumber number(String id,BigDecimal value,int precision) {
-        var n=new PulsInputNumber();n.setId(id);n.getEditor().setId(id+"-editor");
-        n.setControlsPosition(PulsInputNumber.ControlsPosition.RIGHT);
+    private static PlusInputNumber number(String id,BigDecimal value,int precision) {
+        var n=new PlusInputNumber();n.setId(id);n.getEditor().setId(id+"-editor");
+        n.setControlsPosition(PlusInputNumber.ControlsPosition.RIGHT);
         n.setBounds(BigDecimal.ZERO,BigDecimal.valueOf(1_000_000));
         n.setPrecision(precision);
         n.setFormatter(new javafx.util.StringConverter<>() {
@@ -572,7 +572,7 @@ final class ProductCatalog {
         n.setValue(value);
         return n;
     }
-    private static boolean validNumber(PulsInputNumber input){
+    private static boolean validNumber(PlusInputNumber input){
         return input.commit() && !input.isInvalid() && input.getValue()!=null;
     }
     private static Image decode(byte[] bytes,int size){

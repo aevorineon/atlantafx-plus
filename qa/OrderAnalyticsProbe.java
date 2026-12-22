@@ -2,8 +2,8 @@
 import atlantafx.orders.OrderManagementApp;
 import atlantafx.orders.domain.OrderStore;
 import atlantafx.orders.domain.OrderStore.Status;
-import io.github.aevorineon.atlantafxpuls.controls.PulsChart;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStatisticCard;
+import io.github.aevorineon.atlantafxplus.controls.PlusChart;
+import io.github.aevorineon.atlantafxplus.controls.PlusStatisticCard;
 import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Map;
@@ -22,8 +22,8 @@ public final class OrderAnalyticsProbe extends Application {
     private boolean passed;
 
     @Override public void start(Stage stage) throws Exception {
-        var data = Files.createTempDirectory("puls-order-analysis-").resolve("workspace.dat");
-        System.setProperty("puls.orders.file", data.toString());
+        var data = Files.createTempDirectory("plus-order-analysis-").resolve("workspace.dat");
+        System.setProperty("plus.orders.file", data.toString());
         new OrderManagementApp().start(stage);
         stage.requestFocus();
         later(500, () -> {
@@ -37,8 +37,8 @@ public final class OrderAnalyticsProbe extends Application {
 
     private void verifyEmpty(Stage stage, java.nio.file.Path data) {
         var title = stage.getScene().lookup("#orders-analysis-title");
-        var trend = (PulsChart) stage.getScene().lookup("#orders-trend-volume");
-        var stock = (PulsChart) stage.getScene().lookup("#orders-chart-stock");
+        var trend = (PlusChart) stage.getScene().lookup("#orders-trend-volume");
+        var stock = (PlusChart) stage.getScene().lookup("#orders-chart-stock");
         need(title != null && title.isVisible(), "快捷键未打开分析页");
         need(trend.getSeries().isEmpty() && !stock.getSeries().isEmpty(), "空订单状态不假造趋势，但真实库存可读");
         need(!stage.getScene().lookup("#orders-metric-done").isVisible(), "零分母不展示百分比");
@@ -64,19 +64,19 @@ public final class OrderAnalyticsProbe extends Application {
     @SuppressWarnings("unchecked")
     private void verifyCounts(Stage stage, java.nio.file.Path data, byte[] saved, OrderStore.Product item, OrderStore.Order draft) {
         var scene = stage.getScene();
-        var trend = (PulsChart) scene.lookup("#orders-trend-volume");
-        var amounts = (PulsChart) scene.lookup("#orders-trend-amount");
-        var status = (PulsChart) scene.lookup("#orders-chart-status");
-        var orders = (PulsStatisticCard) scene.lookup("#orders-metric-count");
-        var rate = (PulsStatisticCard) scene.lookup("#orders-metric-done");
+        var trend = (PlusChart) scene.lookup("#orders-trend-volume");
+        var amounts = (PlusChart) scene.lookup("#orders-trend-amount");
+        var status = (PlusChart) scene.lookup("#orders-chart-status");
+        var orders = (PlusStatisticCard) scene.lookup("#orders-metric-count");
+        var rate = (PlusStatisticCard) scene.lookup("#orders-metric-done");
         var range = (ComboBox<Integer>) scene.lookup("#orders-analysis-range");
         var crosshair = (CheckBox) scene.lookup("#orders-analysis-crosshair");
         need(crosshair != null && crosshair.isSelected() &&
-            trendsUse(trend, amounts, PulsChart.CrosshairAxes.BOTH), "两个实际趋势默认支持十字线");
+            trendsUse(trend, amounts, PlusChart.CrosshairAxes.BOTH), "两个实际趋势默认支持十字线");
         crosshair.fire();
-        need(trendsUse(trend, amounts, PulsChart.CrosshairAxes.NONE), "业务开关同步关闭两个趋势");
+        need(trendsUse(trend, amounts, PlusChart.CrosshairAxes.NONE), "业务开关同步关闭两个趋势");
         crosshair.fire();
-        need(trendsUse(trend, amounts, PulsChart.CrosshairAxes.BOTH), "业务开关同步恢复两个趋势");
+        need(trendsUse(trend, amounts, PlusChart.CrosshairAxes.BOTH), "业务开关同步恢复两个趋势");
         need(trend.getSeries().getFirst().data().getLast().value() == 4 && orders.getValue() == 4, "四份真实订单");
         var amount = amounts.getSeries().getFirst().data().getLast().value();
         need(Math.abs(amount - item.price().doubleValue() * 3) < 0.001, "草稿、取消不计，订单价格快照");
@@ -87,12 +87,12 @@ public final class OrderAnalyticsProbe extends Application {
         need(trend.getSeries().getFirst().data().size() == 7, "日期筛选后按日");
         range.setValue(90);
         need(trend.getSeries().getFirst().data().size() == 13, "长日期按周避开密集数据");
-        ((ComboBox<PulsChart.Kind>) scene.lookup("#orders-analysis-view-mode")).setValue(PulsChart.Kind.BAR);
-        need(trend.getKind() == PulsChart.Kind.BAR, "视图模式");
+        ((ComboBox<PlusChart.Kind>) scene.lookup("#orders-analysis-view-mode")).setValue(PlusChart.Kind.BAR);
+        need(trend.getKind() == PlusChart.Kind.BAR, "视图模式");
         try { need(Arrays.equals(saved, Files.readAllBytes(data)), "打开、切换和刷新图表均不修改台账"); }
         catch (Exception error) { throw new IllegalStateException(error); }
         need(draft.status() == Status.DRAFT, "草稿保留");
-        var screenshots = System.getProperty("puls.qa.screens", "");
+        var screenshots = System.getProperty("plus.qa.screens", "");
         if (!screenshots.isBlank()) {
             atlantafx.base.theme.ThemeManager.instance().setTheme(new atlantafx.base.theme.PrimerLight());
             later(220, () -> {
@@ -106,7 +106,7 @@ public final class OrderAnalyticsProbe extends Application {
         } else finish();
     }
 
-    private boolean trendsUse(PulsChart volume, PulsChart amount, PulsChart.CrosshairAxes axes) {
+    private boolean trendsUse(PlusChart volume, PlusChart amount, PlusChart.CrosshairAxes axes) {
         return volume.getCrosshairOptions().axes() == axes && amount.getCrosshairOptions().axes() == axes;
     }
 

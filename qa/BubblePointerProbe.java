@@ -1,7 +1,7 @@
 import atlantafx.base.theme.PrimerLight;
-import io.github.aevorineon.atlantafxpuls.controls.BubblePlacement;
-import io.github.aevorineon.atlantafxpuls.controls.Popconfirm;
-import io.github.aevorineon.atlantafxpuls.controls.Tour;
+import io.github.aevorineon.atlantafxplus.controls.BubblePlacement;
+import io.github.aevorineon.atlantafxplus.controls.Popconfirm;
+import io.github.aevorineon.atlantafxplus.controls.Tour;
 import java.util.List;
 import java.util.concurrent.*;
 import javafx.application.*;

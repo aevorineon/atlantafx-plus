@@ -2,10 +2,10 @@
 import atlantafx.orders.OrderManagementApp;
 import atlantafx.orders.domain.OrderStore;
 import atlantafx.orders.domain.OrderStore.CatalogProduct;
-import io.github.aevorineon.atlantafxpuls.controls.Cascader;
-import io.github.aevorineon.atlantafxpuls.controls.PulsForm;
-import io.github.aevorineon.atlantafxpuls.controls.PulsInputTag;
-import io.github.aevorineon.atlantafxpuls.controls.Upload;
+import io.github.aevorineon.atlantafxplus.controls.Cascader;
+import io.github.aevorineon.atlantafxplus.controls.PlusForm;
+import io.github.aevorineon.atlantafxplus.controls.PlusInputTag;
+import io.github.aevorineon.atlantafxplus.controls.Upload;
 import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -29,12 +29,12 @@ public final class OrderProductFlowProbe {
     private static Stage window;
     private static Robot robot;
     public static void main(String[] args) throws Exception {
-        Path directory=Files.createTempDirectory("puls-products-native-");
+        Path directory=Files.createTempDirectory("plus-products-native-");
         Path workspace=directory.resolve("work.dat"), cover=directory.resolve("test.png");
         var example=new BufferedImage(352,325,BufferedImage.TYPE_INT_ARGB);
         example.setRGB(15,15,0xff006abd);
         ImageIO.write(example,"PNG",cover.toFile());
-        System.setProperty("puls.orders.file",workspace.toString());
+        System.setProperty("plus.orders.file",workspace.toString());
         var start=new FutureTask<>(()->{Platform.setImplicitExit(false);return null;});
         Platform.startup(start);
         start.get(20,TimeUnit.SECONDS);
@@ -46,12 +46,12 @@ public final class OrderProductFlowProbe {
             await(()->lookup("product-sku")!=null,"新建商品窗口未打开");
             fx(()->{
                 button("commerce-save").fire();
-                check(((PulsForm)lookup("products-form")).getErrors().containsKey("sku"),"空 SKU 未被拒绝");
+                check(((PlusForm)lookup("products-form")).getErrors().containsKey("sku"),"空 SKU 未被拒绝");
                 text("product-sku","NATIVE-QA");text("product-name","验收测试商品");
                 text("product-price-editor","12.50");text("product-stock-editor","5");text("product-reorder-editor","6");
                 @SuppressWarnings("unchecked") var category=(Cascader<String>)lookup("product-category");
                 check(category.selectValues(List.of("tech","tech/cables")),"类目选择失败");
-                check(((PulsInputTag)lookup("product-tags")).addTag("唯一路由验收"),"标签保存失败");
+                check(((PlusInputTag)lookup("product-tags")).addTag("唯一路由验收"),"标签保存失败");
                 check(((Upload)lookup("product-cover-upload")).addFiles(List.of(cover))==1,"图片未入队");
                 return null;
             });

@@ -2,22 +2,22 @@
 
 把量表阈值和日期聚合放在应用数据层；组件负责按主题绘制、定位和选择。
 
-新控件保持原有 AtlantaFX Puls 模块、JavaFX Region 与主题查询色体系，不使用 WebView 或第三方运行库。既可单独嵌入任何 JavaFX 页面，也可用原有 PulsChart GAUGE 分支。旧的 HEATMAP 矩阵图仍可使用。
+新控件保持原有 AtlantaFX PLUS 模块、JavaFX Region 与主题查询色体系，不使用 WebView 或第三方运行库。既可单独嵌入任何 JavaFX 页面，也可用原有 PlusChart GAUGE 分支。旧的 HEATMAP 矩阵图仍可使用。
 
 ## 实窗预览
 
-![真实仪表阈值带、刻度和指针](../assets/components/plus/puls-gauge.png)
+![真实仪表阈值带、刻度和指针](../assets/components/plus/plus-gauge.png)
 
-![实际日期贡献日历与月份标签](../assets/components/plus/puls-contribution-heatmap.png)
+![实际日期贡献日历与月份标签](../assets/components/plus/plus-contribution-heatmap.png)
 
 Linux JavaFX 27、Primer Light 实窗配图。可用相同业务领域比较仪表的当前值和贡献日历的按日离散记录。
 
 
-## PulsGauge
+## PlusGauge
 示例使用阈值外带、仪表指针、主/次刻度和独立数字展示。外带设计参考 [Grafana Gauge](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/visualizations/gauge/)；不复制其实现或资产。无业务区间设置时默认显示中性分段，不把数值高低当作好坏判断。
 
 ```java
-var gauge = new PulsGauge(0, 100, 72);
+var gauge = new PlusGauge(0, 100, 72);
 gauge.setTitle("按期履约");
 gauge.setSubtitle("最近 30 天");
 gauge.setUnit("%");
@@ -33,22 +33,22 @@ gauge.setBandsVisible(true);
 gauge.setBandLabelsVisible(false);
 gauge.setValueFormatter(v -> "%.0f".formatted(v));
 gauge.getBands().setAll(
-    new PulsGauge.Band(0, 60, Color.CRIMSON, "待改善"),
-    new PulsGauge.Band(60, 85, Color.DARKORANGE, "正常"),
-    new PulsGauge.Band(85, 100, Color.SEAGREEN, "目标"));
+    new PlusGauge.Band(0, 60, Color.CRIMSON, "待改善"),
+    new PlusGauge.Band(60, 85, Color.DARKORANGE, "正常"),
+    new PlusGauge.Band(85, 100, Color.SEAGREEN, "目标"));
 gauge.setTrackPaint(null);  // 使用主题，亦可设显式 Paint
 gauge.setNeedlePaint(null);
 gauge.setTickPaint(null);
 gauge.setValuePaint(Color.ROYALBLUE);
 ```
 
-`valueProperty()` 可绑定指标值；NaN 代表空值。超出范围时弧和针停在可显示边界，但保留原始数值。区间带按输入顺序叠加并裁在表盘范围内；颜色和标签由业务决定。设置扫角和旋转仍须留出底部读数空间；极小窗口仅显示端点主刻度。可通过 Region/Label 的公用 CSS 类覆盖字体、色彩、卡片圆角及内边距。需要沿用 PulsChart 的 series、数值格式及选中回调时，可使用 `PulsChart.setGaugeConfigurator(g -> {...})` 配置其瞬时内部仪表；默认范围是 0 到 target，指定 Y 轴范围时改用该范围。
+`valueProperty()` 可绑定指标值；NaN 代表空值。超出范围时弧和针停在可显示边界，但保留原始数值。区间带按输入顺序叠加并裁在表盘范围内；颜色和标签由业务决定。设置扫角和旋转仍须留出底部读数空间；极小窗口仅显示端点主刻度。可通过 Region/Label 的公用 CSS 类覆盖字体、色彩、卡片圆角及内边距。需要沿用 PlusChart 的 series、数值格式及选中回调时，可使用 `PlusChart.setGaugeConfigurator(g -> {...})` 配置其瞬时内部仪表；默认范围是 0 到 target，指定 Y 轴范围时改用该范围。
 
-## PulsContributionHeatmap
+## PlusContributionHeatmap
 参考 [GitHub 贡献日历](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/viewing-contributions-on-your-profile) 的每周列、每天一格、月份和星期、五个颜色等级，以及点击日期查看实际值。这里只接收调用方传入的 LocalDate 和计数，不访问 GitHub；时区换算由调用方决定。
 
 ```java
-var calendar = new PulsContributionHeatmap(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 31));
+var calendar = new PlusContributionHeatmap(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 31));
 calendar.setTitle("提交日历");
 calendar.setSubtitle("合成示例");
 calendar.setUnit("次");

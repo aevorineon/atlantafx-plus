@@ -307,7 +307,7 @@
     "plus/chart-css.md": {
       "mode": "guide",
       "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
-      "image": "assets/components/plus/puls-chart-appearance.png"
+      "image": "assets/components/plus/plus-chart-appearance.png"
     },
     "plus/chart-extended.md": {
       "mode": "guide",
@@ -332,12 +332,12 @@
     "plus/forms-recipes.md": {
       "mode": "guide",
       "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
-      "image": "assets/components/plus/puls-form.png"
+      "image": "assets/components/plus/plus-form.png"
     },
     "plus/gauge-calendar.md": {
       "mode": "guide",
       "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
-      "image": "assets/components/plus/puls-gauge.png"
+      "image": "assets/components/plus/plus-gauge.png"
     },
     "plus/image-crop-pane.md": {
       "mode": "native",
@@ -361,7 +361,7 @@
     "plus/loading-recipes.md": {
       "mode": "guide",
       "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
-      "image": "assets/components/plus/puls-loading.png"
+      "image": "assets/components/plus/plus-loading.png"
     },
     "plus/mention-area.md": {
       "mode": "native",
@@ -386,7 +386,7 @@
     "plus/notification-recipes.md": {
       "mode": "guide",
       "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
-      "image": "assets/components/plus/puls-notification.png"
+      "image": "assets/components/plus/plus-notification.png"
     },
     "plus/overflow-table-cell.md": {
       "mode": "integration",
@@ -403,95 +403,95 @@
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
       "image": "assets/components/plus/popconfirm.png"
     },
-    "plus/puls-chart-appearance.md": {
+    "plus/plus-chart-appearance.md": {
       "mode": "integration",
       "note": "图表配置模型：图中的控件应用标记、留白或配色等参数。",
-      "image": "assets/components/plus/puls-chart-appearance.png"
+      "image": "assets/components/plus/plus-chart-appearance.png"
     },
-    "plus/puls-chart.md": {
+    "plus/plus-chart.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-chart.png"
+      "image": "assets/components/plus/plus-chart.png"
     },
-    "plus/puls-close-button.md": {
+    "plus/plus-close-button.md": {
       "mode": "integration",
       "note": "按钮工厂：真实的 JavaFX 按钮用在示例面板。",
-      "image": "assets/components/plus/puls-close-button.png"
+      "image": "assets/components/plus/plus-close-button.png"
     },
-    "plus/puls-config.md": {
+    "plus/plus-config.md": {
       "mode": "integration",
       "note": "配置组合器：由实际控件反映应用的设置。",
-      "image": "assets/components/plus/puls-config.png"
+      "image": "assets/components/plus/plus-config.png"
     },
-    "plus/puls-contribution-heatmap.md": {
+    "plus/plus-contribution-heatmap.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-contribution-heatmap.png"
+      "image": "assets/components/plus/plus-contribution-heatmap.png"
     },
-    "plus/puls-form-model.md": {
+    "plus/plus-form-model.md": {
       "mode": "integration",
       "note": "表单模型：结合实际字段及状态展示。",
-      "image": "assets/components/plus/puls-form-model.png"
+      "image": "assets/components/plus/plus-form-model.png"
     },
-    "plus/puls-form.md": {
+    "plus/plus-form.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-form.png"
+      "image": "assets/components/plus/plus-form.png"
     },
-    "plus/puls-gauge.md": {
+    "plus/plus-gauge.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-gauge.png"
+      "image": "assets/components/plus/plus-gauge.png"
     },
-    "plus/puls-input-number.md": {
+    "plus/plus-input-number.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-input-number.png"
+      "image": "assets/components/plus/plus-input-number.png"
     },
-    "plus/puls-input-otp.md": {
+    "plus/plus-input-otp.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-input-otp.png"
+      "image": "assets/components/plus/plus-input-otp.png"
     },
-    "plus/puls-input-tag.md": {
+    "plus/plus-input-tag.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-input-tag.png"
+      "image": "assets/components/plus/plus-input-tag.png"
     },
-    "plus/puls-loading.md": {
+    "plus/plus-loading.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-loading.png"
+      "image": "assets/components/plus/plus-loading.png"
     },
-    "plus/puls-message-toast.md": {
+    "plus/plus-message-toast.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-message-toast.png"
+      "image": "assets/components/plus/plus-message-toast.png"
     },
-    "plus/puls-notification.md": {
+    "plus/plus-notification.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-notification.png"
+      "image": "assets/components/plus/plus-notification.png"
     },
-    "plus/puls-scroll-bars.md": {
+    "plus/plus-scroll-bars.md": {
       "mode": "integration",
       "note": "滚动条行为策略：图中宿主采用真实滚动条。",
-      "image": "assets/components/plus/puls-scroll-bars.png"
+      "image": "assets/components/plus/plus-scroll-bars.png"
     },
-    "plus/puls-statistic-card.md": {
+    "plus/plus-statistic-card.md": {
       "mode": "native",
       "note": "本轮以真实 JavaFX 控件和示例数据截取对应状态。",
-      "image": "assets/components/plus/puls-statistic-card.png"
+      "image": "assets/components/plus/plus-statistic-card.png"
     },
-    "plus/puls-styles.md": {
+    "plus/plus-styles.md": {
       "mode": "integration",
       "note": "样式安装辅助：真实控件显示所安装的 CSS。",
-      "image": "assets/components/plus/puls-styles.png"
+      "image": "assets/components/plus/plus-styles.png"
     },
-    "plus/puls-tag-palette.md": {
+    "plus/plus-tag-palette.md": {
       "mode": "integration",
       "note": "标签配色模型：由真实标签控件呈现配色。",
-      "image": "assets/components/plus/puls-tag-palette.png"
+      "image": "assets/components/plus/plus-tag-palette.png"
     },
     "plus/rate.md": {
       "mode": "native",
@@ -501,7 +501,7 @@
     "plus/scrollbar-recipes.md": {
       "mode": "guide",
       "note": "专题用真实控件的代表性状态图，不计为额外独立控件。",
-      "image": "assets/components/plus/puls-scroll-bars.png"
+      "image": "assets/components/plus/plus-scroll-bars.png"
     },
     "plus/statistic.md": {
       "mode": "native",

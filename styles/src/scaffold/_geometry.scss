@@ -26,8 +26,8 @@ $frame-shadow: list.nth($spec, 4);
 
 // 仅补充扩展控件未在自身样式里声明的属性。标准步骤以最低高度为准，
 // 不设最大高度；说明换行、自定义大图标或大字号都可以自然撑开。简洁模式保留内容高度。
-@mixin puls-controls() {
-  /*! @module:scaffold-puls:start */
+@mixin plus-controls() {
+  /*! @module:scaffold-plus:start */
 
   .ap-steps .ap-step-row {
     -fx-min-height: $step-min-height;
@@ -43,5 +43,5 @@ $frame-shadow: list.nth($spec, 4);
     }
   }
 
-  /*! @module:scaffold-puls:end */
+  /*! @module:scaffold-plus:end */
 }

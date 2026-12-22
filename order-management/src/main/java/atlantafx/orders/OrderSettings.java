@@ -16,16 +16,16 @@ import atlantafx.base.controls.ToggleSwitch;
 import atlantafx.base.layout.InputGroup;
 import atlantafx.base.theme.Styles;
 import atlantafx.base.theme.Theme;
-import io.github.aevorineon.atlantafxpuls.controls.Avatar;
-import io.github.aevorineon.atlantafxpuls.controls.Badge;
-import io.github.aevorineon.atlantafxpuls.controls.BubblePlacement;
-import io.github.aevorineon.atlantafxpuls.controls.ImageCropPane;
-import io.github.aevorineon.atlantafxpuls.controls.MessageBox;
-import io.github.aevorineon.atlantafxpuls.controls.PlusTrayNotification;
-import io.github.aevorineon.atlantafxpuls.controls.Popconfirm;
-import io.github.aevorineon.atlantafxpuls.controls.PulsMessageToast;
-import io.github.aevorineon.atlantafxpuls.controls.PulsNotification;
-import io.github.aevorineon.atlantafxpuls.controls.Tour;
+import io.github.aevorineon.atlantafxplus.controls.Avatar;
+import io.github.aevorineon.atlantafxplus.controls.Badge;
+import io.github.aevorineon.atlantafxplus.controls.BubblePlacement;
+import io.github.aevorineon.atlantafxplus.controls.ImageCropPane;
+import io.github.aevorineon.atlantafxplus.controls.MessageBox;
+import io.github.aevorineon.atlantafxplus.controls.PlusTrayNotification;
+import io.github.aevorineon.atlantafxplus.controls.Popconfirm;
+import io.github.aevorineon.atlantafxplus.controls.PlusMessageToast;
+import io.github.aevorineon.atlantafxplus.controls.PlusNotification;
+import io.github.aevorineon.atlantafxplus.controls.Tour;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -212,7 +212,7 @@ final class OrderSettings {
             themeInfo.setOnAction(event -> {
                 if (helpPopover == null) {
                     var detail = new VBox(6, new Label("13 套主题"),
-                        muted("包含 AtlantaFX 的 7 套主题和 6 套工作台主题。同一主题会同时应用到 AtlantaFX 与 Puls 控件；切换后请保存。"));
+                        muted("包含 AtlantaFX 的 7 套主题和 6 套工作台主题。同一主题会同时应用到 AtlantaFX 与 Plus 控件；切换后请保存。"));
                     detail.getStyleClass().add("orders-profile-popover");
                     detail.setPrefWidth(275);
                     helpPopover = new Popover(detail);
@@ -519,8 +519,8 @@ final class OrderSettings {
             String message = resetDefaults ? "已恢复默认个人设置。" : "个人设置已保存。";
             if (!store.isPersistent()) message = "设置仅在本次运行有效。";
             showStatus(message, false);
-            PulsMessageToast.show(save, message, PulsMessageToast.Tone.SUCCESS,
-                PulsMessageToast.Position.TOP_CENTER, Duration.seconds(2.6));
+            PlusMessageToast.show(save, message, PlusMessageToast.Tone.SUCCESS,
+                PlusMessageToast.Position.TOP_CENTER, Duration.seconds(2.6));
         }
 
         private void showStatus(String message, boolean error) {
@@ -534,14 +534,14 @@ final class OrderSettings {
             if (desktopExample != null) desktopExample.close();
             if (desktop.isSelected()) {
                 var example = new PlusTrayNotification(page.getScene().getWindow(), "桌面通知测试",
-                    "这是本地预览，不包含业务数据。", PulsNotification.Tone.INFO);
+                    "这是本地预览，不包含业务数据。", PlusNotification.Tone.INFO);
                 desktopExample = example;
                 example.setOnDismissed(_ -> {
                     if (desktopExample == example) desktopExample = null;
                 });
                 example.showFor(Duration.seconds(3));
             } else if (page.getScene().getRoot() instanceof StackPane root) {
-                PulsNotification.install(root).show("应用内通知测试", "这是本地预览，不包含业务数据。");
+                PlusNotification.install(root).show("应用内通知测试", "这是本地预览，不包含业务数据。");
             }
         }
     }

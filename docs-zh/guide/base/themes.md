@@ -51,7 +51,7 @@ button.getStyleClass().add(Styles.ACCENT);
 
 ## 使用边界
 
-控件语义和实际色值分离；自有 CSS 使用查询色，并在亮暗主题各验证一遍。主题切换本身不会保存偏好；PLUS 另用 PulsStyles 挂接 Scene。
+控件语义和实际色值分离；自有 CSS 使用查询色，并在亮暗主题各验证一遍。主题切换本身不会保存偏好；PLUS 另用 PlusStyles 挂接 Scene。
 
 可在 Sampler 的 **General → Theme** 查看相关演示；本页以当前源码中的 `atlantafx.base.theme.ThemeManager` 为准。
 

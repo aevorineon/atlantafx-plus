@@ -3,8 +3,8 @@
 import atlantafx.base.theme.PrimerLight;
 import atlantafx.base.theme.ScaffoldThemes;
 import atlantafx.base.theme.ThemeManager;
-import io.github.aevorineon.atlantafxpuls.controls.Border;
-import io.github.aevorineon.atlantafxpuls.controls.Steps;
+import io.github.aevorineon.atlantafxplus.controls.Border;
+import io.github.aevorineon.atlantafxplus.controls.Steps;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
@@ -61,7 +61,7 @@ public final class ScaffoldGeometryProbe extends Application {
         root.setStyle("-fx-padding: 18px;");
         root.setFocusTraversable(true);
         stage.setScene(new Scene(root, 510, 575));
-        stage.setTitle("Puls 六套主题几何验证");
+        stage.setTitle("Plus 六套主题几何验证");
         stage.show();
 
         Platform.runLater(() -> {

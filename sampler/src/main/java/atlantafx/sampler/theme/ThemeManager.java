@@ -10,7 +10,7 @@ import atlantafx.sampler.event.DefaultEventBus;
 import atlantafx.sampler.event.EventBus;
 import atlantafx.sampler.event.ThemeEvent;
 import atlantafx.sampler.event.ThemeEvent.EventType;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStyles;
+import io.github.aevorineon.atlantafxplus.controls.PlusStyles;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -266,11 +266,11 @@ public final class ThemeManager {
 
     private void applyThemeStyles(SamplerTheme theme) {
         Application.setUserAgentStylesheet(Objects.requireNonNull(theme.getUserAgentStylesheet()));
-        // 已挂接的 Puls 组件样式并不属于主题；切换配色时继续使用新主题的颜色令牌。
+        // 已挂接的 Plus 组件样式并不属于主题；切换配色时继续使用新主题的颜色令牌。
         var sheets = getScene().getStylesheets();
         var active = new LinkedHashSet<>(theme.getAllStylesheets());
-        var puls = PulsStyles.stylesheets();
-        sheets.stream().filter(puls::contains).forEach(active::add);
+        var plus = PlusStyles.stylesheets();
+        sheets.stream().filter(plus::contains).forEach(active::add);
         sheets.setAll(active);
         getScene().getRoot().pseudoClassStateChanged(DARK, theme.isDarkMode());
 

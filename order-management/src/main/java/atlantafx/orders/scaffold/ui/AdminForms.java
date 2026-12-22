@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 package atlantafx.orders.scaffold.ui;
 
-import io.github.aevorineon.atlantafxpuls.controls.PulsForm;
+import io.github.aevorineon.atlantafxplus.controls.PlusForm;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
@@ -16,7 +16,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
-/** 统一表单布局和验证交接；底层仍然是完整的 PLUS PulsForm。 */
+/** 统一表单布局和验证交接；底层仍然是完整的 PLUS PlusForm。 */
 public final class AdminForms {
     private static final Object ACTIVE = new Object();
     private static final Object BUSY = new Object();
@@ -26,7 +26,7 @@ public final class AdminForms {
     private AdminForms() { }
 
     /** TOP 布局同样允许使用 labelWidth 来设定统一的表单配置。 */
-    public record Layout(PulsForm.LabelPosition labelPosition, double labelWidth, PulsForm.Size size,
+    public record Layout(PlusForm.LabelPosition labelPosition, double labelWidth, PlusForm.Size size,
                          boolean inline) {
         public Layout {
             Objects.requireNonNull(labelPosition, "labelPosition");
@@ -35,19 +35,19 @@ public final class AdminForms {
         }
 
         public static Layout defaults() {
-            return new Layout(PulsForm.LabelPosition.RIGHT, 110, PulsForm.Size.DEFAULT, false);
+            return new Layout(PlusForm.LabelPosition.RIGHT, 110, PlusForm.Size.DEFAULT, false);
         }
     }
 
     public enum SubmitState { SUBMITTED, INVALID, DETACHED, BUSY, CANCELLED }
     public record Submission<T>(SubmitState state, T value) { }
 
-    public static PulsForm create() { return create(Layout.defaults()); }
+    public static PlusForm create() { return create(Layout.defaults()); }
 
-    public static PulsForm create(Layout layout) {
+    public static PlusForm create(Layout layout) {
         FxScope.requireThread();
         Objects.requireNonNull(layout, "layout");
-        var form = new PulsForm();
+        var form = new PlusForm();
         form.setLabelPosition(layout.labelPosition());
         form.setLabelWidth(layout.labelWidth());
         form.setSize(layout.size());
@@ -88,13 +88,13 @@ public final class AdminForms {
     }
 
     /** 提交从发起异步验证起到写入结束；可用于按钮和加载状态绑定。 */
-    public static ReadOnlyBooleanProperty submittingProperty(PulsForm form) {
+    public static ReadOnlyBooleanProperty submittingProperty(PlusForm form) {
         FxScope.requireThread();
         return busy(Objects.requireNonNull(form, "form")).getReadOnlyProperty();
     }
 
     /** 当用户关闭编辑器或丢弃草稿时，取消尚未开始写入的验证，不能撤销已开始的写入。 */
-    public static boolean cancelValidation(PulsForm form) {
+    public static boolean cancelValidation(PlusForm form) {
         FxScope.requireThread();
         if (!(Objects.requireNonNull(form, "form").getProperties().get(ACTIVE) instanceof Pending<?> pending)
                 || pending.started) return false;
@@ -104,7 +104,7 @@ public final class AdminForms {
         return true;
     }
 
-    private static ReadOnlyBooleanWrapper busy(PulsForm form) {
+    private static ReadOnlyBooleanWrapper busy(PlusForm form) {
         return (ReadOnlyBooleanWrapper) form.getProperties().computeIfAbsent(BUSY,
             _ -> new ReadOnlyBooleanWrapper(form, "submitting"));
     }
@@ -113,7 +113,7 @@ public final class AdminForms {
      * 在 PLUS 表单验证成功之后调用业务动作。验证未通过、不再有效或已脱离场景，不写入业务。
      * 同一表单会阻挡重复提交；事务、权限、回滚以及取消已开始的写入仍由业务层负责。
      */
-    public static <T> CompletionStage<Submission<T>> submit(PulsForm form,
+    public static <T> CompletionStage<Submission<T>> submit(PlusForm form,
             Supplier<? extends CompletionStage<T>> save) {
         FxScope.requireAttached(form);
         Objects.requireNonNull(save, "save");
@@ -139,7 +139,7 @@ public final class AdminForms {
 
     private static final class Pending<T> {
         private final CompletableFuture<Submission<T>> result = new CompletableFuture<>();
-        private final PulsForm form;
+        private final PlusForm form;
         private final Supplier<? extends CompletionStage<T>> save;
         private boolean detached, started;
         private final ChangeListener<Scene> attachment = (_, previous, now) -> {
@@ -149,7 +149,7 @@ public final class AdminForms {
             }
         };
 
-        Pending(PulsForm form, Supplier<? extends CompletionStage<T>> save) {
+        Pending(PlusForm form, Supplier<? extends CompletionStage<T>> save) {
             this.form = form;
             this.save = save;
         }

@@ -24,6 +24,6 @@ popd
 if not "%RESULT%"=="0" (
     echo.
     echo Startup failed. Read the error above. Press a key to close.
-    if /I not "%PULS_NO_PAUSE%"=="1" pause >nul
+    if /I not "%PLUS_NO_PAUSE%"=="1" pause >nul
 )
 exit /b %RESULT%

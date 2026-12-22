@@ -18,10 +18,10 @@ import atlantafx.base.layout.DeckPane;
 import atlantafx.orders.scaffold.access.AccessPrincipal;
 import atlantafx.orders.scaffold.access.AccessSession;
 import atlantafx.orders.scaffold.ui.AdminFeedback;
-import io.github.aevorineon.atlantafxpuls.controls.MessageBox;
-import io.github.aevorineon.atlantafxpuls.controls.PulsCloseButton;
-import io.github.aevorineon.atlantafxpuls.controls.PulsNotification;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStyles;
+import io.github.aevorineon.atlantafxplus.controls.MessageBox;
+import io.github.aevorineon.atlantafxplus.controls.PlusCloseButton;
+import io.github.aevorineon.atlantafxplus.controls.PlusNotification;
+import io.github.aevorineon.atlantafxplus.controls.PlusStyles;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.collections.ListChangeListener;
@@ -81,7 +81,7 @@ public final class AdminShell implements AutoCloseable {
     private final HBox headerActions = new HBox(8);
     private final SidebarFooter<String> footer = new SidebarFooter<>("", null);
     private final Scene scene;
-    private final PulsNotification notifications;
+    private final PlusNotification notifications;
     private final ChangeListener<AccessPrincipal> authorizationChanged = (obs, old, next) -> resetForSession();
     private Consumer<String> onNavigated = key -> { };
     private Runnable onSessionChanged = () -> { };
@@ -104,7 +104,7 @@ public final class AdminShell implements AutoCloseable {
         frame.getStyleClass().add("orders-shell");
         scene = new Scene(surface, config.width(), config.height());
         stage.setScene(scene);
-        PulsStyles.install(scene);
+        PlusStyles.install(scene);
         scene.getStylesheets().add(CSS);
         frame.setTop(titlebar());
         frame.setCenter(body());
@@ -125,7 +125,7 @@ public final class AdminShell implements AutoCloseable {
 
     public Scene scene() { return scene; }
     public StackPane surface() { return surface; }
-    public PulsNotification notifications() { return notifications; }
+    public PlusNotification notifications() { return notifications; }
     public String currentRoute() { return route; }
 
     public void setHeaderActions(Node... nodes) { headerActions.getChildren().setAll(nodes); }
@@ -180,7 +180,7 @@ public final class AdminShell implements AutoCloseable {
         if (target == null || closed || !mounted) return false;
         if (!target.permitted(access)) {
             AdminFeedback.notify(surface, "没有访问权限", "当前演示身份不能打开「" + target.title() + "」。",
-                PulsNotification.Tone.WARNING);
+                PlusNotification.Tone.WARNING);
             if (route != null) {
                 SidebarNav<String> selected = navItems.get(route);
                 if (selected != null) sidebar.getSelectionModel().select(selected);
@@ -263,7 +263,7 @@ public final class AdminShell implements AutoCloseable {
         minimize.setOnAction(event -> stage.setIconified(true));
         var maximize = chrome("◇", "最大化或还原");
         maximize.setOnAction(event -> toggleMaximize());
-        var close = PulsCloseButton.create("关闭工作区");
+        var close = PlusCloseButton.create("关闭工作区");
         close.setId("orders-window-close");
         close.setOnAction(event -> requestClose());
         var dragArea = new HBox(12, brand, title, new Spacer());
@@ -463,7 +463,7 @@ public final class AdminShell implements AutoCloseable {
             } finally { updatingTabs = old; }
             System.err.println("无法加载页面 " + key + "：" + error.getMessage());
             AdminFeedback.notify(surface, "无法打开页面", "无法载入「" + target.title() + "」。",
-                PulsNotification.Tone.ERROR);
+                PlusNotification.Tone.ERROR);
             return false;
         }
         String previous = route;

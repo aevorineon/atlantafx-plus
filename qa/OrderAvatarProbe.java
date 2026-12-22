@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 import atlantafx.orders.OrderManagementApp;
-import io.github.aevorineon.atlantafxpuls.controls.Avatar;
+import io.github.aevorineon.atlantafxplus.controls.Avatar;
 import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,8 +34,8 @@ public final class OrderAvatarProbe {
 
     public static void main(String[] args) throws Exception {
         if (args.length != 1 || System.getProperty("java.util.prefs.userRoot") == null
-            || System.getProperty("puls.orders.file") == null) throw new IllegalArgumentException("使用隔离设置、订单路径及测试模式。");
-        workspace = Path.of(System.getProperty("puls.orders.file"));
+            || System.getProperty("plus.orders.file") == null) throw new IllegalArgumentException("使用隔离设置、订单路径及测试模式。");
+        workspace = Path.of(System.getProperty("plus.orders.file"));
         directory = workspace.getParent();
         var ready = new FutureTask<>(() -> { Platform.setImplicitExit(false); return null; });
         Platform.startup(ready);
@@ -164,7 +164,7 @@ public final class OrderAvatarProbe {
     }
 
     private static void screenshot(String name) throws Exception {
-        String output = System.getProperty("puls.qa.avatar.screens");
+        String output = System.getProperty("plus.qa.avatar.screens");
         if (output == null) return;
         Thread.sleep(220);
         var image = fx(() -> stage.getScene().snapshot(null));

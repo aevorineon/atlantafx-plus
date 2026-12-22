@@ -24,7 +24,7 @@ Linux JavaFX 27 · Primer Light · 合成数据，不是夜间或 Windows 外观
 将片段置于 JavaFX Application Thread（例如 `Application.start` 或控件回调）。 片段内已有宿主变量按示例含义准备：`host` 为 StackPane，`anchor` 为界面上的控件，`owner` 为窗口；`scene`、`image`、`table` 与 `amountColumn` 为实际场景、图像、表格及列。
 
 ```java
-var notice = new PlusTrayNotification(owner, "存档完成", "保存了 4 份清单", PulsNotification.Tone.SUCCESS);
+var notice = new PlusTrayNotification(owner, "存档完成", "保存了 4 份清单", PlusNotification.Tone.SUCCESS);
 notice.setAnimation(PlusTrayNotification.Animation.FADE);
 notice.showFor(Duration.seconds(3));
 ```
@@ -39,7 +39,7 @@ notice.showFor(Duration.seconds(3));
 
 ## 下一步
 
-[SystemTrayNotifications 系统托盘适配](system-tray-notifications.md) · [PulsNotification 应用内通知卡片](puls-notification.md) · [应用内、桌面与系统通知的选择](notification-recipes.md) · [PLUS 组件总览](index.md)
+[SystemTrayNotifications 系统托盘适配](system-tray-notifications.md) · [PlusNotification 应用内通知卡片](plus-notification.md) · [应用内、桌面与系统通知的选择](notification-recipes.md) · [PLUS 组件总览](index.md)
 
 ## 公开签名
 
@@ -48,8 +48,8 @@ notice.showFor(Duration.seconds(3));
 ### PlusTrayNotification
 
 ```java
-public PlusTrayNotification(Window, String, String, PulsNotification.Tone);
-public PlusTrayNotification(Window, String, String, PulsNotification.Tone, Node);
+public PlusTrayNotification(Window, String, String, PlusNotification.Tone);
+public PlusTrayNotification(Window, String, String, PlusNotification.Tone, Node);
 public boolean isShowing();
 public ReadOnlyBooleanProperty showingProperty();
 public Window getWindow();
@@ -57,7 +57,7 @@ public PlusTrayNotification.Animation getAnimation();
 public void setAnimation(PlusTrayNotification.Animation);
 public void setAlwaysOnTop(boolean);
 public void setOnShown(Runnable);
-public void setOnDismissed(Consumer<PulsNotification.CloseReason>);
+public void setOnDismissed(Consumer<PlusNotification.CloseReason>);
 public void setInset(double);
 public void setAccent(Paint);
 public void showPersistent();

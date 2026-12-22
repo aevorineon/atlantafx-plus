@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 package atlantafx.orders.scaffold.ui;
 
-import io.github.aevorineon.atlantafxpuls.controls.ImageViewPane;
+import io.github.aevorineon.atlantafxplus.controls.ImageViewPane;
 import java.util.List;
 import java.util.Objects;
 import javafx.scene.image.Image;

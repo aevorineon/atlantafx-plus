@@ -7,14 +7,14 @@
 从 AtlantaFX PLUS 根目录执行：
 
 ```text
-mvn -pl "base,puls-controls" -am -DskipTests install
+mvn -pl "base,plus-controls" -am -DskipTests install
 ```
 
 `-am` 也构建依赖的上游模块，安装同版本 POM 及 JAR；此处略过自动测试以完成接入准备，不能把略过测试称为测试通过。第二工程应使用同一个 Maven 本地仓库。如果第一个工程通过 `-Dmaven.repo.local=…` 安装，第二个工程同样传入该参数。
 
 ## 2. 在独立目录创建 pom.xml
 
-本例的 `mainClass` 对应[第一个窗口](first-app.md)。保留 fork 的 groupId 和 3.0.0 版本，不要混用发布版 AtlantaFX 原版同名模块。JavaFX 为 27，与当前仓库保持一致。
+本例的 `mainClass` 对应[第一个窗口](first-app.md)。保留 fork 的 groupId 和 3.0.1 版本，不要混用发布版 AtlantaFX 原版同名模块。JavaFX 为 27，与当前仓库保持一致。
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -35,14 +35,14 @@ mvn -pl "base,puls-controls" -am -DskipTests install
             <version>27</version>
         </dependency>
         <dependency>
-            <groupId>io.github.aevorineon.atlantafxpuls</groupId>
+            <groupId>io.github.aevorineon.atlantafxplus</groupId>
             <artifactId>atlantafx-base</artifactId>
-            <version>3.0.0</version>
+            <version>3.0.1</version>
         </dependency>
         <dependency>
-            <groupId>io.github.aevorineon.atlantafxpuls</groupId>
-            <artifactId>atlantafx-puls-controls</artifactId>
-            <version>3.0.0</version>
+            <groupId>io.github.aevorineon.atlantafxplus</groupId>
+            <artifactId>atlantafx-plus-controls</artifactId>
+            <version>3.0.1</version>
         </dependency>
     </dependencies>
 
@@ -71,11 +71,11 @@ mvn -pl "base,puls-controls" -am -DskipTests install
 </project>
 ```
 
-`atlantafx-base` 和 `atlantafx-puls-controls` 是 Maven 制品名；`atlantafx.base` 和 `io.github.aevorineon.atlantafxpuls.controls` 是 Java 模块名，放在 `module-info.java`。只需要 PLUS 基础控件时不必引入 Sampler、订单工作台或文档项目。窗口装饰、加载与验证等按需配置。
+`atlantafx-base` 和 `atlantafx-plus-controls` 是 Maven 制品名；`atlantafx.base` 和 `io.github.aevorineon.atlantafxplus.controls` 是 Java 模块名，放在 `module-info.java`。只需要 PLUS 基础控件时不必引入 Sampler、订单工作台或文档项目。窗口装饰、加载与验证等按需配置。
 
 ## 3. 验证接入
 
-在应用工程根目录执行 `mvn dependency:tree`，确认能解析 `atlantafx-base` 和 `atlantafx-puls-controls`，版本与本次安装的源码一致。再运行[第一个窗口](first-app.md)，检查原生 JavaFX 控件、AtlantaFX 主题与 PLUS 控件是否能在同一场景正常显示。
+在应用工程根目录执行 `mvn dependency:tree`，确认能解析 `atlantafx-base` 和 `atlantafx-plus-controls`，版本与本次安装的源码一致。再运行[第一个窗口](first-app.md)，检查原生 JavaFX 控件、AtlantaFX 主题与 PLUS 控件是否能在同一场景正常显示。
 
 | 遇到的问题 | 优先检查 |
 | --- | --- |

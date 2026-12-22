@@ -1,19 +1,19 @@
 # 订单工作区与安全备份
 
-订单工作台是单机示例。默认数据文件为用户主目录下 `.atlantafx-puls/orders/workspace.dat`，不是随源码解压到当前文件夹的文件。解压两个源码版本，不意味着它们各用独立台账。
+订单工作台是单机示例。默认数据文件为用户主目录下 `.atlantafx-plus/orders/workspace.dat`，不是随源码解压到当前文件夹的文件。解压两个源码版本，不意味着它们各用独立台账。
 
 ## 用单独文件练习
 
 在 Windows PowerShell 执行：
 
 ```powershell
-$trial = Join-Path $env:LOCALAPPDATA 'AtlantaFXPuls\tutorial'
+$trial = Join-Path $env:LOCALAPPDATA 'AtlantaFXPlus\tutorial'
 New-Item -ItemType Directory -Force -Path $trial | Out-Null
-$env:PULS_ORDERS_FILE = Join-Path $trial 'practice-workspace.dat'
+$env:PLUS_ORDERS_FILE = Join-Path $trial 'practice-workspace.dat'
 mvn -Porders javafx:run
 ```
 
-`PULS_ORDERS_FILE` 由 Maven 子进程继承，适合源码入口。直接使用 Java 启动自建应用时，可传系统属性 `-Dpuls.orders.file=路径`，其优先级高于该环境变量。若想让默认路径生效，只清除**当前终端**的变量（关闭测试实例后执行 `Remove-Item Env:PULS_ORDERS_FILE`）。目录应可写并支持原子替换。
+`PLUS_ORDERS_FILE` 由 Maven 子进程继承，适合源码入口。直接使用 Java 启动自建应用时，可传系统属性 `-Dplus.orders.file=路径`，其优先级高于该环境变量。若想让默认路径生效，只清除**当前终端**的变量（关闭测试实例后执行 `Remove-Item Env:PLUS_ORDERS_FILE`）。目录应可写并支持原子替换。
 
 ## 备份和试用新版
 

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-import io.github.aevorineon.atlantafxpuls.controls.*;
+import io.github.aevorineon.atlantafxplus.controls.*;
 import java.awt.image.BufferedImage;
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -48,12 +48,12 @@ public final class PlusFormsScreenshots extends Application {
         new Spec("mention-area", "MentionArea", "多行备注 · #SKU 候选与光标对齐", 294),
         new Spec("mention", "Mention", "单行备注 · “@北”触发人员候选", 270),
         new Spec("overflow-table-cell", "OverflowTableCell", "备注列 · 超长文本省略与完整内容提示", 307),
-        new Spec("puls-form-model", "PulsFormModel", "配送信息 · 嵌套路径同步写入", 235),
-        new Spec("puls-form", "PulsForm", "商品编辑 · 提交校验和错误定位", 292),
-        new Spec("puls-input-number", "PulsInputNumber", "数量与折扣 · 四分之一步进和控制按钮位置", 240),
-        new Spec("puls-input-otp", "PulsInputOtp", "核对交接码 · 四格数字和分隔符", 236),
-        new Spec("puls-input-tag", "PulsInputTag", "商品标签 · 可编辑自动配色、删除和输入区", 215),
-        new Spec("puls-tag-palette", "PulsTagPalette", "标签调色板 · 标签输入框中的颜色映射", 220),
+        new Spec("plus-form-model", "PlusFormModel", "配送信息 · 嵌套路径同步写入", 235),
+        new Spec("plus-form", "PlusForm", "商品编辑 · 提交校验和错误定位", 292),
+        new Spec("plus-input-number", "PlusInputNumber", "数量与折扣 · 四分之一步进和控制按钮位置", 240),
+        new Spec("plus-input-otp", "PlusInputOtp", "核对交接码 · 四格数字和分隔符", 236),
+        new Spec("plus-input-tag", "PlusInputTag", "商品标签 · 可编辑自动配色、删除和输入区", 215),
+        new Spec("plus-tag-palette", "PlusTagPalette", "标签调色板 · 标签输入框中的颜色映射", 220),
         new Spec("table-checks", "TableChecks", "表格勾选 · A-001 已勾选，预留行禁用", 287),
         new Spec("table-column-filter", "TableColumnFilter", "库存筛选 · 表头选中「可售」", 307),
         new Spec("table-column-summary", "TableColumnSummary", "库存报表 · 币种与金额页脚", 300),
@@ -73,7 +73,7 @@ public final class PlusFormsScreenshots extends Application {
         dest = Files.createDirectories(Path.of(getParameters().getRaw().getFirst()));
         Application.setUserAgentStylesheet(Path.of(getParameters().getRaw().get(1)).toUri().toString());
         scene = new Scene(new VBox(), 704, 320);
-        PulsStyles.install(scene);
+        PlusStyles.install(scene);
         window.initStyle(javafx.stage.StageStyle.UNDECORATED);
         window.setTitle("AtlantaFX PLUS · 文档配图");
         window.setX(52);
@@ -244,9 +244,9 @@ public final class PlusFormsScreenshots extends Application {
                     n.getEditor().end();
                 });
             }
-            case "puls-form-model" -> {
-                var model = new PulsFormModel(Map.of("receiver", Map.of("name", "北海门店", "method","上门配送")));
-                var form = new PulsForm();
+            case "plus-form-model" -> {
+                var model = new PlusFormModel(Map.of("receiver", Map.of("name", "北海门店", "method","上门配送")));
+                var form = new PlusForm();
                 var name = new TextField();
                 var delivery = new TextField();
                 name.textProperty().bindBidirectional(model.property("receiver.name", String.class));
@@ -257,8 +257,8 @@ public final class PlusFormsScreenshots extends Application {
                 snapshot.getStyleClass().add("text-muted");
                 yield new Preview(new VBox(12,form,snapshot));
             }
-            case "puls-form" -> {
-                var form = new PulsForm();
+            case "plus-form" -> {
+                var form = new PlusForm();
                 form.setLabelWidth(120);
                 form.setStatusIcon(true);
                 var sku = new TextField();
@@ -271,29 +271,29 @@ public final class PlusFormsScreenshots extends Application {
                 button.setOnAction(e -> form.validate());
                 yield new Preview(new VBox(12,form,button), button::fire);
             }
-            case "puls-input-number" -> {
+            case "plus-input-number" -> {
                 var quantity = number("1.50");
                 var discount = number("8.25");
-                discount.setControlsPosition(PulsInputNumber.ControlsPosition.RIGHT);
+                discount.setControlsPosition(PlusInputNumber.ControlsPosition.RIGHT);
                 discount.setAffixes(new Label("折扣"), new Label("%"));
                 yield new Preview(new HBox(22, new VBox(8,new Label("双侧：可售数量"),quantity),
                     new VBox(8,new Label("右侧：折扣比例"),discount)));
             }
-            case "puls-input-otp" -> {
-                var otp = new PulsInputOtp(4);
-                otp.setSize(PulsInputOtp.Size.LARGE);
+            case "plus-input-otp" -> {
+                var otp = new PlusInputOtp(4);
+                otp.setSize(PlusInputOtp.Size.LARGE);
                 otp.setIndexedSeparator(i -> i == 1 ? new Label("–") : null);
                 otp.setCode("2048");
                 var status = new Label(otp.isComplete() ? "已填满四格 · 仅为本地交接复核示例" : "尚未填满");
                 status.getStyleClass().add("text-muted");
                 yield new Preview(new VBox(13,otp,status));
             }
-            case "puls-input-tag", "puls-tag-palette" -> {
-                var tags = new PulsInputTag();
+            case "plus-input-tag", "plus-tag-palette" -> {
+                var tags = new PlusInputTag();
                 tags.setMaxTags(6);
                 tags.setClearable(true);
-                if (id.equals("puls-input-tag")) tags.setAutomaticColors(true);
-                else tags.setTagPalette(PulsTagPalette::automatic);
+                if (id.equals("plus-input-tag")) tags.setAutomaticColors(true);
+                else tags.setTagPalette(PlusTagPalette::automatic);
                 tags.getTags().addAll("补货","常售","质检","华东仓");
                 tags.getEditor().setPromptText("输入标签后按 Enter");
                 yield new Preview(tags);
@@ -315,7 +315,7 @@ public final class PlusFormsScreenshots extends Application {
                 upload.setAutoUpload(false);
                 upload.setMultiple(true);
                 upload.setSubmitButtonVisible(false);
-                var input = Files.createTempDirectory("puls-form-shot-upload-");
+                var input = Files.createTempDirectory("plus-form-shot-upload-");
                 uploadInput = input;
                 var first = samplePicture(input.resolve("cover-ocean.png"), 0x297E96, 0x123D56);
                 var second = samplePicture(input.resolve("cover-amber.png"), 0xE4A642, 0xA54B27);
@@ -336,8 +336,8 @@ public final class PlusFormsScreenshots extends Application {
         };
     }
 
-    private static PulsInputNumber number(String value) {
-        var quantity = new PulsInputNumber();
+    private static PlusInputNumber number(String value) {
+        var quantity = new PlusInputNumber();
         quantity.setBounds(BigDecimal.ZERO,new BigDecimal("99.99"));
         quantity.setPrecision(2);
         quantity.setStep(new BigDecimal("0.25"));

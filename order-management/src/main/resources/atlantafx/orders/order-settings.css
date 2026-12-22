@@ -9,4 +9,4 @@
 .orders-settings-status { -fx-text-fill: -color-fg-muted; }
 .orders-settings-status:invalid { -fx-text-fill: -color-danger-fg; }
 .orders-personal-page .custom-text-field:invalid { -fx-border-color: -color-danger-emphasis; -fx-border-radius: 5; }
-.orders-profile-preview > .puls-avatar { -fx-border-color: -color-border-default; -fx-border-radius: 999; -fx-border-width: 1; }
+.orders-profile-preview > .plus-avatar { -fx-border-color: -color-border-default; -fx-border-radius: 999; -fx-border-width: 1; }

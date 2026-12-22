@@ -1,8 +1,8 @@
 # AtlantaFX PLUS 扩展组件
 
-这里的“扩展”落在 `io.github.aevorineon.atlantafxpuls.controls` 模块。AtlantaFX PLUS 产品文档同时覆盖原版 AtlantaFX 与扩展；本页只列扩展包中的公开控件和辅助类型。
+这里的“扩展”落在 `io.github.aevorineon.atlantafxplus.controls` 模块。AtlantaFX PLUS 产品文档同时覆盖原版 AtlantaFX 与扩展；本页只列扩展包中的公开控件和辅助类型。
 
-先选一个控件阅读最小示例，再从 Sampler 的 Puls 栏验证行为；有实际台账场景时，使用订单工作台中的应用路径。不要把 Vue、DOM 或 Element Plus 的工作流/API 当作此 JavaFX 模块的同名契约。
+先选一个控件阅读最小示例，再从 Sampler 的 Plus 栏验证行为；有实际台账场景时，使用订单工作台中的应用路径。不要把 Vue、DOM 或 Element Plus 的工作流/API 当作此 JavaFX 模块的同名契约。
 
 ## 表单与选择
 
@@ -10,12 +10,12 @@
 - [Cascader 级联选择](cascader.md)
 - [Mention 单行提及输入](mention.md)
 - [MentionArea 多行提及输入](mention-area.md)
-- [PulsForm 验证表单](puls-form.md)
-- [PulsFormModel 嵌套表单模型](puls-form-model.md)
-- [PulsInputNumber 数字输入](puls-input-number.md)
-- [PulsInputOtp 分格输入](puls-input-otp.md)
-- [PulsInputTag 标签输入](puls-input-tag.md)
-- [PulsTagPalette 标签配色模型](puls-tag-palette.md)
+- [PlusForm 验证表单](plus-form.md)
+- [PlusFormModel 嵌套表单模型](plus-form-model.md)
+- [PlusInputNumber 数字输入](plus-input-number.md)
+- [PlusInputOtp 分格输入](plus-input-otp.md)
+- [PlusInputTag 标签输入](plus-input-tag.md)
+- [PlusTagPalette 标签配色模型](plus-tag-palette.md)
 - [Rate 评分](rate.md)
 - [Transfer 双列穿梭选择](transfer.md)
 - [Upload 本地文件选择与上传队列](upload.md)
@@ -49,10 +49,10 @@
 - [MessageBox 确认、提示与输入弹框](message-box.md)
 - [PlusTrayNotification 桌面角落轻通知](plus-tray-notification.md)
 - [Popconfirm 气泡确认](popconfirm.md)
-- [PulsCloseButton 关闭按钮规范](puls-close-button.md)
-- [PulsLoading 加载遮罩](puls-loading.md)
-- [PulsMessageToast 九方向轻消息](puls-message-toast.md)
-- [PulsNotification 应用内通知卡片](puls-notification.md)
+- [PlusCloseButton 关闭按钮规范](plus-close-button.md)
+- [PlusLoading 加载遮罩](plus-loading.md)
+- [PlusMessageToast 九方向轻消息](plus-message-toast.md)
+- [PlusNotification 应用内通知卡片](plus-notification.md)
 - [SystemTrayNotifications 系统托盘适配](system-tray-notifications.md)
 - [Steps 步骤条](steps.md)
 - [Timeline 时间线](timeline.md)
@@ -62,17 +62,17 @@
 
 - [Countdown 倒计时](countdown.md)
 - [Statistic 基础统计值](statistic.md)
-- [PulsStatisticCard 增强统计卡](puls-statistic-card.md)
-- [PulsChart 原生图表](puls-chart.md)
-- [PulsChartAppearance 图表外观配置](puls-chart-appearance.md)
-- [PulsGauge 仪表盘](puls-gauge.md)
-- [PulsContributionHeatmap 贡献日历热力图](puls-contribution-heatmap.md)
+- [PlusStatisticCard 增强统计卡](plus-statistic-card.md)
+- [PlusChart 原生图表](plus-chart.md)
+- [PlusChartAppearance 图表外观配置](plus-chart-appearance.md)
+- [PlusGauge 仪表盘](plus-gauge.md)
+- [PlusContributionHeatmap 贡献日历热力图](plus-contribution-heatmap.md)
 
 ## 接入与主题
 
-- [PulsConfig 可复用流式设置](puls-config.md)
-- [PulsScrollBars 滚动条样式策略](puls-scroll-bars.md)
-- [PulsStyles PLUS 样式安装](puls-styles.md)
+- [PlusConfig 可复用流式设置](plus-config.md)
+- [PlusScrollBars 滚动条样式策略](plus-scroll-bars.md)
+- [PlusStyles PLUS 样式安装](plus-styles.md)
 
 ## 专题学习与 API
 

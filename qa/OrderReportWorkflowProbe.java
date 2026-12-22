@@ -2,9 +2,9 @@
 import atlantafx.orders.OrderManagementApp;
 import atlantafx.orders.domain.OrderStore;
 import atlantafx.orders.domain.OrderStore.Status;
-import io.github.aevorineon.atlantafxpuls.controls.AvatarGroup;
-import io.github.aevorineon.atlantafxpuls.controls.OverflowTableCell;
-import io.github.aevorineon.atlantafxpuls.controls.TableColumnFilter;
+import io.github.aevorineon.atlantafxplus.controls.AvatarGroup;
+import io.github.aevorineon.atlantafxplus.controls.OverflowTableCell;
+import io.github.aevorineon.atlantafxplus.controls.TableColumnFilter;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,7 +37,7 @@ public class OrderReportWorkflowProbe {
     public static void main(String[] args) throws Exception {
         var dir = Files.createTempDirectory("order-report-workflow-");
         var file = dir.resolve("workspace.dat");
-        System.setProperty("puls.orders.file", file.toString());
+        System.setProperty("plus.orders.file", file.toString());
         System.setProperty("java.util.prefs.userRoot", dir.resolve("prefs").toString());
         var ledger = OrderStore.open(file);
         ledger.createProduct("QA-RPT-A", "长商品名称，用于验证完整复制和视觉截断", BigDecimal.TEN, 8);
@@ -129,7 +129,7 @@ public class OrderReportWorkflowProbe {
             click("orders-report-export-cancel");
             until(() -> !shown("orders-report-export-preview"), "取消导出回到真实列表");
             check(java.util.Arrays.equals(snapshot, Files.readAllBytes(file)), "报表读取及取消确认都不会修改台账");
-            if (Boolean.getBoolean("puls.qa.report.nativeFileChooser")) {
+            if (Boolean.getBoolean("plus.qa.report.nativeFileChooser")) {
                 verifyNativeExport(dir.resolve("filtered-stock.csv"));
                 check(java.util.Arrays.equals(snapshot, Files.readAllBytes(file)), "成功导出也不修改订单台账");
             }

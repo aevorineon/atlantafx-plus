@@ -3,7 +3,7 @@ package atlantafx.orders.scaffold.ui;
 
 import atlantafx.base.controls.ModalPane;
 import atlantafx.base.layout.ModalBox;
-import io.github.aevorineon.atlantafxpuls.controls.PulsCloseButton;
+import io.github.aevorineon.atlantafxplus.controls.PlusCloseButton;
 import java.util.Objects;
 import javafx.application.ConditionalFeature;
 import javafx.application.Platform;
@@ -212,7 +212,7 @@ public final class AdminDialogs {
     }
 
     private static Button close(String title, Runnable close) {
-        var button = PulsCloseButton.create("关闭 " + title);
+        var button = PlusCloseButton.create("关闭 " + title);
         button.getStyleClass().add("admin-dialog-close");
         button.setOnAction(_ -> close.run());
         return button;

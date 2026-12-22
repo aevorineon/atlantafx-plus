@@ -10,7 +10,7 @@
 module demo.atlantafx {
     requires javafx.controls;
     requires atlantafx.base;
-    requires io.github.aevorineon.atlantafxpuls.controls;
+    requires io.github.aevorineon.atlantafxplus.controls;
 
     exports demo.atlantafx to javafx.graphics;
 }
@@ -26,8 +26,8 @@ package demo.atlantafx;
 import atlantafx.base.controls.ToggleSwitch;
 import atlantafx.base.theme.PrimerLight;
 import atlantafx.base.theme.ThemeManager;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStatisticCard;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStyles;
+import io.github.aevorineon.atlantafxplus.controls.PlusStatisticCard;
+import io.github.aevorineon.atlantafxplus.controls.PlusStyles;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -40,7 +40,7 @@ public class HelloAtlanta extends Application {
     public void start(Stage stage) {
         ThemeManager.instance().setTheme(new PrimerLight());
 
-        var counter = new PulsStatisticCard("已处理订单", 0);
+        var counter = new PlusStatisticCard("已处理订单", 0);
         counter.setUnit("单");
         var preview = new ToggleSwitch("显示统计");
         preview.setSelected(true);
@@ -52,7 +52,7 @@ public class HelloAtlanta extends Application {
         var root = new VBox(12, preview, counter, increment);
         root.setPadding(new Insets(24));
         var scene = new Scene(root, 440, 260);
-        PulsStyles.install(scene);
+        PlusStyles.install(scene);
         stage.setTitle("我的 AtlantaFX PLUS 应用");
         stage.setScene(scene);
         stage.show();

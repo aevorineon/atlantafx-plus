@@ -12,7 +12,7 @@ import atlantafx.orders.scaffold.shell.AdminRoute;
 import atlantafx.orders.scaffold.shell.AdminShell;
 import atlantafx.orders.scaffold.shell.RouteRegistry;
 import atlantafx.orders.scaffold.ui.AdminFeedback;
-import io.github.aevorineon.atlantafxpuls.controls.PulsNotification;
+import io.github.aevorineon.atlantafxplus.controls.PlusNotification;
 import java.awt.image.BufferedImage;
 import java.io.StringReader;
 import java.nio.file.Files;
@@ -46,10 +46,10 @@ public final class ScaffoldIntegrationProbe {
     private static OrderManagementApp app;
 
     public static void main(String[] args) throws Exception {
-        Path work = Files.createTempDirectory("puls-scaffold-poc-");
+        Path work = Files.createTempDirectory("plus-scaffold-poc-");
         Path ledger = work.resolve("workspace.dat");
         Path suppliers = work.resolve("workspace.dat.suppliers");
-        System.setProperty("puls.orders.file", ledger.toString());
+        System.setProperty("plus.orders.file", ledger.toString());
         var started = new CountDownLatch(1);
         Platform.startup(() -> { Platform.setImplicitExit(false); started.countDown(); });
         check(started.await(25, TimeUnit.SECONDS), "JavaFX 未启动");
@@ -138,7 +138,7 @@ public final class ScaffoldIntegrationProbe {
             check("社区借阅台".equals(stage.getTitle()) && "catalog".equals(shell.currentRoute()), "自定义品牌与首页");
             check(shell.open("receipt"), "可授权的第三方业务页打不开");
             check(installed.get() == 1 && live.get() == 1, "ViewModel 激活与挂载");
-            AdminFeedback.notify(shell.surface(), "入库完成", "独立工作区使用同一静态通知 API", PulsNotification.Tone.SUCCESS);
+            AdminFeedback.notify(shell.surface(), "入库完成", "独立工作区使用同一静态通知 API", PlusNotification.Tone.SUCCESS);
             session.install(guest);
             check("catalog".equals(shell.currentRoute()), "权限撤销后没有返回可用页");
             check(closed.get() == 1 && !shell.open("receipt"), "被撤销资源未销毁或路由可绕过");
@@ -242,7 +242,7 @@ public final class ScaffoldIntegrationProbe {
     }
 
     private static void shot(String name) throws Exception {
-        var directory = System.getProperty("puls.qa.screens");
+        var directory = System.getProperty("plus.qa.screens");
         if (directory == null) return;
         Thread.sleep(240);
         var image = fx(() -> stage.getScene().snapshot(null));

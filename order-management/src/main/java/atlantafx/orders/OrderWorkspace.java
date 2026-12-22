@@ -15,18 +15,18 @@ import atlantafx.orders.domain.OrderStore.Line;
 import atlantafx.orders.domain.OrderStore.Order;
 import atlantafx.orders.domain.OrderStore.Product;
 import atlantafx.orders.domain.OrderStore.Status;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaTable;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaDescriptions;
-import io.github.aevorineon.atlantafxpuls.controls.Autocomplete;
-import io.github.aevorineon.atlantafxpuls.controls.Badge;
-import io.github.aevorineon.atlantafxpuls.controls.ExpandableTableRows;
-import io.github.aevorineon.atlantafxpuls.controls.MentionArea;
-import io.github.aevorineon.atlantafxpuls.controls.PulsForm;
-import io.github.aevorineon.atlantafxpuls.controls.PulsInputNumber;
-import io.github.aevorineon.atlantafxpuls.controls.PulsMessageToast;
-import io.github.aevorineon.atlantafxpuls.controls.Steps;
-import io.github.aevorineon.atlantafxpuls.controls.Timeline;
-import io.github.aevorineon.atlantafxpuls.controls.Transfer;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaTable;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaDescriptions;
+import io.github.aevorineon.atlantafxplus.controls.Autocomplete;
+import io.github.aevorineon.atlantafxplus.controls.Badge;
+import io.github.aevorineon.atlantafxplus.controls.ExpandableTableRows;
+import io.github.aevorineon.atlantafxplus.controls.MentionArea;
+import io.github.aevorineon.atlantafxplus.controls.PlusForm;
+import io.github.aevorineon.atlantafxplus.controls.PlusInputNumber;
+import io.github.aevorineon.atlantafxplus.controls.PlusMessageToast;
+import io.github.aevorineon.atlantafxplus.controls.Steps;
+import io.github.aevorineon.atlantafxplus.controls.Timeline;
+import io.github.aevorineon.atlantafxplus.controls.Transfer;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -357,21 +357,21 @@ public final class OrderWorkspace {
         note.getEditor().setPrefRowCount(2);
         note.getEditor().setWrapText(true);
         note.setMaxWidth(Double.MAX_VALUE);
-        var form=new PulsForm();
+        var form=new PlusForm();
         form.setId("order-edit-form");
         form.getStyleClass().add("commerce-editor-form");
-        form.setLabelPosition(PulsForm.LabelPosition.RIGHT);
+        form.setLabelPosition(PlusForm.LabelPosition.RIGHT);
         form.setLabelWidth(90);
         form.setScrollToError(true);
         form.addRulesField("customer","客户名称",customer,customer.textProperty(),List.of(
-            PulsForm.Rule.sync(value->value.isBlank()?"请填写客户名称。":
+            PlusForm.Rule.sync(value->value.isBlank()?"请填写客户名称。":
                 value.strip().length()>120?"客户名称最多 120 字符。":null,
-                PulsForm.Trigger.BLUR,PulsForm.Trigger.SUBMIT)));
+                PlusForm.Trigger.BLUR,PlusForm.Trigger.SUBMIT)));
         form.setFieldLabelTarget("customer",customer.getEditor());
-        form.setFieldAppearance("customer",new PulsForm.Appearance(null,null,true,null,null,null));
+        form.setFieldAppearance("customer",new PlusForm.Appearance(null,null,true,null,null,null));
         form.addRulesField("note","订单备注",note,note.getEditor().textProperty(),List.of(
-            PulsForm.Rule.sync(value->value.strip().length()>1200?"订单备注最多 1200 字符。":null,
-                PulsForm.Trigger.BLUR,PulsForm.Trigger.SUBMIT)));
+            PlusForm.Rule.sync(value->value.strip().length()>1200?"订单备注最多 1200 字符。":null,
+                PlusForm.Trigger.BLUR,PlusForm.Trigger.SUBMIT)));
         form.setFieldLabelTarget("note",note.getEditor());
 
         var picker=new ComboBox<>(FXCollections.observableArrayList(catalog));
@@ -383,7 +383,7 @@ public final class OrderWorkspace {
             @Override public String toString(Product p) { return p==null?"":p.name()+" · "+p.sku()+"（可售 "+p.available()+"）"; }
             @Override public Product fromString(String input) { return null; }
         });
-        var quantity=new PulsInputNumber();
+        var quantity=new PlusInputNumber();
         quantity.setId("order-quantity-number");
         quantity.getEditor().setId("order-quantity");
         quantity.getEditor().setAccessibleText("订单商品件数");
@@ -622,8 +622,8 @@ public final class OrderWorkspace {
         onChanged.run();
         if(orderPage.getScene()!=null && orderPage.getScene().getWindow()!=null &&
                 orderPage.getScene().getWindow().isShowing()) {
-            PulsMessageToast.show(orderPage,text,PulsMessageToast.Tone.SUCCESS,
-                PulsMessageToast.Position.TOP_CENTER,javafx.util.Duration.seconds(2.5));
+            PlusMessageToast.show(orderPage,text,PlusMessageToast.Tone.SUCCESS,
+                PlusMessageToast.Position.TOP_CENTER,javafx.util.Duration.seconds(2.5));
         }
     }
 

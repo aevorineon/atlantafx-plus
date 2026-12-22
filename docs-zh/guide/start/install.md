@@ -37,11 +37,11 @@ mvn javafx:run
 mvn -Porders javafx:run
 ```
 
-一次运行一个命令，关闭第一个窗口后再执行第二条。第一条启动 **AtlantaFX Puls Sampler**，第二条启动 **商品订单管理**，不会再额外打开 Sampler。正常启动不要求先执行 `mvn install`，不会编译 Sass，也不需要 Node.js。第一次仍可能从配置的 Maven 仓库下载普通依赖。
+一次运行一个命令，关闭第一个窗口后再执行第二条。第一条启动 **AtlantaFX PLUS Sampler**，第二条启动 **商品订单管理**，不会再额外打开 Sampler。正常启动不要求先执行 `mvn install`，不会编译 Sass，也不需要 Node.js。第一次仍可能从配置的 Maven 仓库下载普通依赖。
 
 ## 4. 验证结果
 
-在 Sampler 左侧进入 **Puls → Charts & Statistics**，滚动查看图表及其 Java 示例。订单工作台选择 **运营 → 图表分析**，可切换 7／30／90 天；首次没有订单时应出现诚实空态，不会生成假订单。
+在 Sampler 左侧进入 **Plus → Charts & Statistics**，滚动查看图表及其 Java 示例。订单工作台选择 **运营 → 图表分析**，可切换 7／30／90 天；首次没有订单时应出现诚实空态，不会生成假订单。
 
 如果没有窗口或缺少兄弟模块，先读[启动排查](troubleshooting.md)。准备把控件用于已有项目时，读[在另一个 Maven 项目接入](dependencies.md)。
 

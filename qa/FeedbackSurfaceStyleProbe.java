@@ -4,7 +4,7 @@ import atlantafx.base.theme.PrimerDark;
 import atlantafx.sampler.Launcher;
 import atlantafx.sampler.event.DefaultEventBus;
 import atlantafx.sampler.event.NavEvent;
-import atlantafx.sampler.page.puls.PulsFeedbackPage;
+import atlantafx.sampler.page.plus.PlusFeedbackPage;
 import atlantafx.sampler.theme.SamplerTheme;
 import atlantafx.sampler.theme.ThemeManager;
 import java.util.concurrent.Callable;
@@ -51,66 +51,66 @@ public final class FeedbackSurfaceStyleProbe {
                     ThemeManager.getInstance().setTheme(new SamplerTheme(new PrimerDark()));
                 }
                 root = stage.getScene().getRoot();
-                DefaultEventBus.getInstance().publish(new NavEvent(PulsFeedbackPage.class));
+                DefaultEventBus.getInstance().publish(new NavEvent(PlusFeedbackPage.class));
                 return null;
             });
-            until(() -> root.lookup("#puls-feedback-modal-open") != null, "真实反馈页面");
+            until(() -> root.lookup("#plus-feedback-modal-open") != null, "真实反馈页面");
             fx(() -> {
-                page = (Parent) root.lookup("#puls-feedback-page");
+                page = (Parent) root.lookup("#plus-feedback-page");
                 document = (ScrollPane) page.lookup(".scroll-pane");
                 return null;
             });
-            activate("puls-feedback-modal-open");
-            until(() -> root.lookup("#puls-feedback-center-surface") instanceof Region && focused("#puls-feedback-modal-close"),
+            activate("plus-feedback-modal-open");
+            until(() -> root.lookup("#plus-feedback-center-surface") instanceof Region && focused("#plus-feedback-modal-close"),
                 "正文模态卡片与关闭焦点");
             fx(() -> {
-                var surface = (Region) root.lookup("#puls-feedback-center-surface");
-                var description = (Label) surface.lookup(".puls-feedback-surface-copy");
+                var surface = (Region) root.lookup("#plus-feedback-center-surface");
+                var description = (Label) surface.lookup(".plus-feedback-surface-copy");
                 requireContrast(description, surface);
-                requireFocusPaint((Region) root.lookup("#puls-feedback-modal-close"), surface);
+                requireFocusPaint((Region) root.lookup("#plus-feedback-modal-close"), surface);
                 new Robot().keyType(KeyCode.ESCAPE);
                 return null;
             });
-            until(() -> root.lookup("#puls-feedback-center-surface") == null, "Esc 关闭正文模态");
-            activate("puls-feedback-popover-open");
-            until(() -> floating(".puls-feedback-popover-content") != null, "实际 Popover");
+            until(() -> root.lookup("#plus-feedback-center-surface") == null, "Esc 关闭正文模态");
+            activate("plus-feedback-popover-open");
+            until(() -> floating(".plus-feedback-popover-content") != null, "实际 Popover");
             Thread.sleep(420); // 等默认动画停止，避免 Robot 在过渡坐标点击。
             fx(() -> {
-                var content = floating(".puls-feedback-popover-content");
+                var content = floating(".plus-feedback-popover-content");
                 need(content.getInsets().getTop() >= 8, "弹出层读取 scoped CSS 内边距");
-                var dismiss = (Button) content.lookup("#puls-feedback-popover-close");
+                var dismiss = (Button) content.lookup("#plus-feedback-popover-close");
                 need(dismiss.getText().equals("关闭提示"), "保留清楚的关闭文字");
                 click(dismiss.localToScreen(dismiss.getBoundsInLocal()));
                 return null;
             });
-            until(() -> floating(".puls-feedback-popover-content") == null, "Popover 真实关闭");
+            until(() -> floating(".plus-feedback-popover-content") == null, "Popover 真实关闭");
             System.out.println("Native modal + Popover pass");
-            verifyTooltip("puls-feedback-tooltip-anchor", false);
-            verifyTooltip("puls-feedback-tooltip-show", true);
+            verifyTooltip("plus-feedback-tooltip-anchor", false);
+            verifyTooltip("plus-feedback-tooltip-show", true);
             verifyMessagePositions();
             verifyAtlantaMessagePositions();
-            activate("puls-feedback-dialog-open");
-            until(() -> root.lookup(".puls-feedback-window-dialog") != null, "自定义窗口内确认");
-            until(() -> root.lookup(".puls-feedback-window-dialog").lookupAll(".button").stream()
+            activate("plus-feedback-dialog-open");
+            until(() -> root.lookup(".plus-feedback-window-dialog") != null, "自定义窗口内确认");
+            until(() -> root.lookup(".plus-feedback-window-dialog").lookupAll(".button").stream()
                 .anyMatch(n -> n instanceof Button b && b.getText().equals("取消") && b.isFocused()), "对话框默认聚焦取消");
             fx(() -> {
-                var surface = root.lookup(".puls-feedback-window-dialog");
+                var surface = root.lookup(".plus-feedback-window-dialog");
                 need(surface.lookupAll(".button").stream().anyMatch(n -> n instanceof Button b && b.getText().equals("确认")),
                     "窗口动作使用本地语言，不显示空白文字");
                 new Robot().keyType(KeyCode.ESCAPE);
                 return null;
             });
-            until(() -> root.lookup(".puls-feedback-window-dialog") == null && focused("#puls-feedback-dialog-open"),
+            until(() -> root.lookup(".plus-feedback-window-dialog") == null && focused("#plus-feedback-dialog-open"),
                 "窗口内确认关闭与焦点归位");
             need(fx(() -> toasts().isEmpty()), "取消反馈不创建成功消息");
-            activate("puls-feedback-dialog-open");
-            until(() -> root.lookup(".puls-feedback-window-dialog") != null, "第二次打开确认");
+            activate("plus-feedback-dialog-open");
+            until(() -> root.lookup(".plus-feedback-window-dialog") != null, "第二次打开确认");
             fx(() -> {
                 var confirm = root.lookup("#message-box-confirm");
                 click(confirm.localToScreen(confirm.getBoundsInLocal()));
                 return null;
             });
-            until(() -> root.lookup(".puls-feedback-window-dialog") == null && toasts().stream()
+            until(() -> root.lookup(".plus-feedback-window-dialog") == null && toasts().stream()
                 .anyMatch(card -> ((Label) card.lookup(".ap-message-toast-text")).getText().equals("已确认本次操作")),
                 "实际确认显示成功消息");
             fx(() -> {
@@ -118,20 +118,20 @@ public final class FeedbackSurfaceStyleProbe {
                     .forEach(FeedbackSurfaceStyleProbe::requireUniformToastBorder);
                 return null;
             });
-            activate("puls-feedback-fullscreen-loading-open");
-            until(() -> focused("#puls-feedback-fullscreen-loading-stop"), "加载层取消焦点");
+            activate("plus-feedback-fullscreen-loading-open");
+            until(() -> focused("#plus-feedback-fullscreen-loading-stop"), "加载层取消焦点");
             fx(() -> {
-                var mask = root.lookup("#puls-feedback-fullscreen-loading-mask");
+                var mask = root.lookup("#plus-feedback-fullscreen-loading-mask");
                 var card = (Region) mask.lookup(".ap-loading-card");
                 need(card.getBackground() == null && card.getBorder() == null, "加载指示不使用实底卡片");
-                var cancel = (Region) root.lookup("#puls-feedback-fullscreen-loading-stop");
+                var cancel = (Region) root.lookup("#plus-feedback-fullscreen-loading-stop");
                 requireContrast((Label) card.lookup(".ap-loading-text"), cancel);
                 requireFocusPaint(cancel, cancel);
                 new Robot().keyType(KeyCode.ESCAPE);
                 return null;
             });
-            until(() -> root.lookup("#puls-feedback-fullscreen-loading-mask") == null, "加载层解除");
-            System.out.println("FEEDBACK_SURFACES_PASS: Puls + AtlantaFX nine-position messages/replacement/expiry; two Tooltip pointers; "
+            until(() -> root.lookup("#plus-feedback-fullscreen-loading-mask") == null, "加载层解除");
+            System.out.println("FEEDBACK_SURFACES_PASS: Plus + AtlantaFX nine-position messages/replacement/expiry; two Tooltip pointers; "
                 + "custom MessageBox and transparent Loading; text/focus contrast; Esc and focus restoration");
         } finally {
             try { fx(() -> { stage.hide(); return null; }); } finally { Platform.exit(); }
@@ -149,11 +149,11 @@ public final class FeedbackSurfaceStyleProbe {
                 return null;
             });
         }
-        until(() -> floating(".puls-feedback-tip-copy") != null && floating(".puls-feedback-tip-pointer") != null,
+        until(() -> floating(".plus-feedback-tip-copy") != null && floating(".plus-feedback-tip-pointer") != null,
             "真实 Tooltip 正文及方向三角");
         fx(() -> {
-            var copy = (Label) floating(".puls-feedback-tip-copy");
-            var arrow = floating(".puls-feedback-tip-pointer");
+            var copy = (Label) floating(".plus-feedback-tip-copy");
+            var arrow = floating(".plus-feedback-tip-pointer");
             requireContrast(copy, copy);
             need(copy.getBorder() != null && !copy.getBorder().getStrokes().isEmpty(), "Tooltip 有主题轮廓");
             var control = root.lookup("#" + id);
@@ -165,13 +165,13 @@ public final class FeedbackSurfaceStyleProbe {
             new Robot().keyType(KeyCode.ESCAPE);
             return null;
         });
-        until(() -> floating(".puls-feedback-tip-pointer") == null, "Tooltip 关闭");
+        until(() -> floating(".plus-feedback-tip-pointer") == null, "Tooltip 关闭");
     }
 
     private static void verifyMessagePositions() throws Exception {
-        reveal("puls-feedback-toast-top-left");
+        reveal("plus-feedback-toast-top-left");
         fx(() -> {
-            var control = (CheckBox) root.lookup("#puls-feedback-example-message-toast").lookup(".check-box");
+            var control = (CheckBox) root.lookup("#plus-feedback-example-message-toast").lookup(".check-box");
             if (!control.isSelected()) control.fire();
             return null;
         });
@@ -179,7 +179,7 @@ public final class FeedbackSurfaceStyleProbe {
             "center-right", "bottom-left", "bottom-center", "bottom-right");
         for (int index=0; index<positions.size(); index++) {
             int count = index + 1;
-            activate("puls-feedback-toast-" + positions.get(index));
+            activate("plus-feedback-toast-" + positions.get(index));
             until(() -> toasts().size() == count, "显示九个独立位置：" + positions.get(index));
         }
         fx(() -> {
@@ -202,17 +202,17 @@ public final class FeedbackSurfaceStyleProbe {
         });
         var original = fx(() -> toasts().stream().filter(toast ->
             ((Label) toast.lookup(".ap-message-toast-text")).getText().startsWith("左上 ·")).findFirst().orElseThrow());
-        activate("puls-feedback-toast-top-left");
+        activate("plus-feedback-toast-top-left");
         until(() -> toasts().size() == 9 && !toasts().contains(original), "同位置替换不泄漏旧消息");
-        activate("puls-feedback-toast-clear");
+        activate("plus-feedback-toast-clear");
         until(() -> toasts().isEmpty(), "关闭后不保留消息窗口");
-        reveal("puls-feedback-toast-bottom-center");
+        reveal("plus-feedback-toast-bottom-center");
         fx(() -> {
-            var option = (CheckBox) root.lookup("#puls-feedback-example-message-toast").lookup(".check-box");
+            var option = (CheckBox) root.lookup("#plus-feedback-example-message-toast").lookup(".check-box");
             option.fire();
             return null;
         });
-        activate("puls-feedback-toast-bottom-center");
+        activate("plus-feedback-toast-bottom-center");
         until(() -> toasts().size() == 1, "实际短时消息");
         until(() -> toasts().isEmpty(), "短时消息自动消失");
     }
@@ -237,7 +237,7 @@ public final class FeedbackSurfaceStyleProbe {
                 points.add(row + ":" + col);
                 need(message.getGraphic() instanceof org.kordamp.ikonli.javafx.FontIcon, "原版控件拥有可见图标");
             }
-            need(points.size() == 9 && toasts().isEmpty(), "原版控件单独在九宫格显示，不是 Puls Popup");
+            need(points.size() == 9 && toasts().isEmpty(), "原版控件单独在九宫格显示，不是 Plus Popup");
             return null;
         });
         var prior = fx(() -> atlantaMessages().stream().filter(m -> m.getTitle().startsWith("左上")).findFirst().orElseThrow());
@@ -285,7 +285,7 @@ public final class FeedbackSurfaceStyleProbe {
 
     private static java.util.List<Region> toasts() {
         return Window.getWindows().stream().filter(w -> w instanceof Popup p && p.getOwnerWindow()==stage && p.isShowing())
-            .map(w -> w.getScene().lookup("#puls-message-toast"))
+            .map(w -> w.getScene().lookup("#plus-message-toast"))
             .filter(Region.class::isInstance).map(Region.class::cast).toList();
     }
 
@@ -298,7 +298,7 @@ public final class FeedbackSurfaceStyleProbe {
         return Window.getWindows().stream().filter(w -> w != stage && w.isShowing() && w.getScene() != null)
             .flatMap(w -> w.getScene().getRoot().lookupAll(selector).stream())
             .filter(Region.class::isInstance).map(Region.class::cast)
-            .filter(node -> !selector.equals(".puls-feedback-tooltip") || node instanceof Label)
+            .filter(node -> !selector.equals(".plus-feedback-tooltip") || node instanceof Label)
             .findFirst().orElse(null);
     }
 

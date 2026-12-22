@@ -1,5 +1,5 @@
 import atlantafx.base.theme.PrimerLight;
-import io.github.aevorineon.atlantafxpuls.controls.ImageCropPane;
+import io.github.aevorineon.atlantafxplus.controls.ImageCropPane;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Rectangle2D;

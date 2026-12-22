@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ScaffoldThemesTest {
 
-    // fx-admin-scaffold 0.11.0 固定颜色，几何间距采用 Puls 原生主题规格。
+    // fx-admin-scaffold 0.11.0 固定颜色，几何间距采用 Plus 原生主题规格。
     private static final List<Palette> ORIGINALS = List.of(
         new Palette("清透日常", false, "#eff5fc", "#ffffff", "#17283e", "#205d9d", "#d1deec", 31, 8, 48),
         new Palette("专注绿洲", false, "#edf6f1", "#ffffff", "#173329", "#17674c", "#c7ddcf", 35, 11, 54),
@@ -61,7 +61,7 @@ class ScaffoldThemesTest {
                 manifest.load(input);
             }
             assertTrue(manifest.getModules().keySet().containsAll(Set.of(
-                "root", "text", "button", "data", "dialog", "menu", "sidebar", "text-input", "scaffold-puls"
+                "root", "text", "button", "data", "dialog", "menu", "sidebar", "text-input", "scaffold-plus"
             )), theme.getName());
         }
     }

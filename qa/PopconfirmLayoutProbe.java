@@ -1,8 +1,8 @@
 import atlantafx.base.theme.PrimerDark;
 import atlantafx.base.theme.PrimerLight;
-import io.github.aevorineon.atlantafxpuls.controls.BubblePlacement;
-import io.github.aevorineon.atlantafxpuls.controls.Popconfirm;
-import io.github.aevorineon.atlantafxpuls.samples.MediaDocExamples;
+import io.github.aevorineon.atlantafxplus.controls.BubblePlacement;
+import io.github.aevorineon.atlantafxplus.controls.Popconfirm;
+import io.github.aevorineon.atlantafxplus.samples.MediaDocExamples;
 import javafx.animation.PauseTransition;
 import javafx.application.Application;
 import javafx.application.Platform;

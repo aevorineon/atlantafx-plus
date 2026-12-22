@@ -6,8 +6,8 @@ import atlantafx.base.theme.PrimerLight;
 import atlantafx.base.theme.ScaffoldThemes;
 import atlantafx.base.theme.Theme;
 import atlantafx.base.theme.ThemeManager;
-import io.github.aevorineon.atlantafxpuls.controls.Border;
-import io.github.aevorineon.atlantafxpuls.controls.Popconfirm;
+import io.github.aevorineon.atlantafxplus.controls.Border;
+import io.github.aevorineon.atlantafxplus.controls.Popconfirm;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Side;
@@ -65,7 +65,7 @@ public final class ScaffoldPopupShadowProbe extends Application {
         root = new VBox(15, anchor, combo, date, color, frame);
         root.setStyle("-fx-padding: 24px;");
         stage.setScene(new Scene(root, 540, 560));
-        stage.setTitle("Puls 六套弹层阴影验证");
+        stage.setTitle("Plus 六套弹层阴影验证");
         stage.show();
         Platform.runLater(() -> {
             try {
@@ -77,7 +77,7 @@ public final class ScaffoldPopupShadowProbe extends Application {
                 verifyStock(new PrimerLight(), .3, 6);
                 verifyStock(new PrimerDark(), .6, 8);
                 System.out.printf("POPUP SHADOW PASS: outputScale=%s，六主题 × 六类原生弹层，"
-                    + "独立边框卡片、Puls 气泡边线、Primer Light/Dark 均无回归%n", stage.getOutputScaleX());
+                    + "独立边框卡片、Plus 气泡边线、Primer Light/Dark 均无回归%n", stage.getOutputScaleX());
                 passed = true;
             } catch (Throwable failure) {
                 failure.printStackTrace();
@@ -127,12 +127,12 @@ public final class ScaffoldPopupShadowProbe extends Application {
         }
 
         var confirm = new Popconfirm("继续？");
-        require(confirm.show(anchor), "Puls 气泡成功显示");
+        require(confirm.show(anchor), "Plus 气泡成功显示");
         var pointer = popup(".ap-pointer-card", false);
-        require(pointer.getEffect() == null, "Puls 气泡不叠阴影");
-        assertEdgePath(pointer.lookup(".ap-pointer-edge"), profile.line(), "Puls 气泡边线");
+        require(pointer.getEffect() == null, "Plus 气泡不叠阴影");
+        assertEdgePath(pointer.lookup(".ap-pointer-edge"), profile.line(), "Plus 气泡边线");
         confirm.dismiss();
-        System.out.printf("PASS %s × 6: alpha %.2f radius %d spread .10, 六类边线准确；Puls 气泡无外影%n",
+        System.out.printf("PASS %s × 6: alpha %.2f radius %d spread .10, 六类边线准确；Plus 气泡无外影%n",
             theme.getName(), theme.isDarkMode() ? .32 : .19, theme.isDarkMode() ? 8 : 6);
     }
 

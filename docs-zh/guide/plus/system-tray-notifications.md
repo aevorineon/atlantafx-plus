@@ -26,7 +26,7 @@
 ```java
 if (SystemTrayNotifications.isSupported()) {
     var tray = new SystemTrayNotifications("订单工作台");
-    tray.show("本地提醒", "有一条待复核记录", PulsNotification.Tone.INFO);
+    tray.show("本地提醒", "有一条待复核记录", PlusNotification.Tone.INFO);
     // 在应用关闭时调用 tray.close()。
 }
 ```
@@ -41,7 +41,7 @@ if (SystemTrayNotifications.isSupported()) {
 
 ## 下一步
 
-[PlusTrayNotification 桌面角落轻通知](plus-tray-notification.md) · [PulsNotification 应用内通知卡片](puls-notification.md) · [PLUS 组件总览](index.md)
+[PlusTrayNotification 桌面角落轻通知](plus-tray-notification.md) · [PlusNotification 应用内通知卡片](plus-notification.md) · [PLUS 组件总览](index.md)
 
 ## 公开签名
 
@@ -52,7 +52,7 @@ if (SystemTrayNotifications.isSupported()) {
 ```java
 public SystemTrayNotifications(String);
 public static boolean isSupported();
-public CompletableFuture<SystemTrayNotifications.State> show(String, String, PulsNotification.Tone);
+public CompletableFuture<SystemTrayNotifications.State> show(String, String, PlusNotification.Tone);
 public void close();
 ```
 

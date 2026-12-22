@@ -4,8 +4,8 @@ import atlantafx.base.controls.ToggleSwitch;
 import atlantafx.base.theme.Theme;
 import atlantafx.base.theme.ThemeManager;
 import atlantafx.orders.OrderManagementApp;
-import io.github.aevorineon.atlantafxpuls.controls.Avatar;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStyles;
+import io.github.aevorineon.atlantafxplus.controls.Avatar;
+import io.github.aevorineon.atlantafxplus.controls.PlusStyles;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
@@ -32,7 +32,7 @@ import javafx.stage.Window;
 
 /**
  * 对真实的订单入口执行三次独立进程验证：
- * 用相同的隔离 java.util.prefs.userRoot 和 puls.orders.file 参数，
+ * 用相同的隔离 java.util.prefs.userRoot 和 plus.orders.file 参数，
  * 依次传入 write、read-reset、defaults。
  */
 public final class OrderSettingsProbe {
@@ -43,7 +43,7 @@ public final class OrderSettingsProbe {
     private static Robot robot;
 
     public static void main(String[] args) throws Exception {
-        check(System.getProperty("puls.orders.file") != null && System.getProperty("java.util.prefs.userRoot") != null,
+        check(System.getProperty("plus.orders.file") != null && System.getProperty("java.util.prefs.userRoot") != null,
             "须使用独立的订单文件和 Java Preferences 根目录");
         var mode = args.length == 0 ? "write" : args[0];
         var ready = new CountDownLatch(1);
@@ -73,7 +73,7 @@ public final class OrderSettingsProbe {
 
     private static void writeSettings() throws Exception {
         waitFor(() -> active("overview"), "首次启动默认路由");
-        Path workspace = Path.of(System.getProperty("puls.orders.file"));
+        Path workspace = Path.of(System.getProperty("plus.orders.file"));
         byte[] data = Files.readAllBytes(workspace);
         open();
         var baseline = fx(() -> ThemeManager.instance().getTheme().getName());
@@ -86,7 +86,7 @@ public final class OrderSettingsProbe {
                 layout(stage.getScene().getRoot());
                 check(ThemeManager.instance().getTheme() == theme, "实际主题未切换 " + theme.getName());
                 check(theme.getUserAgentStylesheet().equals(Application.getUserAgentStylesheet()), "用户代理样式不一致");
-                check(stage.getScene().getStylesheets().containsAll(PulsStyles.stylesheets()), "丢失 Puls 样式");
+                check(stage.getScene().getStylesheets().containsAll(PlusStyles.stylesheets()), "丢失 Plus 样式");
                 resources.add(theme.getUserAgentStylesheet());
             }
             check(resources.size() == 13, "主题文件有重复");
@@ -194,7 +194,7 @@ public final class OrderSettingsProbe {
     }
 
     private static void screenshot() throws Exception {
-        var destination = System.getProperty("puls.qa.settings.screenshot");
+        var destination = System.getProperty("plus.qa.settings.screenshot");
         if (destination == null) return;
         Thread.sleep(300);
         var image = fx(() -> stage.getScene().snapshot(null));

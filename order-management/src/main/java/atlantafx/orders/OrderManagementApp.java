@@ -22,11 +22,11 @@ import atlantafx.orders.scaffold.shell.AdminRoute;
 import atlantafx.orders.scaffold.shell.AdminShell;
 import atlantafx.orders.scaffold.shell.RouteRegistry;
 import atlantafx.orders.scaffold.ui.AdminFeedback;
-import io.github.aevorineon.atlantafxpuls.controls.Avatar;
-import io.github.aevorineon.atlantafxpuls.controls.Badge;
-import io.github.aevorineon.atlantafxpuls.controls.MessageBox;
-import io.github.aevorineon.atlantafxpuls.controls.PlusTrayNotification;
-import io.github.aevorineon.atlantafxpuls.controls.PulsNotification;
+import io.github.aevorineon.atlantafxplus.controls.Avatar;
+import io.github.aevorineon.atlantafxplus.controls.Badge;
+import io.github.aevorineon.atlantafxplus.controls.MessageBox;
+import io.github.aevorineon.atlantafxplus.controls.PlusTrayNotification;
+import io.github.aevorineon.atlantafxplus.controls.PlusNotification;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -87,7 +87,9 @@ public final class OrderManagementApp extends Application {
         preferences = new OrderPreferences.Store(prefs, THEMES.getFirst().getName(),
             THEMES.stream().map(Theme::getName).toList());
         applyPreferences(preferences.current());
-        selectTheme(System.getProperty("puls.orders.theme", preferences.current().theme()));
+        String preferredTheme = setting(System.getProperty("plus.orders.theme"),
+            System.getProperty("puls.orders.theme"));
+        selectTheme(preferredTheme == null ? preferences.current().theme() : preferredTheme);
         try {
             data = resolveData();
             store = OrderStore.open(data);
@@ -97,7 +99,7 @@ public final class OrderManagementApp extends Application {
             boolean dataError = store == null;
             var summary = label(dataError ? "无法载入本地工作区" : "无法装配工作区页面", "orders-page-title");
             var hint = new Label(dataError
-                ? "请确认目录可写，或让 PULS_ORDERS_FILE 指向另一个文件。原文件不会被覆盖。"
+                ? "请确认目录可写，或让 PLUS_ORDERS_FILE 指向另一个文件。原文件不会被覆盖。"
                 : "请检查 app.home、app.disabled-routes 和业务注册表中的路由名称。原文件不会被覆盖。");
             hint.setWrapText(true);
             var path = new Label(data == null ? "路径格式不正确" : data.toString());
@@ -120,8 +122,8 @@ public final class OrderManagementApp extends Application {
     }
 
     private static AdminConfiguration loadConfiguration() throws IOException {
-        String configured = System.getProperty("puls.admin.config");
-        if (configured == null || configured.isBlank()) configured = System.getenv("PULS_ADMIN_CONFIG");
+        String configured = setting(System.getProperty("plus.admin.config"), System.getenv("PLUS_ADMIN_CONFIG"),
+            System.getProperty("puls.admin.config"), System.getenv("PULS_ADMIN_CONFIG"));
         try (var stream = Objects.requireNonNull(OrderManagementApp.class.getResourceAsStream("admin-app.properties"));
              var defaults = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
             if (configured == null || configured.isBlank()) return AdminConfiguration.load(defaults);
@@ -132,11 +134,24 @@ public final class OrderManagementApp extends Application {
     }
 
     private static Path resolveData() {
-        String configured = System.getProperty("puls.orders.file");
-        if (configured == null || configured.isBlank()) configured = System.getenv("PULS_ORDERS_FILE");
-        return configured == null || configured.isBlank()
-            ? Path.of(System.getProperty("user.home"), ".atlantafx-puls", "orders", "workspace.dat")
-            : Path.of(configured).toAbsolutePath().normalize();
+        String configured = setting(System.getProperty("plus.orders.file"), System.getenv("PLUS_ORDERS_FILE"),
+            System.getProperty("puls.orders.file"), System.getenv("PULS_ORDERS_FILE"));
+        return workspacePath(Path.of(System.getProperty("user.home")), configured);
+    }
+
+    private static String setting(String... values) {
+        for (String value : values) {
+            if (value != null && !value.isBlank()) return value;
+        }
+        return null;
+    }
+
+    static Path workspacePath(Path home, String configured) {
+        if (configured != null && !configured.isBlank()) return Path.of(configured).toAbsolutePath().normalize();
+        Path current = home.resolve(".atlantafx-plus/orders/workspace.dat");
+        Path previous = home.resolve(".atlantafx-puls/orders/workspace.dat");
+        // 继续读取旧台账与同目录的附属文件，不自动复制、搬移或覆盖用户数据。
+        return Files.notExists(current) && !Files.notExists(previous) ? previous : current;
     }
 
     private ComboBox<Profile> profileSelector() {
@@ -245,9 +260,9 @@ public final class OrderManagementApp extends Application {
 
     private void remind(String title, String message) {
         if (preferences.current().desktopNotifications()) {
-            new PlusTrayNotification(stage, title, message, PulsNotification.Tone.INFO).showFor(Duration.seconds(5));
+            new PlusTrayNotification(stage, title, message, PlusNotification.Tone.INFO).showFor(Duration.seconds(5));
         } else {
-            AdminFeedback.notify(shell.surface(), title, message, PulsNotification.Tone.INFO);
+            AdminFeedback.notify(shell.surface(), title, message, PlusNotification.Tone.INFO);
         }
     }
 
@@ -257,9 +272,9 @@ public final class OrderManagementApp extends Application {
             store.refresh();
             shell.refresh();
             refreshBadge();
-            AdminFeedback.notify(shell.surface(), "工作区已刷新", "界面已读取当前本地数据。", PulsNotification.Tone.INFO);
+            AdminFeedback.notify(shell.surface(), "工作区已刷新", "界面已读取当前本地数据。", PlusNotification.Tone.INFO);
         } catch (Exception error) {
-            AdminFeedback.notify(shell.surface(), "无法刷新", "请检查数据文件权限和完整性。", PulsNotification.Tone.ERROR);
+            AdminFeedback.notify(shell.surface(), "无法刷新", "请检查数据文件权限和完整性。", PlusNotification.Tone.ERROR);
         }
     }
 

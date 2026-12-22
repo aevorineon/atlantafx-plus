@@ -39,7 +39,7 @@ import atlantafx.orders.scaffold.access.*;
 import atlantafx.orders.scaffold.mvvm.*;
 import atlantafx.orders.scaffold.shell.*;
 import atlantafx.orders.scaffold.ui.*;
-import io.github.aevorineon.atlantafxpuls.controls.*;
+import io.github.aevorineon.atlantafxplus.controls.*;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -73,7 +73,7 @@ final class DocScaffoldExamples extends ViewModel {
 }
 """
     files = dict(OrderQuickView=quick, InventoryToolsApp=own_app, DocScaffoldExamples=wrapper)
-    with tempfile.TemporaryDirectory(prefix="puls-scaffold-doc-") as raw_path:
+    with tempfile.TemporaryDirectory(prefix="plus-scaffold-doc-") as raw_path:
         work = Path(raw_path)
         for name, code in files.items():
             (work / f"{name}.java").write_text(code, encoding="utf-8")

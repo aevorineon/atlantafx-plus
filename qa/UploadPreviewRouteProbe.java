@@ -1,6 +1,6 @@
 import atlantafx.base.theme.PrimerLight;
-import io.github.aevorineon.atlantafxpuls.controls.Upload;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStyles;
+import io.github.aevorineon.atlantafxplus.controls.Upload;
+import io.github.aevorineon.atlantafxplus.controls.PlusStyles;
 import javafx.animation.PauseTransition;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -31,7 +31,7 @@ public final class UploadPreviewRouteProbe extends Application {
         var content=new VBox(upload);
         var root=new StackPane(content);
         stage.setScene(new Scene(root,650,510));
-        PulsStyles.install(stage.getScene());
+        PlusStyles.install(stage.getScene());
         stage.show();
         final int[] custom={0};
         upload.setOnPreview(value -> custom[0]++);
@@ -42,7 +42,7 @@ public final class UploadPreviewRouteProbe extends Application {
         await(stage, ()->root.lookup("#ap-image-overlay")!=null, ()->{
             check(Window.getWindows().stream().filter(Window::isShowing).count()==1,"同一宿主显示，无原生弹窗");
             var close=(Button)root.lookup("#ap-image-close");
-            check(close.getStyleClass().contains("puls-close-button"),"同一公共关闭按钮");
+            check(close.getStyleClass().contains("plus-close-button"),"同一公共关闭按钮");
             close.fire();
             check(root.lookup("#ap-image-overlay")==null,"关闭恢复宿主");
             root.getChildren().remove(content);

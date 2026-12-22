@@ -2,11 +2,11 @@
 
 以任务真实提交/退出为边界管理临时遮罩，不让其长期夺取键盘焦点。
 
-参考 [Element Plus Loading](https://element-plus.org/zh-CN/component/loading.html) 的局部遮罩、整窗服务、加载文字、指示图形、背景定制及句柄关闭。Puls 提供 JavaFX 原生 API，不依赖 WebView、DOM、Vue 指令或 SVG 字符串注入。
+参考 [Element Plus Loading](https://element-plus.org/zh-CN/component/loading.html) 的局部遮罩、整窗服务、加载文字、指示图形、背景定制及句柄关闭。Plus 提供 JavaFX 原生 API，不依赖 WebView、DOM、Vue 指令或 SVG 字符串注入。
 
 ```java
 // 目标须是挂在当前场景中的 StackPane，调用须在 JavaFX 应用线程。
-var loading = PulsLoading.show(tableHost, PulsLoading.Options.defaults("正在读取数据"));
+var loading = PlusLoading.show(tableHost, PlusLoading.Options.defaults("正在读取数据"));
 // 在 Task 的成功、失败或取消回调中：
 loading.close();
 ```
@@ -17,11 +17,11 @@ loading.close();
 - `Options` 接收原生指示节点工厂和 `Paint`；默认是不确定进度的 `ProgressIndicator` 和主题遮罩。取消文字为空时仅由调用方关闭；设置时显示按钮，Esc 同样关闭。可传入关闭回调取消后台任务与更新状态。
 - 同一宿主的重复请求返回同一个实例。句柄可以更新文本；关闭、重复关闭、宿主脱离场景均不留下旧遮罩。调用者应在本地任务自动结束时显式调用 `close()`，并避免将耗时操作阻塞在 JavaFX 线程。
 
-在 Sampler **Puls → Basic & Feedback → Feedback Gallery** 中检查两个示例。局部例通过可切换选项比较默认样式和原生自定义提示、旋转指示、蓝调背景，等待时仍保留旧数据，取消不改数据，下一次成功才替换记录。全窗口例使用主题遮罩和默认指示，展示正文、顶部及导航统一被覆盖。
+在 Sampler **Plus → Basic & Feedback → Feedback Gallery** 中检查两个示例。局部例通过可切换选项比较默认样式和原生自定义提示、旋转指示、蓝调背景，等待时仍保留旧数据，取消不改数据，下一次成功才替换记录。全窗口例使用主题遮罩和默认指示，展示正文、顶部及导航统一被覆盖。
 
 ## 实窗预览
 
-![局部加载遮罩的提示和动画](../assets/components/plus/puls-loading.png)
+![局部加载遮罩的提示和动画](../assets/components/plus/plus-loading.png)
 
 Linux JavaFX 27、Primer Light 实窗配图。在短成功、后台失败、主动取消三条路径上逐一验证遮罩清理。
 

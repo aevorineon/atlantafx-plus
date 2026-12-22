@@ -7,10 +7,10 @@ import atlantafx.orders.OrderManagementApp;
 import atlantafx.orders.domain.OperationsStore;
 import atlantafx.orders.domain.OrderStore;
 import atlantafx.orders.domain.OrderStore.Status;
-import io.github.aevorineon.atlantafxpuls.controls.Countdown;
-import io.github.aevorineon.atlantafxpuls.controls.PulsForm;
-import io.github.aevorineon.atlantafxpuls.controls.PulsInputOtp;
-import io.github.aevorineon.atlantafxpuls.controls.Rate;
+import io.github.aevorineon.atlantafxplus.controls.Countdown;
+import io.github.aevorineon.atlantafxplus.controls.PlusForm;
+import io.github.aevorineon.atlantafxplus.controls.PlusInputOtp;
+import io.github.aevorineon.atlantafxplus.controls.Rate;
 import java.nio.file.Files;
 import java.time.LocalDate;
 import java.util.Map;
@@ -39,10 +39,10 @@ public final class OrderOperationsProbe {
     public static void main(String[] args) throws Exception {
         var directory = Files.createTempDirectory("operations-probe");
         var file = directory.resolve("workspace.dat");
-        System.setProperty("puls.orders.file", file.toString());
+        System.setProperty("plus.orders.file", file.toString());
         System.setProperty("java.util.prefs.userRoot", directory.resolve("prefs").toString());
         boolean desktop = args.length > 1 && args[1].equals("desktop");
-        System.setProperty("puls.orders.theme", args.length == 0 ? "Primer Light" : args[0]);
+        System.setProperty("plus.orders.theme", args.length == 0 ? "Primer Light" : args[0]);
         var fixtures = OrderStore.open(file);
         var weekly = fixtures.createDraft("本地待交接", "", Map.of("WRIST-001", 1));
         fixtures.transition(weekly.id(), Status.CONFIRMED);
@@ -73,7 +73,7 @@ public final class OrderOperationsProbe {
                 check(queue.getItems().size() == 1, "只有已确认订单显示于待发货队列");
                 queue.getSelectionModel().select(0);
                 layout();
-                var form = all("puls-form", PulsForm.class);
+                var form = all("plus-form", PlusForm.class);
                 var save = find("operations-schedule-save", Button.class);
                 save.fire();
                 check(form.getErrors().containsKey("worker"), "必填校验阻止空排期");
@@ -105,7 +105,7 @@ public final class OrderOperationsProbe {
                 queue.getSelectionModel().select(0);
                 find("operations-copy-slip", Button.class).fire();
                 check(Clipboard.getSystemClipboard().getString().contains(weekly.id()), "剪贴板包含真实拣货单");
-                var otp = find("operations-label-suffix", PulsInputOtp.class);
+                var otp = find("operations-label-suffix", PlusInputOtp.class);
                 String suffix = OperationsStore.handoffSuffix(weekly);
                 otp.setCode(suffix.equals("0000") ? "0001" : "0000");
                 find("operations-handoff", Button.class).fire();

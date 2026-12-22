@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 import atlantafx.base.controls.Notification;
-import io.github.aevorineon.atlantafxpuls.controls.MessageBox;
-import io.github.aevorineon.atlantafxpuls.controls.PlusTrayNotification;
-import io.github.aevorineon.atlantafxpuls.controls.PulsNotification;
-import io.github.aevorineon.atlantafxpuls.controls.PulsMessageToast;
+import io.github.aevorineon.atlantafxplus.controls.MessageBox;
+import io.github.aevorineon.atlantafxplus.controls.PlusTrayNotification;
+import io.github.aevorineon.atlantafxplus.controls.PlusNotification;
+import io.github.aevorineon.atlantafxplus.controls.PlusMessageToast;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.FutureTask;
@@ -49,15 +49,15 @@ public final class NeutralNotificationChromeProbe {
                     verifyPairSurfaces(stage, root);
                 }
                 scene.setUserAgentStylesheet(null);  // 不使用宿主专用样式表，回到默认 Modena。
-                try (var toast = PulsMessageToast.show(root, "默认主题可用", PulsMessageToast.Tone.INFO,
-                    PulsMessageToast.Position.CENTER, Duration.ZERO)) {
+                try (var toast = PlusMessageToast.show(root, "默认主题可用", PlusMessageToast.Tone.INFO,
+                    PlusMessageToast.Position.CENTER, Duration.ZERO)) {
                     require(toast.isShowing(), "无 AtlantaFX 仍能打开");
                     verifyToast(popups().getFirst());
                 }
 
                 scene.setUserAgentStylesheet(themeUrl("primer-light"));
-                try (var toast = PulsMessageToast.show(root, "切换宿主主题后仍保留此条消息", PulsMessageToast.Tone.SUCCESS,
-                    PulsMessageToast.Position.CENTER_RIGHT, Duration.ZERO)) {
+                try (var toast = PlusMessageToast.show(root, "切换宿主主题后仍保留此条消息", PlusMessageToast.Tone.SUCCESS,
+                    PlusMessageToast.Position.CENTER_RIGHT, Duration.ZERO)) {
                     var popup = popups().getFirst();
                     var originalFill = paper(popup);
                     scene.setUserAgentStylesheet(themeUrl("scaffold-midnight-blue"));
@@ -86,13 +86,13 @@ public final class NeutralNotificationChromeProbe {
             theme + ": AtlantaFX Notification 不应绘制额外左侧色条");
         verifyPixels(container, "AtlantaFX Notification / " + theme);
         var colors = new java.util.HashSet<>();
-        var screens = new java.util.ArrayList<PulsMessageToast.Handle>();
+        var screens = new java.util.ArrayList<PlusMessageToast.Handle>();
         try {
-            var tones = PulsMessageToast.Tone.values();
+            var tones = PlusMessageToast.Tone.values();
             for (int index = 0; index < tones.length; index++) {
                 var tone = tones[index];
-                screens.add(PulsMessageToast.show(root, tone.name() + "：操作结果", tone,
-                    PulsMessageToast.Position.values()[index], Duration.ZERO));
+                screens.add(PlusMessageToast.show(root, tone.name() + "：操作结果", tone,
+                    PlusMessageToast.Position.values()[index], Duration.ZERO));
             }
             require(popups().size() == tones.length, theme + ": 五种消息");
             for (var card : popups()) {
@@ -106,24 +106,24 @@ public final class NeutralNotificationChromeProbe {
             require(primary.getText().equals(info.getText()) && "i".equals(info.getText()), theme + "：同形信息字标");
             distinguish((Color) primary.getTextFill(), (Color) info.getTextFill(), theme + " Toast");
             require(colors.size() == tones.length, theme + ": 五种状态图标的颜色应当可区分 " + colors);
-        } finally { screens.forEach(PulsMessageToast.Handle::close); }
+        } finally { screens.forEach(PlusMessageToast.Handle::close); }
     }
 
     private static void verifyPairSurfaces(Stage stage, StackPane root) {
-        try (var center = PulsNotification.install(root)) {
-            for (var tone : List.of(PulsNotification.Tone.PRIMARY, PulsNotification.Tone.INFO)) {
-                center.show(new PulsNotification.Options(tone.name(), "状态", tone,
-                    PulsNotification.Position.TOP_RIGHT, Duration.ZERO));
+        try (var center = PlusNotification.install(root)) {
+            for (var tone : List.of(PlusNotification.Tone.PRIMARY, PlusNotification.Tone.INFO)) {
+                center.show(new PlusNotification.Options(tone.name(), "状态", tone,
+                    PlusNotification.Position.TOP_RIGHT, Duration.ZERO));
             }
             root.applyCss();
             root.layout();
-            var primary = root.lookup(".puls-notification-symbol-primary");
-            var info = root.lookup(".puls-notification-symbol-info");
+            var primary = root.lookup(".plus-notification-symbol-primary");
+            var info = root.lookup(".plus-notification-symbol-info");
             require(mark(primary).equals(mark(info)), "Notification 使用相同的信息图标");
             distinguish(disk(primary), disk(info), "Notification");
         }
-        var primary = new PlusTrayNotification(stage, "Primary", "状态", PulsNotification.Tone.PRIMARY);
-        var info = new PlusTrayNotification(stage, "Info", "状态", PulsNotification.Tone.INFO);
+        var primary = new PlusTrayNotification(stage, "Primary", "状态", PlusNotification.Tone.PRIMARY);
+        var info = new PlusTrayNotification(stage, "Info", "状态", PlusNotification.Tone.INFO);
         primary.setAnimation(PlusTrayNotification.Animation.NONE);
         info.setAnimation(PlusTrayNotification.Animation.NONE);
         try {
@@ -160,10 +160,10 @@ public final class NeutralNotificationChromeProbe {
     }
 
     private static String mark(javafx.scene.Node parent) {
-        return ((SVGPath) parent.lookup(".puls-notification-icon-mark")).getContent();
+        return ((SVGPath) parent.lookup(".plus-notification-icon-mark")).getContent();
     }
     private static Color disk(javafx.scene.Node parent) {
-        return (Color) ((Circle) parent.lookup(".puls-notification-icon-disk")).getFill();
+        return (Color) ((Circle) parent.lookup(".plus-notification-icon-disk")).getFill();
     }
     private static void distinguish(Color blue, Color gray, String where) {
         require(blue.getBlue() - blue.getRed() > .18 && gray.getSaturation() < .01,
@@ -174,7 +174,7 @@ public final class NeutralNotificationChromeProbe {
 
     private static List<Region> popups() {
         return Window.getWindows().stream().filter(w -> w instanceof Popup && w.isShowing())
-            .map(w -> w.getScene().lookup("#puls-message-toast")).filter(Region.class::isInstance)
+            .map(w -> w.getScene().lookup("#plus-message-toast")).filter(Region.class::isInstance)
             .map(Region.class::cast).toList();
     }
 

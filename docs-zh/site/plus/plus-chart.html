@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlusChart：原生图表 · AtlantaFX PLUS 中文文档</title><meta name="description" content="统一承载原有 17 类与新增 10 类图表。使用 JavaFX 形状、主题和焦点机制，不依赖浏览器。">
+<link rel="stylesheet" href="../_assets/site.css"><script src="../_assets/search-index.js" defer></script><script src="../_assets/site.js" defer></script></head>
+<body data-site-prefix="../">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><button type="button" class="menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="false">目录</button>
+<a class="brand" href="../index.html"><b aria-hidden="true">A+</b><span>AtlantaFX PLUS</span></a>
+<span class="brand-caption">中文开发指南</span>
+<button type="button" class="search-button" id="search-open">搜索文档 <kbd>/</kbd></button>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换亮暗主题" aria-pressed="false">深色</button></header>
+<div class="shell"><aside class="sidebar" id="sidebar"><nav class="side-nav" aria-label="文档导航"><a class="nav-home" href="../index.html">文档首页</a><details><summary>开始使用 <span>6</span></summary><ul><li><a href="../start/introduction.html">AtlantaFX PLUS 是什么</a></li><li><a href="../start/install.html">安装：从 Windows 和编辑器开始</a></li><li><a href="../start/first-app.html">写第一个 JavaFX 窗口</a></li><li><a href="../start/dependencies.html">在另一个 Maven 项目接入</a></li><li><a href="../start/themes.html">切换、局部覆盖和维护主题</a></li><li><a href="../start/troubleshooting.html">启动与依赖排查</a></li></ul></details><details><summary>快速开发脚手架 <span>6</span></summary><ul><li><a href="../scaffold/index.html">AtlantaFX PLUS 快速开发脚手架</a></li><li><a href="../scaffold/access.html">演示权限与接入真实身份</a></li><li><a href="../scaffold/mvvm.html">MVVM 页面怎么分层</a></li><li><a href="../scaffold/own-app.html">从脚手架启动一个无订单的应用</a></li><li><a href="../scaffold/suppliers.html">实战：复用供应商业务样板</a></li><li><a href="../scaffold/ui.html">用静态工具快速搭建页面</a></li></ul></details><details><summary>AtlantaFX 原版 <span>40</span></summary><ul><li><a href="../base/index.html">原版 Base 组件与主题</a></li><li><a href="../base/themes.html">主题系统与设计令牌</a></li><li><a href="../base/animations.html">Animations 动效工厂</a></li><li><a href="../base/bbcode.html">BBCode 富文本</a></li><li><a href="../base/breadcrumbs.html">Breadcrumbs 面包屑</a></li><li><a href="../base/calendar.html">Calendar 月历</a></li><li><a href="../base/caption-menu-item.html">CaptionMenuItem 菜单内说明</a></li><li><a href="../base/card.html">Card 内容卡片</a></li><li><a href="../base/custom-text-field.html">CustomTextField 附件输入框</a></li><li><a href="../base/deck-pane.html">DeckPane 堆叠切页容器</a></li><li><a href="../base/input-group.html">InputGroup 组合输入</a></li><li><a href="../base/mask-text-field.html">MaskTextField 掩码输入框</a></li><li><a href="../base/message.html">Message 页面消息</a></li><li><a href="../base/modal-box.html">ModalBox 模态内容盒</a></li><li><a href="../base/modal-pane.html">ModalPane 同场景模态层</a></li><li><a href="../base/notification.html">Notification 应用内通知</a></li><li><a href="../base/password-text-field.html">PasswordTextField 密码显示切换</a></li><li><a href="../base/popover.html">Popover 带箭头气泡</a></li><li><a href="../base/progress-slider-skin.html">ProgressSliderSkin 进度滑块皮肤</a></li><li><a href="../base/ring-progress-indicator.html">RingProgressIndicator 环形进度</a></li><li><a href="../base/segmented-control.html">SegmentedControl 分段选择</a></li><li><a href="../base/selectable-text-flow.html">SelectableTextFlow 可选择文本流</a></li><li><a href="../base/sidebar-footer.html">SidebarFooter 侧栏底部</a></li><li><a href="../base/sidebar-group.html">SidebarGroup 折叠导航组</a></li><li><a href="../base/sidebar-header.html">SidebarHeader 侧栏头部</a></li><li><a href="../base/sidebar-item.html">SidebarItem 侧栏条目基类</a></li><li><a href="../base/sidebar-nav.html">SidebarNav 可选择侧栏项</a></li><li><a href="../base/sidebar-section.html">SidebarSection 侧栏分区标题</a></li><li><a href="../base/sidebar.html">Sidebar 应用侧栏</a></li><li><a href="../base/spacer.html">Spacer 弹性间距</a></li><li><a href="../base/spin.html">Spin 动画加载基元</a></li><li><a href="../base/tab-context-menu.html">TabContextMenu 标签菜单</a></li><li><a href="../base/tab-line.html">TabLine 可定制标签栏</a></li><li><a href="../base/tab-menu-button.html">TabMenuButton 标签列表入口</a></li><li><a href="../base/tab.html">Tab 标签模型</a></li><li><a href="../base/themed-javafx.html">原生 JavaFX 控件的 AtlantaFX 样式</a></li><li><a href="../base/tile.html">Tile 设置项</a></li><li><a href="../base/toggle-label.html">ToggleLabel 可选中标签</a></li><li><a href="../base/toggle-switch.html">ToggleSwitch 开关</a></li><li><a href="../base/typography.html">Typography 排版样式</a></li></ul></details><details open><summary>PLUS 扩展 <span>64</span></summary><ul><li><a href="index.html">AtlantaFX PLUS 扩展组件</a></li><li><a href="atlanta-descriptions.html">AtlantaDescriptions：描述列表</a></li><li><a href="atlanta-span-report.html">AtlantaSpanReport：跨格报表</a></li><li><a href="atlanta-table.html">AtlantaTable：增强表格</a></li><li><a href="autocomplete.html">Autocomplete：自动补全输入框</a></li><li><a href="avatar-group.html">AvatarGroup：头像组</a></li><li><a href="avatar.html">Avatar：头像</a></li><li><a href="badge.html">Badge：徽标</a></li><li><a href="border.html">Border：边框与分隔线</a></li><li><a href="borders.html">Borders：流式边框组合</a></li><li><a href="bubble-placement.html">BubblePlacement：气泡定位</a></li><li><a href="cascader.html">Cascader：级联选择</a></li><li><a href="chart-crosshair.html">折线分段配色和十字线</a></li><li><a href="chart-css.html">图表视觉参数和 CSS</a></li><li><a href="chart-extended.html">图表扩展：新增十类图形</a></li><li><a href="chart-types.html">图表类型：基础类型与数据契约</a></li><li><a href="countdown.html">Countdown：倒计时</a></li><li><a href="expandable-table-rows.html">ExpandableTableRows：可展开表格行</a></li><li><a href="forms-recipes.html">表单与队列验证案例</a></li><li><a href="gauge-calendar.html">仪表盘和贡献日历案例</a></li><li><a href="image-crop-pane.html">ImageCropPane：图片裁剪</a></li><li><a href="image-view-pane.html">ImageViewPane：图片预览</a></li><li><a href="keyed-table-selection.html">KeyedTableSelection：表格选择快照</a></li><li><a href="loading-recipes.html">局部和整窗加载的生命周期</a></li><li><a href="mention-area.html">MentionArea：多行提及输入</a></li><li><a href="mention.html">Mention：单行提及输入</a></li><li><a href="message-box.html">MessageBox：确认、提示与输入弹框</a></li><li><a href="messagebox-recipes.html">弹框结果、验证与关闭原因</a></li><li><a href="notification-recipes.html">应用内、桌面与系统通知的选择</a></li><li><a href="overflow-table-cell.html">OverflowTableCell：截断文本与复制</a></li><li><a href="plus-chart-appearance.html">PlusChartAppearance：图表外观配置</a></li><li><a href="plus-chart.html" aria-current="page">PlusChart：原生图表</a></li><li><a href="plus-close-button.html">PlusCloseButton：关闭按钮规范</a></li><li><a href="plus-config.html">PlusConfig：可复用流式设置</a></li><li><a href="plus-contribution-heatmap.html">PlusContributionHeatmap：贡献日历热力图</a></li><li><a href="plus-form-model.html">PlusFormModel：嵌套表单模型</a></li><li><a href="plus-form.html">PlusForm：验证表单</a></li><li><a href="plus-gauge.html">PlusGauge：仪表盘</a></li><li><a href="plus-input-number.html">PlusInputNumber：数字输入</a></li><li><a href="plus-input-otp.html">PlusInputOtp：分格输入</a></li><li><a href="plus-input-tag.html">PlusInputTag：标签输入</a></li><li><a href="plus-loading.html">PlusLoading：加载遮罩</a></li><li><a href="plus-message-toast.html">PlusMessageToast：九方向轻消息</a></li><li><a href="plus-notification.html">PlusNotification：应用内通知卡片</a></li><li><a href="plus-scroll-bars.html">PlusScrollBars：滚动条样式策略</a></li><li><a href="plus-statistic-card.html">PlusStatisticCard：增强统计卡</a></li><li><a href="plus-styles.html">PlusStyles：PLUS 样式安装</a></li><li><a href="plus-tag-palette.html">PlusTagPalette：标签配色模型</a></li><li><a href="plus-tray-notification.html">PlusTrayNotification：桌面角落轻通知</a></li><li><a href="popconfirm.html">Popconfirm：气泡确认</a></li><li><a href="rate.html">Rate：评分</a></li><li><a href="scrollbar-recipes.html">场景和单个控件滚动案例</a></li><li><a href="statistic.html">Statistic：基础统计值</a></li><li><a href="steps.html">Steps：步骤条</a></li><li><a href="system-tray-notifications.html">SystemTrayNotifications：系统托盘适配</a></li><li><a href="table-checks.html">TableChecks：表格批量勾选</a></li><li><a href="table-column-filter.html">TableColumnFilter：表头筛选</a></li><li><a href="table-column-summary.html">TableColumnSummary：表格底部汇总</a></li><li><a href="table-data-pipeline.html">TableDataPipeline：过滤、排序与汇总管线</a></li><li><a href="table-recipes.html">表格与描述列表案例</a></li><li><a href="timeline.html">Timeline：时间线</a></li><li><a href="tour.html">Tour：界面引导</a></li><li><a href="transfer.html">Transfer：双列穿梭选择</a></li><li><a href="upload.html">Upload：本地文件选择与上传队列</a></li></ul></details><details><summary>加载动画 <span>31</span></summary><ul><li><a href="../spins/index.html">Spins：30 款加载动画皮肤</a></li><li><a href="../spins/accordion-balls-spin.html">AccordionBallsSpin 手风琴弹珠</a></li><li><a href="../spins/bars-equalizer-spin.html">BarsEqualizerSpin 均衡器柱条</a></li><li><a href="../spins/bars-scale-spin.html">BarsScaleSpin 弹缩柱条</a></li><li><a href="../spins/chasing-squares-spin.html">ChasingSquaresSpin 追逐方块</a></li><li><a href="../spins/clock-spin.html">ClockSpin 时钟</a></li><li><a href="../spins/coffee-cup-spin.html">CoffeeCupSpin 咖啡杯</a></li><li><a href="../spins/comet-spin.html">CometSpin 彗星</a></li><li><a href="../spins/diamond-fill-spin.html">DiamondFillSpin 菱形填色</a></li><li><a href="../spins/double-arc-spin.html">DoubleArcSpin 双圆弧</a></li><li><a href="../spins/eclipse-spin.html">EclipseSpin 食相</a></li><li><a href="../spins/flip-square-spin.html">FlipSquareSpin 翻转方块</a></li><li><a href="../spins/four-squares-spin.html">FourSquaresSpin 四方块</a></li><li><a href="../spins/gears-spin.html">GearsSpin 齿轮</a></li><li><a href="../spins/hourglass-spin.html">HourglassSpin 沙漏</a></li><li><a href="../spins/inner-arc-spin.html">InnerArcSpin 内弧</a></li><li><a href="../spins/loupe-search-spin.html">LoupeSearchSpin 放大镜搜索</a></li><li><a href="../spins/merging-balls-spin.html">MergingBallsSpin 合并圆珠</a></li><li><a href="../spins/pacman-spin.html">PacmanSpin 吞食图形</a></li><li><a href="../spins/perimeter-ball-spin.html">PerimeterBallSpin 周界圆珠</a></li><li><a href="../spins/pie-fill-spin.html">PieFillSpin 扇形填充</a></li><li><a href="../spins/planes-spin.html">PlanesSpin 纸飞机</a></li><li><a href="../spins/pulsating-dots-spin.html">PulsatingDotsSpin 脉动圆点</a></li><li><a href="../spins/puzzle-spin.html">PuzzleSpin 拼合方块</a></li><li><a href="../spins/radiating-spin.html">RadiatingSpin 放射</a></li><li><a href="../spins/ripple-spin.html">RippleSpin 涟漪</a></li><li><a href="../spins/rolling-balls-spin.html">RollingBallsSpin 滚动圆珠</a></li><li><a href="../spins/text-dots-spin.html">TextDotsSpin 文字圆点</a></li><li><a href="../spins/text-fill-spin.html">TextFillSpin 文字填充</a></li><li><a href="../spins/text-progress-spin.html">TextProgressSpin 文字进度</a></li><li><a href="../spins/zebra-spin.html">ZebraSpin 斑马条纹</a></li></ul></details><details><summary>其他原版模块 <span>9</span></summary><ul><li><a href="../extras/index.html">可选模块：窗口装饰、表单校验与设计工具</a></li><li><a href="../extras/decoration.html">Decoration 工具化标题主题</a></li><li><a href="../extras/header-button-group.html">HeaderButtonGroup 窗口按钮组</a></li><li><a href="../extras/header-button.html">HeaderButton 窗口标题按钮</a></li><li><a href="../extras/rule.html">Rule 字段校验规则</a></li><li><a href="../extras/ruleset.html">RuleSet 表单校验集合</a></li><li><a href="../extras/scene-builder.html">Scene Builder 可视化设计</a></li><li><a href="../extras/validation-actions.html">Validation Actions 校验结果动作</a></li><li><a href="../extras/validation-checks.html">Check 可复用校验谓词</a></li></ul></details><details><summary>实战案例 <span>7</span></summary><ul><li><a href="../recipes/charts.html">案例：图表从模拟数据走到订单数据</a></li><li><a href="../recipes/component-images.html">组件图维护与复核</a></li><li><a href="../recipes/new-order-page.html">实战：新增自己的 MVVM 业务页</a></li><li><a href="../recipes/orders-storage.html">订单工作区与安全备份</a></li><li><a href="../recipes/orders-workflow.html">案例：从商品入库到订单完成</a></li><li><a href="../recipes/verify.html">构建、自验与提交前检查</a></li><li><a href="../recipes/workbench-tour.html">工作台界面导览</a></li></ul></details><details><summary>API 与参考 <span>4</span></summary><ul><li><a href="../reference/credits.html">源码来源与许可证</a></li><li><a href="../reference/illustrations.html">组件配图与验证口径</a></li><li><a href="../reference/order-data.html">订单台账与版本兼容</a></li><li><a href="../reference/release-notes.html">当前版本说明</a></li></ul></details><details><summary>架构与贡献 <span>1</span></summary><ul><li><a href="../architecture/documentation.html">维护中文文档</a></li></ul></details></nav></aside>
+<main id="main" tabindex="-1"><div class="breadcrumbs"><a href="../index.html">文档首页</a> <span aria-hidden="true">/</span> PLUS 扩展</div>
+<article><h1 id="pluschart-原生图表">PlusChart：原生图表</h1>
+<p>统一承载原有 17 类与新增 10 类图表。使用 JavaFX 形状、主题和焦点机制，不依赖浏览器。</p>
+<h2 id="实窗预览">实窗预览<a class="anchor" aria-label="此标题的链接" href="#%E5%AE%9E%E7%AA%97%E9%A2%84%E8%A7%88">#</a></h2>
+<figure class="doc-figure"><a href="../assets/components/plus/plus-chart.png" aria-label="打开原图：原生折线图展示本期和对照两条系列"><img src="../assets/components/plus/plus-chart.png" alt="原生折线图展示本期和对照两条系列" loading="lazy" decoding="async" width="630" height="320"></a><figcaption>原生折线图展示本期和对照两条系列<span aria-hidden="true">点击图片打开原图</span></figcaption></figure>
+<p>Linux JavaFX 27 · Primer Light · 合成数据，不是夜间或 Windows 外观承诺。</p>
+<h2 id="接入与验收细节">接入与验收细节<a class="anchor" aria-label="此标题的链接" href="#%E6%8E%A5%E5%85%A5%E4%B8%8E%E9%AA%8C%E6%94%B6%E7%BB%86%E8%8A%82">#</a></h2>
+<p>先定义类别顺序和计量单位，再构建 Series。点击或键盘选中的是可见数据项，而不是轴上的任意读数。导出 CSV 时列来源输入，不要把图中格式化标题当成业务主键；多图需要同步时由宿主组织选中和日期范围。</p>
+<h2 id="学习步骤">学习步骤<a class="anchor" aria-label="此标题的链接" href="#%E5%AD%A6%E4%B9%A0%E6%AD%A5%E9%AA%A4">#</a></h2>
+<ol><li>按数据选择 Kind。</li><li>构造一个或多个 Series 与 Datum。</li><li>按需配置轴、图例、空态、选中事件和导出。</li></ol>
+<h2 id="java-示例片段">Java 示例片段<a class="anchor" aria-label="此标题的链接" href="#java-%E7%A4%BA%E4%BE%8B%E7%89%87%E6%AE%B5">#</a></h2>
+<p>将片段置于 JavaFX Application Thread（例如 <code>Application.start</code> 或控件回调）。</p>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>var chart = new PlusChart(PlusChart.Kind.LINE);
+chart.setTitle(&quot;本周创建量&quot;);
+chart.getSeries().setAll(new PlusChart.Series(&quot;订单&quot;, List.of(
+    new PlusChart.Datum(&quot;周一&quot;, 32), new PlusChart.Datum(&quot;周二&quot;, 28)
+)));
+chart.setOnSelection(hit -&gt; System.out.println(hit.datum().category()));</code></pre></div>
+<h2 id="关键-api">关键 API<a class="anchor" aria-label="此标题的链接" href="#%E5%85%B3%E9%94%AE-api">#</a></h2>
+<p><code>Kind</code>, <code>Datum</code>, <code>Series</code>, <code>AxisRange</code>, <code>ReferenceLine</code>, <code>setExtendedOptions</code>, <code>setCrosshairOptions</code>, <code>toCsv</code>。以下只列关键入口；组件继承的 JavaFX 方法按其标准类型使用。</p>
+<h2 id="实施边界">实施边界<a class="anchor" aria-label="此标题的链接" href="#%E5%AE%9E%E6%96%BD%E8%BE%B9%E7%95%8C">#</a></h2>
+<p>散点、气泡、箱线等需要相应的数据工厂。图表 CSV 是文本，JSON/SVG 不在直接导出 API 内；大序列需业务预聚合。</p>
+<h2 id="下一步">下一步<a class="anchor" aria-label="此标题的链接" href="#%E4%B8%8B%E4%B8%80%E6%AD%A5">#</a></h2>
+<p><a href="chart-types.html">图表类型：基础类型与数据契约</a> · <a href="chart-extended.html">图表扩展：新增十类图形</a> · <a href="chart-crosshair.html">折线分段配色和十字线</a> · <a href="plus-chart-appearance.html">PlusChartAppearance 图表外观配置</a> · <a href="plus-gauge.html">PlusGauge 仪表盘</a> · <a href="plus-contribution-heatmap.html">PlusContributionHeatmap 贡献日历热力图</a> · <a href="plus-statistic-card.html">PlusStatisticCard 增强统计卡</a> · <a href="index.html">PLUS 组件总览</a></p>
+<h2 id="公开签名">公开签名<a class="anchor" aria-label="此标题的链接" href="#%E5%85%AC%E5%BC%80%E7%AD%BE%E5%90%8D">#</a></h2>
+<p>以下为当前源码构建的本类型及公开嵌套类型 API。限定名简写以便阅读；未重复列出继承的 JavaFX 方法与编译器生成的记录类型通用方法。</p>
+<h3 id="pluschart">PlusChart<a class="anchor" aria-label="此标题的链接" href="#pluschart">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart();
+public PlusChart(PlusChart.Kind);
+public PlusChart(PlusChart.Kind, PlusChartAppearance);
+public PlusChart(PlusChart.Kind, List&lt;PlusChart.Series&gt;, PlusChartAppearance);
+public PlusChartAppearance getAppearance();
+public void setAppearance(PlusChartAppearance);
+public ObservableList&lt;PlusChart.Series&gt; getSeries();
+public String toCsv();
+public ObservableList&lt;PlusChart.ReferenceLine&gt; getReferenceLines();
+public PlusChart.ExtendedOptions getExtendedOptions();
+public void setExtendedOptions(PlusChart.ExtendedOptions);
+public PlusChart.Kind getKind();
+public void setKind(PlusChart.Kind);
+public String getTitle();
+public void setTitle(String);
+public String getSubtitle();
+public void setSubtitle(String);
+public String getXAxisLabel();
+public void setXAxisLabel(String);
+public String getYAxisLabel();
+public void setYAxisLabel(String);
+public void setEmptyText(String);
+public String getEmptyText();
+public boolean isLegendVisible();
+public void setLegendVisible(boolean);
+public boolean isLegendInteractive();
+public void setLegendInteractive(boolean);
+public boolean isGridVisible();
+public void setGridVisible(boolean);
+public boolean isValueLabelsVisible();
+public void setValueLabelsVisible(boolean);
+public boolean isTooltipsVisible();
+public void setTooltipsVisible(boolean);
+public boolean isStepped();
+public void setStepped(boolean);
+public double getTarget();
+public void setTarget(double);
+public double getHoleRatio();
+public void setHoleRatio(double);
+public PlusChart.AxisRange getYAxisRange();
+public void setYAxisRange(PlusChart.AxisRange);
+public PlusChart.AxisRange getXAxisRange();
+public void setXAxisRange(PlusChart.AxisRange);
+public DoubleFunction&lt;String&gt; getValueFormatter();
+public void setValueFormatter(DoubleFunction&lt;String&gt;);
+public DoubleFunction&lt;String&gt; getXAxisFormatter();
+public void setXAxisFormatter(DoubleFunction&lt;String&gt;);
+public Function&lt;PlusChart.Selection, String&gt; getTooltipFormatter();
+public void setTooltipFormatter(Function&lt;PlusChart.Selection, String&gt;);
+public Consumer&lt;PlusChart.Selection&gt; getOnSelection();
+public void setOnSelection(Consumer&lt;PlusChart.Selection&gt;);
+public PlusChart.Selection getSelection();
+public ReadOnlyObjectProperty&lt;PlusChart.Selection&gt; selectionProperty();
+public PlusChart.LineStyle getLineStyle();
+public void setLineStyle(PlusChart.LineStyle);
+public void setLineStyle(PlusChart.Series, PlusChart.LineStyle);
+public PlusChart.LineStyle getLineStyle(PlusChart.Series);
+public Function&lt;PlusChart.LineSegment, Paint&gt; getSegmentPaintResolver();
+public void setSegmentPaintResolver(Function&lt;PlusChart.LineSegment, Paint&gt;);
+public PlusChart.CrosshairOptions getCrosshairOptions();
+public void setCrosshairOptions(PlusChart.CrosshairOptions);
+public PlusChart.CrosshairPosition getCrosshairPosition();
+public ReadOnlyObjectProperty&lt;PlusChart.CrosshairPosition&gt; crosshairPositionProperty();
+public Consumer&lt;PlusChart.CrosshairPosition&gt; getOnCrosshairChanged();
+public void setOnCrosshairChanged(Consumer&lt;PlusChart.CrosshairPosition&gt;);
+public void clearSelection();
+public boolean isSeriesVisible(PlusChart.Series);
+public void setSeriesVisible(PlusChart.Series, boolean);
+public void setGaugeConfigurator(Consumer&lt;PlusGauge&gt;);
+public Consumer&lt;PlusGauge&gt; getGaugeConfigurator();</code></pre></div>
+<h3 id="pluschart-axisrange">PlusChart.AxisRange<a class="anchor" aria-label="此标题的链接" href="#pluschart-axisrange">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.AxisRange(double, double);
+public double minimum();
+public double maximum();</code></pre></div>
+<h3 id="pluschart-candle">PlusChart.Candle<a class="anchor" aria-label="此标题的链接" href="#pluschart-candle">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.Candle(double, double, double, double);
+public double open();
+public double high();
+public double low();
+public double close();</code></pre></div>
+<h3 id="pluschart-crosshairaxes">PlusChart.CrosshairAxes<a class="anchor" aria-label="此标题的链接" href="#pluschart-crosshairaxes">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public static final PlusChart.CrosshairAxes NONE;
+public static final PlusChart.CrosshairAxes VERTICAL;
+public static final PlusChart.CrosshairAxes HORIZONTAL;
+public static final PlusChart.CrosshairAxes BOTH;
+public static PlusChart.CrosshairAxes[] values();
+public static PlusChart.CrosshairAxes valueOf(String);</code></pre></div>
+<h3 id="pluschart-crosshairoptions">PlusChart.CrosshairOptions<a class="anchor" aria-label="此标题的链接" href="#pluschart-crosshairoptions">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.CrosshairOptions(PlusChart.CrosshairAxes, PlusChart.CrosshairSnap, boolean, PlusChart.LineStyle);
+public static PlusChart.CrosshairOptions defaults();
+public static PlusChart.CrosshairOptions disabled();
+public PlusChart.CrosshairOptions withAxes(PlusChart.CrosshairAxes);
+public PlusChart.CrosshairOptions withSnap(PlusChart.CrosshairSnap);
+public PlusChart.CrosshairOptions withReadouts(boolean);
+public PlusChart.CrosshairOptions withLineStyle(PlusChart.LineStyle);
+public PlusChart.CrosshairAxes axes();
+public PlusChart.CrosshairSnap snap();
+public boolean readouts();
+public PlusChart.LineStyle lineStyle();</code></pre></div>
+<h3 id="pluschart-crosshairposition">PlusChart.CrosshairPosition<a class="anchor" aria-label="此标题的链接" href="#pluschart-crosshairposition">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.CrosshairPosition(double, double, String, String, PlusChart.Selection);
+public double x();
+public double y();
+public String xLabel();
+public String yLabel();
+public PlusChart.Selection selection();</code></pre></div>
+<h3 id="pluschart-crosshairsnap">PlusChart.CrosshairSnap<a class="anchor" aria-label="此标题的链接" href="#pluschart-crosshairsnap">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public static final PlusChart.CrosshairSnap FREE;
+public static final PlusChart.CrosshairSnap NEAREST_X;
+public static final PlusChart.CrosshairSnap NEAREST_POINT;
+public static PlusChart.CrosshairSnap[] values();
+public static PlusChart.CrosshairSnap valueOf(String);</code></pre></div>
+<h3 id="pluschart-datum">PlusChart.Datum<a class="anchor" aria-label="此标题的链接" href="#pluschart-datum">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.Datum(String, double, double, double, List&lt;Double&gt;, PlusChart.Details);
+public PlusChart.Datum(String, double, double, double, List&lt;Double&gt;);
+public PlusChart.Datum(String, double);
+public static PlusChart.Datum range(String, double, double);
+public static PlusChart.Datum range(String, double, double, double);
+public static PlusChart.Datum bullet(String, double, double);
+public static PlusChart.Datum candle(String, double, double, double, double);
+public static PlusChart.Datum pair(String, double, double);
+public static PlusChart.Datum xy(String, double, double);
+public static PlusChart.Datum bubble(String, double, double, double);
+public static PlusChart.Datum box(String, double, double, double, double, double);
+public String category();
+public double value();
+public double x();
+public double weight();
+public List&lt;Double&gt; quartiles();
+public PlusChart.Details details();</code></pre></div>
+<h3 id="pluschart-extendedoptions">PlusChart.ExtendedOptions<a class="anchor" aria-label="此标题的链接" href="#pluschart-extendedoptions">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.ExtendedOptions(double, double, double, double, double, double, double, double, int, int, Paint, Paint, Paint, Paint);
+public static PlusChart.ExtendedOptions defaults();
+public PlusChart.ExtendedOptions withBand(double, double);
+public PlusChart.ExtendedOptions withMarks(double, double, double);
+public PlusChart.ExtendedOptions withRadial(double, double, double);
+public PlusChart.ExtendedOptions withWaffle(int, int);
+public PlusChart.ExtendedOptions withPaints(Paint, Paint, Paint, Paint);
+public double bandFraction();
+public double areaOpacity();
+public double strokeWidth();
+public double markerRadius();
+public double gap();
+public double radialBandFraction();
+public double startAngle();
+public double sweepAngle();
+public int waffleColumns();
+public int waffleRows();
+public Paint upPaint();
+public Paint downPaint();
+public Paint flatPaint();
+public Paint accentPaint();</code></pre></div>
+<h3 id="pluschart-interval">PlusChart.Interval<a class="anchor" aria-label="此标题的链接" href="#pluschart-interval">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.Interval(double, double);
+public double low();
+public double high();</code></pre></div>
+<h3 id="pluschart-kind">PlusChart.Kind<a class="anchor" aria-label="此标题的链接" href="#pluschart-kind">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public static final PlusChart.Kind LINE;
+public static final PlusChart.Kind AREA;
+public static final PlusChart.Kind BAR;
+public static final PlusChart.Kind HORIZONTAL_BAR;
+public static final PlusChart.Kind STACKED_BAR;
+public static final PlusChart.Kind PIE;
+public static final PlusChart.Kind DONUT;
+public static final PlusChart.Kind SCATTER;
+public static final PlusChart.Kind BUBBLE;
+public static final PlusChart.Kind RADAR;
+public static final PlusChart.Kind HEATMAP;
+public static final PlusChart.Kind TREEMAP;
+public static final PlusChart.Kind FUNNEL;
+public static final PlusChart.Kind SANKEY;
+public static final PlusChart.Kind GAUGE;
+public static final PlusChart.Kind WATERFALL;
+public static final PlusChart.Kind BOX_PLOT;
+public static final PlusChart.Kind HISTOGRAM;
+public static final PlusChart.Kind LOLLIPOP;
+public static final PlusChart.Kind RANGE_BAND;
+public static final PlusChart.Kind BULLET;
+public static final PlusChart.Kind CANDLESTICK;
+public static final PlusChart.Kind DUMBBELL;
+public static final PlusChart.Kind PARETO;
+public static final PlusChart.Kind STACKED_AREA;
+public static final PlusChart.Kind RADIAL_BAR;
+public static final PlusChart.Kind WAFFLE;
+public static PlusChart.Kind[] values();
+public static PlusChart.Kind valueOf(String);</code></pre></div>
+<h3 id="pluschart-linesegment">PlusChart.LineSegment<a class="anchor" aria-label="此标题的链接" href="#pluschart-linesegment">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.LineSegment(PlusChart.Series, PlusChart.Datum, PlusChart.Datum, int);
+public PlusChart.Series series();
+public PlusChart.Datum from();
+public PlusChart.Datum to();
+public int index();</code></pre></div>
+<h3 id="pluschart-linestyle">PlusChart.LineStyle<a class="anchor" aria-label="此标题的链接" href="#pluschart-linestyle">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.LineStyle(Paint, double, List&lt;Double&gt;, double, StrokeLineCap, StrokeLineJoin);
+public PlusChart.LineStyle(Paint, double, List&lt;Double&gt;);
+public static PlusChart.LineStyle solid(Paint, double);
+public PlusChart.LineStyle withPaint(Paint);
+public PlusChart.LineStyle withWidth(double);
+public PlusChart.LineStyle withDashes(List&lt;Double&gt;);
+public Paint paint();
+public double width();
+public List&lt;Double&gt; dashes();
+public double dashOffset();
+public StrokeLineCap lineCap();
+public StrokeLineJoin lineJoin();</code></pre></div>
+<h3 id="pluschart-pair">PlusChart.Pair<a class="anchor" aria-label="此标题的链接" href="#pluschart-pair">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.Pair(double, double);
+public double before();
+public double after();</code></pre></div>
+<h3 id="pluschart-referenceline">PlusChart.ReferenceLine<a class="anchor" aria-label="此标题的链接" href="#pluschart-referenceline">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.ReferenceLine(double, String);
+public double value();
+public String label();</code></pre></div>
+<h3 id="pluschart-selection">PlusChart.Selection<a class="anchor" aria-label="此标题的链接" href="#pluschart-selection">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.Selection(PlusChart.Series, PlusChart.Datum);
+public PlusChart.Series series();
+public PlusChart.Datum datum();</code></pre></div>
+<h3 id="pluschart-series">PlusChart.Series<a class="anchor" aria-label="此标题的链接" href="#pluschart-series">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.Series(String, List&lt;PlusChart.Datum&gt;, Paint);
+public PlusChart.Series(String, List&lt;PlusChart.Datum&gt;);
+public String name();
+public List&lt;PlusChart.Datum&gt; data();
+public Paint paint();</code></pre></div>
+<h3 id="pluschart-target">PlusChart.Target<a class="anchor" aria-label="此标题的链接" href="#pluschart-target">#</a></h3>
+<div class="code-block"><div class="code-bar"><span>java</span><button type="button" data-copy>复制</button></div><pre><code>public PlusChart.Target(double);
+public double value();</code></pre></div></article><nav class="pagination" aria-label="文档上一页下一页"><a href="plus-chart-appearance.html"><small>← 上一页</small><br>PlusChartAppearance：图表外观配置</a><a href="plus-close-button.html"><small>下一页 →</small><br>PlusCloseButton：关闭按钮规范</a></nav>
+<footer>AtlantaFX PLUS · 原版 AtlantaFX 与 PLUS 扩展 · 项目内置中文文档</footer>
+</main><aside class="outline" aria-label="本页目录"><p>本页目录</p><ol><li class="toc-2"><a href="#%E5%AE%9E%E7%AA%97%E9%A2%84%E8%A7%88">实窗预览</a></li><li class="toc-2"><a href="#%E6%8E%A5%E5%85%A5%E4%B8%8E%E9%AA%8C%E6%94%B6%E7%BB%86%E8%8A%82">接入与验收细节</a></li><li class="toc-2"><a href="#%E5%AD%A6%E4%B9%A0%E6%AD%A5%E9%AA%A4">学习步骤</a></li><li class="toc-2"><a href="#java-%E7%A4%BA%E4%BE%8B%E7%89%87%E6%AE%B5">Java 示例片段</a></li><li class="toc-2"><a href="#%E5%85%B3%E9%94%AE-api">关键 API</a></li><li class="toc-2"><a href="#%E5%AE%9E%E6%96%BD%E8%BE%B9%E7%95%8C">实施边界</a></li><li class="toc-2"><a href="#%E4%B8%8B%E4%B8%80%E6%AD%A5">下一步</a></li><li class="toc-2"><a href="#%E5%85%AC%E5%BC%80%E7%AD%BE%E5%90%8D">公开签名</a></li><li class="toc-3"><a href="#pluschart">PlusChart</a></li><li class="toc-3"><a href="#pluschart-axisrange">PlusChart.AxisRange</a></li><li class="toc-3"><a href="#pluschart-candle">PlusChart.Candle</a></li><li class="toc-3"><a href="#pluschart-crosshairaxes">PlusChart.CrosshairAxes</a></li><li class="toc-3"><a href="#pluschart-crosshairoptions">PlusChart.CrosshairOptions</a></li><li class="toc-3"><a href="#pluschart-crosshairposition">PlusChart.CrosshairPosition</a></li><li class="toc-3"><a href="#pluschart-crosshairsnap">PlusChart.CrosshairSnap</a></li><li class="toc-3"><a href="#pluschart-datum">PlusChart.Datum</a></li><li class="toc-3"><a href="#pluschart-extendedoptions">PlusChart.ExtendedOptions</a></li><li class="toc-3"><a href="#pluschart-interval">PlusChart.Interval</a></li><li class="toc-3"><a href="#pluschart-kind">PlusChart.Kind</a></li><li class="toc-3"><a href="#pluschart-linesegment">PlusChart.LineSegment</a></li><li class="toc-3"><a href="#pluschart-linestyle">PlusChart.LineStyle</a></li><li class="toc-3"><a href="#pluschart-pair">PlusChart.Pair</a></li><li class="toc-3"><a href="#pluschart-referenceline">PlusChart.ReferenceLine</a></li><li class="toc-3"><a href="#pluschart-selection">PlusChart.Selection</a></li><li class="toc-3"><a href="#pluschart-series">PlusChart.Series</a></li><li class="toc-3"><a href="#pluschart-target">PlusChart.Target</a></li></ol><a href="#main">回到页首 ↑</a></aside></div>
+<dialog id="search" aria-labelledby="search-title"><div class="search-head"><strong id="search-title">搜索 AtlantaFX PLUS 文档</strong>
+<button type="button" id="search-close" aria-label="关闭搜索">关闭</button></div><label class="search-label" for="search-input">中文名称、类名或方法</label>
+<input type="search" id="search-input" placeholder="例如：PlusChart、安装、十字线" autocomplete="off">
+<p id="search-count" role="status"></p><ol id="search-results" aria-label="搜索结果"></ol></dialog>
+</body></html>

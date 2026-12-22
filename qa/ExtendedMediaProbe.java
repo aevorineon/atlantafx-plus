@@ -1,4 +1,4 @@
-import io.github.aevorineon.atlantafxpuls.controls.*;
+import io.github.aevorineon.atlantafxplus.controls.*;
 import atlantafx.base.theme.PrimerLight;
 import javafx.application.*;
 import javafx.css.PseudoClass;

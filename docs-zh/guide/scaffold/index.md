@@ -14,7 +14,7 @@ Windows 也可在已配置 JDK 的机器双击根目录 `run-scaffold.cmd`，mac
 
 这个入口运行脚手架，不需要预先执行 `mvn install`。`mvn javafx:run` 仍打开独立的 Sampler。两个入口使用仓库里已经生成的 CSS，默认不运行 Sass。第一次 Maven 解析依赖可能需要联网。
 
-先用非生产数据。要与上一版示例隔离，在启动前按照[工作区备份与隔离](../recipes/orders-storage.md)指定新的 `PULS_ORDERS_FILE`；只解压到新目录不会隔离用户主目录里的样例数据。
+先用非生产数据。要与上一版示例隔离，在启动前按照[工作区备份与隔离](../recipes/orders-storage.md)指定新的 `PLUS_ORDERS_FILE`；只解压到新目录不会隔离用户主目录里的样例数据。
 
 ## 建议的第一小时
 
@@ -51,4 +51,4 @@ Windows 也可在已配置 JDK 的机器双击根目录 `run-scaffold.cmd`，mac
 | `src/main/java/atlantafx/orders/scaffold/ui` | 使用 AtlantaFX PLUS 控件的快捷 UI 调用 |
 | `src/main/java/atlantafx/orders/feature/suppliers` | 一套从数据模型到页面的独立业务样板 |
 
-这里的工具类在脚手架源码内复用，不等于已经作为独立 Maven 产物发布。若只想在既有工程用控件，不需要把订单模块一起引入，按[依赖说明](../start/dependencies.md)接入 `base` 和 `puls-controls` 即可。
+这里的工具类在脚手架源码内复用，不等于已经作为独立 Maven 产物发布。若只想在既有工程用控件，不需要把订单模块一起引入，按[依赖说明](../start/dependencies.md)接入 `base` 和 `plus-controls` 即可。

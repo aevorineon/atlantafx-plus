@@ -16,16 +16,16 @@ import atlantafx.base.controls.Popover;
 import atlantafx.base.theme.Styles;
 import atlantafx.orders.domain.OrderStore;
 import atlantafx.spins.DoubleArcSpin;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaTable;
-import io.github.aevorineon.atlantafxpuls.controls.Avatar;
-import io.github.aevorineon.atlantafxpuls.controls.AvatarGroup;
-import io.github.aevorineon.atlantafxpuls.controls.Mention;
-import io.github.aevorineon.atlantafxpuls.controls.MessageBox;
-import io.github.aevorineon.atlantafxpuls.controls.OverflowTableCell;
-import io.github.aevorineon.atlantafxpuls.controls.PulsLoading;
-import io.github.aevorineon.atlantafxpuls.controls.TableColumnFilter;
-import io.github.aevorineon.atlantafxpuls.controls.TableColumnSummary;
-import io.github.aevorineon.atlantafxpuls.controls.TableDataPipeline;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaTable;
+import io.github.aevorineon.atlantafxplus.controls.Avatar;
+import io.github.aevorineon.atlantafxplus.controls.AvatarGroup;
+import io.github.aevorineon.atlantafxplus.controls.Mention;
+import io.github.aevorineon.atlantafxplus.controls.MessageBox;
+import io.github.aevorineon.atlantafxplus.controls.OverflowTableCell;
+import io.github.aevorineon.atlantafxplus.controls.PlusLoading;
+import io.github.aevorineon.atlantafxplus.controls.TableColumnFilter;
+import io.github.aevorineon.atlantafxplus.controls.TableColumnSummary;
+import io.github.aevorineon.atlantafxplus.controls.TableDataPipeline;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -341,7 +341,7 @@ final class OrderReportPane {
         loading = true;
         statusArea.getChildren().clear();
         updateResultState();
-        var mask = PulsLoading.show(grid, new PulsLoading.Options("正在读取库存与出库数据…", true,
+        var mask = PlusLoading.show(grid, new PlusLoading.Options("正在读取库存与出库数据…", true,
             DoubleArcSpin::create, null, null, null));
         var work = new Task<ReportSnapshot>() {
             @Override protected ReportSnapshot call() throws IOException {
@@ -503,8 +503,8 @@ final class OrderReportPane {
         var spinner = DoubleArcSpin.create();
         spinner.setId("orders-report-export-spin");
         spinner.autostart(true);
-        var overlay = PulsLoading.show(grid,
-            new PulsLoading.Options("正在写入报表…", true, () -> spinner, null, null, spinner::stop));
+        var overlay = PlusLoading.show(grid,
+            new PlusLoading.Options("正在写入报表…", true, () -> spinner, null, null, spinner::stop));
         var work = new Task<Void>() {
             @Override protected Void call() throws IOException {
                 String csv = toCsv(selection);
@@ -539,7 +539,7 @@ final class OrderReportPane {
         writer.start();
     }
 
-    private void finish(PulsLoading overlay) {
+    private void finish(PlusLoading overlay) {
         overlay.close();
         busy = false;
         updateResultState();

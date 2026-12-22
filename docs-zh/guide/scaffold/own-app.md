@@ -21,7 +21,7 @@ import atlantafx.orders.scaffold.shell.AdminRoute;
 import atlantafx.orders.scaffold.shell.AdminShell;
 import atlantafx.orders.scaffold.shell.RouteRegistry;
 import atlantafx.orders.scaffold.ui.AdminFeedback;
-import io.github.aevorineon.atlantafxpuls.controls.PulsMessageToast;
+import io.github.aevorineon.atlantafxplus.controls.PlusMessageToast;
 import java.util.Set;
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -48,7 +48,7 @@ public final class InventoryToolsApp extends Application {
             "", read, () -> {
                 var run = new Button("试运行");
                 run.setOnAction(event -> AdminFeedback.message(
-                    run, "工具入口可用", PulsMessageToast.Tone.SUCCESS));
+                    run, "工具入口可用", PlusMessageToast.Tone.SUCCESS));
                 var page = new VBox(12, new Label("将此处替换为你的工具页面。"), run);
                 page.setPadding(new Insets(24));
                 return AdminPage.staticPage(page);

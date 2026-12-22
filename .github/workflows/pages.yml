@@ -6,6 +6,12 @@ on:
     paths:
       - 'docs-zh/**'
       - '.github/workflows/pages.yml'
+      - 'pom.xml'
+      - 'qa/check-plus-naming.py'
+      - '.github/workflows/tagged-release.yml'
+      - 'README.md'
+      - 'sampler/README.md'
+      - 'order-management/README.md'
   workflow_dispatch:
 
 permissions:
@@ -29,6 +35,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: 核对 PLUS 命名及坐标
+        run: python3 qa/check-plus-naming.py
       - name: 生成并检查文档
         run: |
           python3 docs-zh/build.py

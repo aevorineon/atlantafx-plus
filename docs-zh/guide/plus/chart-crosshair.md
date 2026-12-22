@@ -5,24 +5,24 @@
 以下 API 在 JavaFX 线程使用。图表、数据点和十字线都由 JavaFX 节点绘制；查找与主题颜色由 CSS 接管，不使用 WebView 或全局事件过滤器。
 
 ```java
-var chart = new PulsChart(PulsChart.Kind.LINE);
-var actual = new PulsChart.Series("实际", List.of(
-    new PulsChart.Datum("一月", 35),
-    new PulsChart.Datum("二月", 59),
-    new PulsChart.Datum("三月", 46)
+var chart = new PlusChart(PlusChart.Kind.LINE);
+var actual = new PlusChart.Series("实际", List.of(
+    new PlusChart.Datum("一月", 35),
+    new PlusChart.Datum("二月", 59),
+    new PlusChart.Datum("三月", 46)
 ));
 chart.getSeries().setAll(actual);
 
 // 线宽、颜色、虚线；null 颜色由系列的 Paint 或当前主题决定。
-chart.setLineStyle(PulsChart.LineStyle.solid(null, 2.8));
-chart.setLineStyle(actual, PulsChart.LineStyle.solid(Color.STEELBLUE, 3.5)
+chart.setLineStyle(PlusChart.LineStyle.solid(null, 2.8));
+chart.setLineStyle(actual, PlusChart.LineStyle.solid(Color.STEELBLUE, 3.5)
     .withDashes(List.of(7.0, 3.0)));
 chart.setSegmentPaintResolver(segment -> segment.to().value() < segment.from().value()
     ? Color.CRIMSON : null);
 
-chart.setCrosshairOptions(PulsChart.CrosshairOptions.defaults()
-    .withAxes(PulsChart.CrosshairAxes.BOTH)
-    .withSnap(PulsChart.CrosshairSnap.NEAREST_X));
+chart.setCrosshairOptions(PlusChart.CrosshairOptions.defaults()
+    .withAxes(PlusChart.CrosshairAxes.BOTH)
+    .withSnap(PlusChart.CrosshairSnap.NEAREST_X));
 chart.setOnCrosshairChanged(position -> {
     if (position != null) {
         System.out.println(position.xLabel() + " / " + position.yLabel());
@@ -38,7 +38,7 @@ chart.setOnCrosshairChanged(position -> {
 | `CrosshairOptions` | 默认不显示。可选择纵线、横线、双线或关闭；配置自由跟随、最近横坐标或最近点，轴读数开关及描边 Paint/宽度/虚线。 |
 | `crosshairPositionProperty()` / `setOnCrosshairChanged(fn)` | 回调可获取映射轴坐标、按轴格式化的文本及吸附的数据。分类轴坐标为从零开始的类目索引；自由追踪时不携带已吸附数据；清除时为 `null`。悬停不会写入点击选中状态。 |
 
-十字线适用于已有的笛卡尔坐标图：折线、面积、柱状、横条、堆叠柱、散点、气泡、瀑布和箱线。环图、雷达、热图、仪表及当前实现独立扩展渲染器不会绘制此覆盖层。柱条吸附到数值端点；堆叠和瀑布的坐标读数显示累计值，`selection().datum()` 仍保留原始增量。图例关闭系列会使它退出吸附候选。自由跟随的数值按轴范围反算；配置原有 `XAxisFormatter` / `ValueFormatter` 或以 CSS 的 `.puls-chart-crosshair-label` 自定义读数框。
+十字线适用于已有的笛卡尔坐标图：折线、面积、柱状、横条、堆叠柱、散点、气泡、瀑布和箱线。环图、雷达、热图、仪表及当前实现独立扩展渲染器不会绘制此覆盖层。柱条吸附到数值端点；堆叠和瀑布的坐标读数显示累计值，`selection().datum()` 仍保留原始增量。图例关闭系列会使它退出吸附候选。自由跟随的数值按轴范围反算；配置原有 `XAxisFormatter` / `ValueFormatter` 或以 CSS 的 `.plus-chart-crosshair-label` 自定义读数框。
 
 布局需要重绘时清除当前悬停位置，下一次鼠标移动会重新显示。键盘用户可用 Tab 到图表标记再读十字线，按 Enter 或空格仍是选中实际数据；Esc 清除过渡层而不阻止宿主处理按键。订单工作台的「图表分析」默认在订单量和金额趋势开启十字线，工具栏可随时关闭，不修改台账。
 

@@ -5,7 +5,7 @@ import atlantafx.base.theme.ThemeManager;
 import atlantafx.orders.OrderManagementApp;
 import atlantafx.orders.domain.OrderStore;
 import atlantafx.orders.domain.OrderStore.CatalogProduct;
-import io.github.aevorineon.atlantafxpuls.controls.Upload;
+import io.github.aevorineon.atlantafxplus.controls.Upload;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.math.BigDecimal;
@@ -55,7 +55,7 @@ public final class OrderCommerceScaffoldProbe {
             seed.createProduct(sku,"货品验收 "+sku, BigDecimal.TEN,30);
             seed.createDraft("订单客户 "+sku,"",Map.of(sku,1));
         }
-        System.setProperty("puls.orders.file",ledger.toString());
+        System.setProperty("plus.orders.file",ledger.toString());
         var startup=new FutureTask<>(()->{Platform.setImplicitExit(false);return null;});
         Platform.startup(startup);
         startup.get(20,TimeUnit.SECONDS);

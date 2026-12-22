@@ -23,7 +23,7 @@ window.confirm-close=true
 
 `app.home` 与 `app.profile` 是路由 ID，不是按钮显示名称。`app.profile` 可设为空。保留至少一条当前身份可访问的首页。个人设置中「经营概览」作为默认项跟随 `app.home`；一个已保存且仍可访问的非默认启动页优先。验证新配置时先检查界面中的启动页设置。窗口最小尺寸不能大于初始尺寸。用 `app.disabled-routes` 填入逗号分隔的已注册路由，如 `controls,suppliers`，就能同时关闭对应菜单和导航；不能禁用已配置的首页。保留业务依赖时，仅禁用路由不会删除代码或本地数据。
 
-也可把这整份配置复制到任意 UTF-8 文件，不改变源码就更换品牌或入口。把文件路径设置为环境变量 `PULS_ADMIN_CONFIG`；直接使用 Java 启动时，可用优先级更高的 `-Dpuls.admin.config=路径`。外置文件中的键覆盖内置值，未写的键仍使用内置配置。应用配置路径和数据路径是两个独立设置。
+也可把这整份配置复制到任意 UTF-8 文件，不改变源码就更换品牌或入口。把文件路径设置为环境变量 `PLUS_ADMIN_CONFIG`；直接使用 Java 启动时，可用优先级更高的 `-Dplus.admin.config=路径`。外置文件中的键覆盖内置值，未写的键仍使用内置配置。应用配置路径和数据路径是两个独立设置。
 
 ## 第二步：用 ViewModel 公开状态
 
@@ -35,7 +35,7 @@ package atlantafx.orders;
 import atlantafx.orders.domain.OrderStore;
 import atlantafx.orders.scaffold.mvvm.ViewModel;
 import atlantafx.orders.scaffold.shell.AdminPage;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStatisticCard;
+import io.github.aevorineon.atlantafxplus.controls.PlusStatisticCard;
 import javafx.beans.property.ReadOnlyIntegerProperty;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.geometry.Insets;
@@ -44,7 +44,7 @@ import javafx.scene.layout.VBox;
 final class OrderQuickView {
     static AdminPage create(OrderStore store) {
         var vm = new QuickViewModel(store);
-        var card = new PulsStatisticCard("工作区订单总量", 0);
+        var card = new PlusStatisticCard("工作区订单总量", 0);
         card.setUnit("单");
         var subscription = vm.countProperty().subscribe(number -> card.setValue(number.doubleValue()));
         vm.releaseOnClose(subscription::unsubscribe);

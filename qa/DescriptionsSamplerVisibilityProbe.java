@@ -3,11 +3,11 @@ import atlantafx.base.theme.PrimerDark;
 import atlantafx.sampler.Launcher;
 import atlantafx.sampler.event.DefaultEventBus;
 import atlantafx.sampler.event.NavEvent;
-import atlantafx.sampler.page.puls.PulsPages;
+import atlantafx.sampler.page.plus.PlusPages;
 import atlantafx.sampler.theme.SamplerTheme;
 import atlantafx.sampler.theme.ThemeManager;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaDescriptions;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaSpanReport;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaDescriptions;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaSpanReport;
 import javafx.application.Platform;
 import javafx.geometry.Bounds;
 import javafx.geometry.NodeOrientation;
@@ -46,7 +46,7 @@ public class DescriptionsSamplerVisibilityProbe {
                 until("Primer Dark",()->ThemeManager.getInstance().getTheme().isDarkMode());
                 Thread.sleep(1000);
             }
-            navigate(stage,PulsPages.DescriptionsPage.class,"descriptions");
+            navigate(stage,PlusPages.DescriptionsPage.class,"descriptions");
             for(int width:new int[]{1280,950,720}) {
                 fx(()->{stage.setWidth(width);return null;});
                 until("window width "+width,()->Math.abs(stage.getWidth()-width)<3);
@@ -106,7 +106,7 @@ public class DescriptionsSamplerVisibilityProbe {
                 return null;
             });
 
-            navigate(stage,PulsPages.TablePage.class,"table");
+            navigate(stage,PlusPages.TablePage.class,"table");
             reveal(stage,"table","read-only-merged-report");
             fx(()->{
                 var report=(AtlantaSpanReport)root(stage).lookup("#doc-atlanta-span-report");
@@ -116,7 +116,7 @@ public class DescriptionsSamplerVisibilityProbe {
                 check(ink(glyph(first,"季度预算报表"),first,viewport(stage,"table"))>=6,"原生报表标题未绘制");
                 return null;
             });
-            System.out.println("PULS DESCRIPTIONS SAMPLER PASS: 5 layouts × 3 actual widths, visible glyph pixels, live input/caret, RTL and read-only report.");
+            System.out.println("PLUS DESCRIPTIONS SAMPLER PASS: 5 layouts × 3 actual widths, visible glyph pixels, live input/caret, RTL and read-only report.");
         } finally {
             fx(()->{stage.hide();return null;});
             Platform.exit();
@@ -125,11 +125,11 @@ public class DescriptionsSamplerVisibilityProbe {
 
     private static void navigate(Stage stage,Class<? extends atlantafx.sampler.page.Page> type,String id)throws Exception {
         fx(()->{DefaultEventBus.getInstance().publish(new NavEvent(type));return null;});
-        until("navigation "+id,()->root(stage).lookup("#puls-page-"+id)!=null);
+        until("navigation "+id,()->root(stage).lookup("#plus-page-"+id)!=null);
     }
 
     private static AtlantaDescriptions grid(Stage stage,String key){
-        var preview=root(stage).lookup("#puls-preview-"+key);
+        var preview=root(stage).lookup("#plus-preview-"+key);
         return preview==null?null:(AtlantaDescriptions)preview.lookup(".atp-descriptions");
     }
 
@@ -137,8 +137,8 @@ public class DescriptionsSamplerVisibilityProbe {
         for(int i=0;i<4;i++) {
             fx(()->{
                 var r=root(stage);r.applyCss();r.layout();
-                var scroll=(ScrollPane)r.lookup("#puls-viewport-"+page);
-                var box=r.lookup("#puls-example-"+key);
+                var scroll=(ScrollPane)r.lookup("#plus-viewport-"+page);
+                var box=r.lookup("#plus-example-"+key);
                 var content=scroll.getContent();
                 var b=content.sceneToLocal(box.localToScene(box.getBoundsInLocal()));
                 double span=content.getLayoutBounds().getHeight()-scroll.getViewportBounds().getHeight();
@@ -147,11 +147,11 @@ public class DescriptionsSamplerVisibilityProbe {
             });
             Thread.sleep(160);
         }
-        until("mounted "+key,()->root(stage).lookup("#puls-preview-"+key) instanceof Parent p&&!p.getChildrenUnmodifiable().isEmpty());
+        until("mounted "+key,()->root(stage).lookup("#plus-preview-"+key) instanceof Parent p&&!p.getChildrenUnmodifiable().isEmpty());
     }
 
     private static Parent root(Stage stage){return stage.getScene().getRoot();}
-    private static Node viewport(Stage stage,String page){return root(stage).lookup("#puls-viewport-"+page).lookup(".viewport");}
+    private static Node viewport(Stage stage,String page){return root(stage).lookup("#plus-viewport-"+page).lookup(".viewport");}
     private static Text glyph(Node owner,String text){
         return owner.lookupAll(".text").stream().filter(n->n instanceof Text t&&text.equals(t.getText()))
             .map(Text.class::cast).findFirst().orElseThrow(()->new AssertionError("皮肤没有生成完整文字："+text));

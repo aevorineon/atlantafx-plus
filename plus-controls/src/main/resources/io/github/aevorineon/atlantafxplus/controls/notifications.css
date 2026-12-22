@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: MIT */
+.plus-notification-card {
+    -plus-notify-surface: #ffffff;
+    -plus-notify-border: #d0d6df;
+    -plus-notify-shadow: #27374d;
+    -plus-notify-text: #202b3a;
+    -plus-notify-muted: #526073;
+    -plus-notify-primary: #2457aa;
+    -plus-notify-info: #606060;
+    -plus-notify-success: #147747;
+    -plus-notify-warning: #875314;
+    -plus-notify-error: #a53238;
+    -fx-background-color: -plus-notify-surface;
+    -fx-background-radius: 9px;
+    -fx-border-color: -plus-notify-border;
+    -fx-border-radius: 9px;
+    -fx-padding: 12 10 12 13;
+    -fx-alignment: top-left;
+    -fx-effect: dropshadow(gaussian, -plus-notify-shadow, 8, .08, 0, 2);
+}
+.plus-notification-card:atlanta {
+    -plus-notify-surface: -color-bg-overlay;
+    -plus-notify-border: -color-border-default;
+    -plus-notify-shadow: -color-shadow-default;
+    -plus-notify-text: -color-fg-default;
+    -plus-notify-muted: -color-fg-muted;
+    -plus-notify-primary: ladder(-plus-notify-surface, #a4c9ff 0%, #a4c9ff 45%, #2457aa 55%, #2457aa 100%);
+    -plus-notify-info: ladder(-plus-notify-surface, #b7b7b7 0%, #b7b7b7 45%, #606060 55%, #606060 100%);
+    -plus-notify-success: -color-success-fg;
+    -plus-notify-warning: -color-warning-fg;
+    -plus-notify-error: -color-danger-fg;
+}
+.plus-notification-card .plus-notification-title { -fx-text-fill: -plus-notify-text; -fx-font-weight: bold; }
+.plus-notification-card .plus-notification-text { -fx-text-fill: -plus-notify-muted; }
+.plus-notification-card .plus-notification-icon { -fx-font-weight: bold; -fx-font-size: 15px; }
+.plus-notification-primary .plus-notification-icon { -fx-text-fill: -plus-notify-primary; }
+.plus-notification-success .plus-notification-icon { -fx-text-fill: -plus-notify-success; }
+.plus-notification-warning .plus-notification-icon { -fx-text-fill: -plus-notify-warning; }
+.plus-notification-info .plus-notification-icon { -fx-text-fill: -plus-notify-info; }
+.plus-notification-error .plus-notification-icon { -fx-text-fill: -plus-notify-error; }
+.plus-notification-card .plus-notification-progress { -fx-pref-height: 4px; -fx-max-height: 4px; }
+/* 桌面角落通知：中性色卡，语义色限制在小尺寸状态徽标。 */
+.plus-tray-shell { -fx-background-color: transparent; -fx-padding: 12 12 14 12; }
+.plus-notification-card.plus-tray-card {
+    -fx-padding: 0;
+    -fx-min-height: 72px;
+    -fx-border-width: 1px;
+    -fx-background-radius: 11px;
+    -fx-border-radius: 11px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, .24), 10, .035, 0, 2);
+}
+.plus-tray-card .plus-tray-row { -fx-padding: 13 43 13 13; }
+.plus-tray-icon-slot {
+    -fx-min-width: 36px; -fx-pref-width: 36px; -fx-max-width: 36px;
+    -fx-min-height: 36px; -fx-pref-height: 36px; -fx-max-height: 36px;
+}
+.plus-tray-semantic-halo { -fx-fill: -plus-notify-muted; -fx-opacity: .12; }
+.plus-tray-custom-halo { -fx-opacity: .24; }
+.plus-tray-body .plus-notification-title { -fx-font-size: 14px; }
+.plus-tray-body .plus-notification-text { -fx-font-size: 13px; }
+.plus-notification-icon-disk { -fx-fill: -plus-notify-muted; }
+.plus-notification-icon-mark {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 2.15;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+.plus-notification-symbol-primary .plus-notification-icon-disk,
+.plus-notification-primary .plus-tray-semantic-halo { -fx-fill: -plus-notify-primary; }
+.plus-notification-symbol-success .plus-notification-icon-disk,
+.plus-notification-success .plus-tray-semantic-halo { -fx-fill: -plus-notify-success; }
+.plus-notification-symbol-info .plus-notification-icon-disk,
+.plus-notification-info .plus-tray-semantic-halo { -fx-fill: -plus-notify-info; }
+.plus-notification-symbol-warning .plus-notification-icon-disk,
+.plus-notification-warning .plus-tray-semantic-halo { -fx-fill: -plus-notify-warning; }
+.plus-notification-symbol-error .plus-notification-icon-disk,
+.plus-notification-error .plus-tray-semantic-halo { -fx-fill: -plus-notify-error; }
+.plus-notification-card:atlanta .plus-notification-icon-mark { -fx-stroke: -color-bg-overlay; }

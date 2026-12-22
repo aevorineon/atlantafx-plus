@@ -2,7 +2,7 @@
 
 为新图型选择匹配的工厂和样式选项，不把不同统计口径混用。
 
-原有 AtlantaFX Puls 图表构造器、主题、选中监听、可访问名称和图例保留。新增类型以 JavaFX Shape 绘制，无 WebView、Canvas 像素命中测试和额外运行库。它们复用 `PulsChart` 的舞台尺寸、轴/图例、系列绘画、数值格式、空态、选择与 CSV。详见 [通用图表 API](chart-types.md)。
+原有 AtlantaFX PLUS 图表构造器、主题、选中监听、可访问名称和图例保留。新增类型以 JavaFX Shape 绘制，无 WebView、Canvas 像素命中测试和额外运行库。它们复用 `PlusChart` 的舞台尺寸、轴/图例、系列绘画、数值格式、空态、选择与 CSV。详见 [通用图表 API](chart-types.md)。
 
 | Kind | 输入 | 读图方式 |
 | --- | --- | --- |
@@ -18,13 +18,13 @@
 | `WAFFLE` | 普通 Datum，只使用正值 | 独立分类以矩形格数显示构成，并用最大余数分配整数格、保持总数。分辨率低时很小的份额可能得到 0 格，CSV 仍保留。 |
 
 ```java
-var chart = new PulsChart(PulsChart.Kind.CANDLESTICK);
+var chart = new PlusChart(PlusChart.Kind.CANDLESTICK);
 chart.setTitle("近期价格区间");
-chart.getSeries().setAll(new PulsChart.Series("SKU-A", List.of(
-    PulsChart.Datum.candle("周一", 20, 32, 10, 27),
-    PulsChart.Datum.candle("周二", 28, 36, 17, 19)
+chart.getSeries().setAll(new PlusChart.Series("SKU-A", List.of(
+    PlusChart.Datum.candle("周一", 20, 32, 10, 27),
+    PlusChart.Datum.candle("周二", 28, 36, 17, 19)
 )));
-chart.setExtendedOptions(new PulsChart.ExtendedOptions(
+chart.setExtendedOptions(new PlusChart.ExtendedOptions(
     .62, .48, 1.65, 4, 1, .60, 20, 300, 10, 10,
     Color.SEAGREEN, Color.INDIANRED, Color.GRAY, Color.PURPLE
 ));

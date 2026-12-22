@@ -23,7 +23,7 @@ import javafx.stage.Window;
 /** 实窗验证动态显隐，无权限时即使旧表单直接触发提交也不写入文件。 */
 public final class OrderRoleRevocationProbe {
     public static void main(String[] args) throws Exception {
-        var work = Files.createTempDirectory("puls-role-revocation");
+        var work = Files.createTempDirectory("plus-role-revocation");
         var path = work.resolve("orders.dat");
         var store = OrderStore.open(path);
         store.createProduct("QA-KEEP", "隔离测试库存", new BigDecimal("12.50"), 2);

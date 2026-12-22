@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 import atlantafx.base.theme.PrimerDark;
 import atlantafx.base.theme.PrimerLight;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaTable;
-import io.github.aevorineon.atlantafxpuls.samples.TableDocExamples;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaTable;
+import io.github.aevorineon.atlantafxplus.samples.TableDocExamples;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyObjectWrapper;

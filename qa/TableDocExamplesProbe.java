@@ -1,6 +1,6 @@
 import atlantafx.base.theme.*;
-import io.github.aevorineon.atlantafxpuls.controls.*;
-import io.github.aevorineon.atlantafxpuls.samples.*;
+import io.github.aevorineon.atlantafxplus.controls.*;
+import io.github.aevorineon.atlantafxplus.samples.*;
 import javafx.application.*;
 import javafx.scene.*;
 import javafx.scene.control.*;
@@ -48,7 +48,7 @@ public class TableDocExamplesProbe {
         mount("table","with-status");
         var state=(AtlantaTable<?>)root.lookup("#doc-table-status");
         check(state.lookupAll(".table-row-cell").stream().anyMatch(n->n.getPseudoClassStates().stream()
-            .anyMatch(p->p.getPseudoClassName().equals("puls-row-warning"))),"row status was not applied");
+            .anyMatch(p->p.getPseudoClassName().equals("plus-row-warning"))),"row status was not applied");
       });
       fx(()->{
         mount("table","tooltip-formatter");

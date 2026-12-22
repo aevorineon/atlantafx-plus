@@ -4,7 +4,7 @@ import atlantafx.base.theme.ThemeManager;
 import atlantafx.orders.OrderManagementApp;
 import atlantafx.orders.domain.OrderStore;
 import java.util.Map;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStyles;
+import io.github.aevorineon.atlantafxplus.controls.PlusStyles;
 import java.nio.file.Files;
 import java.util.HashSet;
 import java.util.concurrent.Callable;
@@ -30,9 +30,9 @@ public final class OrderAppShellProbe {
     private static Robot robot;
 
     public static void main(String[] args) throws Exception {
-        var data = Files.createTempDirectory("puls-orders-shell-").resolve("workspace.dat");
-        System.setProperty("puls.orders.file", data.toString());
-        if (System.getProperty("puls.qa.screens") != null) {
+        var data = Files.createTempDirectory("plus-orders-shell-").resolve("workspace.dat");
+        System.setProperty("plus.orders.file", data.toString());
+        if (System.getProperty("plus.qa.screens") != null) {
             var seed = OrderStore.open(data);
             var sku = seed.products().stream().filter(p -> p.stock() > 4).findFirst().orElseThrow().sku();
             seed.createDraft("演示客户甲", "截图用本地示例", Map.of(sku, 1));
@@ -123,7 +123,7 @@ public final class OrderAppShellProbe {
                     check(ThemeManager.instance().getTheme() == theme, "主题未切换 " + theme.getName());
                     check(theme.getUserAgentStylesheet().equals(Application.getUserAgentStylesheet()), "用户代理样式不一致");
                     check(new HashSet<>(scene.getStylesheets()).size() == scene.getStylesheets().size(), "作者 CSS 重复");
-                    check(scene.getStylesheets().containsAll(PulsStyles.stylesheets()), "切换时丢了扩展样式");
+                    check(scene.getStylesheets().containsAll(PlusStyles.stylesheets()), "切换时丢了扩展样式");
                     resource.add(theme.getUserAgentStylesheet());
                 }
                 check(resource.size() == 13, "主题样式不是 13 个独立资源");
@@ -160,7 +160,7 @@ public final class OrderAppShellProbe {
     }
 
     private static void screenshot(String name) throws Exception {
-        var directory = System.getProperty("puls.qa.screens");
+        var directory = System.getProperty("plus.qa.screens");
         if (directory == null) return;
         Thread.sleep(180);
         var image = fx(() -> stage.getScene().snapshot(null));

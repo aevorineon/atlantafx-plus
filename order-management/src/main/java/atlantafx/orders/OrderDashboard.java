@@ -14,7 +14,7 @@ import atlantafx.orders.scaffold.access.OrderAccess;
 import atlantafx.orders.scaffold.access.OrderDemoProfiles;
 import atlantafx.orders.scaffold.access.PermissionView;
 import atlantafx.orders.scaffold.ui.AdminSurfaces;
-import io.github.aevorineon.atlantafxpuls.controls.PulsNotification;
+import io.github.aevorineon.atlantafxplus.controls.PlusNotification;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
@@ -164,7 +164,7 @@ final class OrderDashboard {
         for (var order : data) output.append(csv(order.id())).append(',').append(csv(order.customer())).append(',')
             .append(csv(title(order.status()))).append(',').append(order.total().toPlainString()).append(',')
             .append(csv(DATE.format(order.updatedAt()))).append("\r\n");
-        var center = PulsNotification.install((StackPane)stage.getScene().getRoot());
+        var center = PlusNotification.install((StackPane)stage.getScene().getRoot());
         try {
             access.require(OrderAccess.REPORTS_EXPORT.capability());
             writeExport(destination.toPath(), store.path(), output);

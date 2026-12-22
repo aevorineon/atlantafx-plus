@@ -34,7 +34,7 @@ import atlantafx.base.controls.TabMenuButton;
 import atlantafx.base.controls.Tile;
 import atlantafx.base.controls.ToggleLabel;
 import atlantafx.base.controls.ToggleSwitch;
-import io.github.aevorineon.atlantafxpuls.controls.*;
+import io.github.aevorineon.atlantafxplus.controls.*;
 import java.time.Instant;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -66,9 +66,9 @@ public final class OrderDesignLab {
         subtitle.setWrapText(true);
         var grid = new VBox(16, new VBox(5, OrderManagementApp.label("组件与验收", "orders-page-title"), subtitle),
             section("AtlantaFX · 导航与输入", stock()),
-            section("Puls · 履约规则与录入", entry()),
-            section("Puls · 阶段、凭证和汇总", data(application)),
-            section("AtlantaFX / Puls · 反馈交互", feedback(application)));
+            section("Plus · 履约规则与录入", entry()),
+            section("Plus · 阶段、凭证和汇总", data(application)),
+            section("AtlantaFX / Plus · 反馈交互", feedback(application)));
         grid.getStyleClass().add("orders-lab");
         grid.setMinWidth(0);
         AdminSurfaces.page(grid);
@@ -129,19 +129,19 @@ public final class OrderDesignLab {
 
     private static Node entry() {
         var batch = AdminForms.create(new AdminForms.Layout(
-            PulsForm.LabelPosition.LEFT, 100, PulsForm.Size.DEFAULT, false));
+            PlusForm.LabelPosition.LEFT, 100, PlusForm.Size.DEFAULT, false));
         var search = new Autocomplete();
         search.setSuggestions(List.of("前置库", "中心库", "退货库"));
         search.getEditor().setPromptText("输入仓库名");
         var zone = new Cascader<String>();
         zone.setOptions(List.of(new Cascader.Option<>("华东", "华东", List.of(
             new Cascader.Option<>("沪", "上海"), new Cascader.Option<>("苏", "苏州")))));
-        var qty = new PulsInputNumber();
+        var qty = new PlusInputNumber();
         qty.setValue(java.math.BigDecimal.valueOf(5));
-        var tags = new PulsInputTag();
+        var tags = new PlusInputTag();
         tags.setAutomaticColors(true);
         tags.getTags().add("优先承运");
-        var otp = new PulsInputOtp(4);
+        var otp = new PlusInputOtp(4);
         var mention = new Mention();
         mention.setSuggestions(List.of("质检员", "验收组", "仓库主管"));
         var notes = new MentionArea();
@@ -224,16 +224,16 @@ public final class OrderDesignLab {
         var box = new Button("验证消息框");
         box.setOnAction(_ -> AdminFeedback.confirm(application, "操作确认", "确认继续检查，不会写入数据。")
             .result().thenAccept(result -> AdminFeedback.notify(application, "消息框动作",
-                result.action().name(), PulsNotification.Tone.INFO)));
+                result.action().name(), PlusNotification.Tone.INFO)));
         var notification = new Button("显示应用内通知");
         notification.setOnAction(_ -> AdminFeedback.notify(application, "工作台示例",
-            "这是一条本地通知。", PulsNotification.Tone.INFO));
+            "这是一条本地通知。", PlusNotification.Tone.INFO));
         var toast = new Button("显示轻提示");
         toast.setOnAction(_ -> AdminFeedback.message(application, "凭证已核验",
-            PulsMessageToast.Tone.SUCCESS, PulsMessageToast.Position.BOTTOM_CENTER, Duration.seconds(2)));
+            PlusMessageToast.Tone.SUCCESS, PlusMessageToast.Position.BOTTOM_CENTER, Duration.seconds(2)));
         var tray = new Button("显示桌面通知");
         tray.setOnAction(_ -> new PlusTrayNotification(application.getScene().getWindow(), "商品订单管理",
-            "本地工作区的示例通知", PulsNotification.Tone.INFO).showFor(Duration.seconds(3)));
+            "本地工作区的示例通知", PlusNotification.Tone.INFO).showFor(Duration.seconds(3)));
         var loading = new Button("模拟整窗重新加载");
         loading.setOnAction(_ -> AdminFeedback.trackLoading(application, "校验工作区…", () -> {
             var complete = new CompletableFuture<Void>();

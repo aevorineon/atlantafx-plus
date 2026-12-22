@@ -4,7 +4,7 @@ import atlantafx.base.theme.PrimerDark;
 import atlantafx.orders.OrderManagementApp;
 import atlantafx.orders.scaffold.access.OrderDemoProfiles.Profile;
 import atlantafx.orders.scaffold.shell.AdminRoute;
-import io.github.aevorineon.atlantafxpuls.controls.MessageBox;
+import io.github.aevorineon.atlantafxplus.controls.MessageBox;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -36,7 +36,7 @@ public class OrderShellPolishProbe extends Application {
     @Override public void start(Stage stage) throws Exception {
         this.stage = stage;
         if (!getParameters().getRaw().isEmpty()) shots = Path.of(getParameters().getRaw().getFirst());
-        System.setProperty("puls.orders.file", Files.createTempDirectory("shell-polish-data-").resolve("work.dat").toString());
+        System.setProperty("plus.orders.file", Files.createTempDirectory("shell-polish-data-").resolve("work.dat").toString());
         app = new OrderManagementApp();
         app.start(stage);
         stage.toFront();

@@ -1,0 +1,82 @@
+.atp-table-column-summary { -fx-border-color: -color-border-default transparent transparent transparent; -fx-background-color: -color-bg-subtle; }
+.atp-table-summary-cell { -fx-text-fill: -color-fg-default; -fx-font-weight: bold; }
+.atp-table-row-details { -fx-border-color: -color-border-default transparent transparent transparent; -fx-background-color: -color-bg-subtle; }
+.atp-table-row-details > .label { -fx-text-fill: -color-fg-default; }
+.atp-table-column-filter:filtered { -fx-border-color: -color-accent-emphasis; }
+.atp-table-check-cell { -fx-alignment: center; }
+.atp-descriptions-bordered { -fx-background-color: -color-border-default; -fx-padding: 1; -fx-background-radius: 5; }
+.atp-description-cell { -fx-background-color: -color-bg-default; }
+.atp-description-label { -fx-text-fill: -color-fg-muted; -fx-font-weight: bold; }
+
+.atp-table-striped .table-row-cell:filled:odd { -fx-background-color: -color-bg-subtle; }
+.atp-table-grid .table-row-cell .table-cell { -fx-border-color: transparent -color-border-default -color-border-default transparent; }
+.atp-table .table-row-cell:plus-row-success { -fx-background-color: -color-success-muted; }
+.atp-table .table-row-cell:plus-row-warning { -fx-background-color: -color-warning-muted; }
+.atp-table .table-row-cell:plus-row-danger { -fx-background-color: -color-danger-muted; }
+.atp-table-striped .table-row-cell:filled:odd:selected,
+.atp-table .table-row-cell:plus-row-success:selected,
+.atp-table .table-row-cell:plus-row-warning:selected,
+.atp-table .table-row-cell:plus-row-danger:selected {
+    -fx-background-color: -color-accent-subtle;
+    -fx-text-background-color: -color-fg-default;
+}
+.atp-description-header { -fx-background-color: -color-bg-subtle; -fx-padding: 6 10; }
+.atp-description-accent { -fx-text-fill: -color-accent-emphasis; }
+
+/* 只读跨行跨列报表；不会替换或附加原生 TableView 皮肤。 */
+.atp-span-report {
+    -fx-background-color: -color-border-default;
+    -fx-background-radius: 4;
+    -fx-padding: 1;
+}
+.atp-span-report > .atp-span-heading {
+    -fx-background-color: -color-bg-subtle;
+    -fx-text-fill: -color-fg-default;
+    -fx-font-weight: bold;
+}
+.atp-span-report > .atp-span-cell {
+    -fx-background-color: -color-bg-default;
+    -fx-text-fill: -color-fg-default;
+}
+
+.atp-descriptions-bordered .atp-description-horizontal > .atp-description-label {
+    -fx-padding:0 5 0 0;
+    -fx-border-color:transparent -color-border-default transparent transparent;
+}
+.atp-descriptions-bordered .atp-description-vertical > .atp-description-label {
+    -fx-padding:0 0 3 0;
+    -fx-border-color:transparent transparent -color-border-default transparent;
+}
+
+/* 描述列表文档示例：仅使用当前原生主题的色板。 */
+.atp-description-demo-basic .atp-description-header { -fx-background-color: transparent; }
+.atp-description-demo-title { -fx-font-size: 1.06em; -fx-font-weight: bold; }
+.atp-description-demo-code { -fx-font-weight: bold; }
+.atp-description-demo-review {
+    -fx-background-color: -color-warning-muted;
+    -fx-text-fill: -color-fg-default;
+    -fx-background-radius: 4;
+    -fx-padding: 1 6;
+}
+.atp-description-demo-meta { -fx-text-fill: -color-fg-muted; -fx-font-size: .90em; }
+.atp-description-demo-detail, .atp-description-demo-status {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 4;
+    -fx-padding: 6 8;
+}
+
+/* 固定区使用同一组真实节点；背景避免后面的滚动内容穿透。 */
+.atp-frozen-header { -fx-background-color: -color-bg-subtle; }
+.atp-frozen-cell { -fx-background-color: -color-bg-default; }
+.atp-table-striped .table-row-cell:filled:odd > .atp-frozen-cell { -fx-background-color: -color-bg-subtle; }
+.atp-table .table-row-cell:plus-row-success > .atp-frozen-cell { -fx-background-color: -color-success-muted; }
+.atp-table .table-row-cell:plus-row-warning > .atp-frozen-cell { -fx-background-color: -color-warning-muted; }
+.atp-table .table-row-cell:plus-row-danger > .atp-frozen-cell { -fx-background-color: -color-danger-muted; }
+.table-row-cell:filled:selected > .atp-frozen-cell,
+.atp-table-striped .table-row-cell:filled:odd:selected > .atp-frozen-cell,
+.atp-table .table-row-cell:plus-row-success:selected > .atp-frozen-cell,
+.atp-table .table-row-cell:plus-row-warning:selected > .atp-frozen-cell,
+.atp-table .table-row-cell:plus-row-danger:selected > .atp-frozen-cell {
+    -fx-background-color: -color-accent-subtle;
+    -fx-text-fill: -color-fg-default;
+}

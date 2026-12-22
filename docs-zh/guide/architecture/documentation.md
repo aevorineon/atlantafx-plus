@@ -29,7 +29,7 @@ python docs-zh/check-illustrations.py
 
 ### 校验脚手架 Java 示例
 
-在 JDK 25 下编译对应模块后，运行 `python docs-zh/check-scaffold-examples.py <javac> <classpath>`。类路径包含编译好的 `order-management`、`base`、`spins`、`puls-controls`，以及匹配 JavaFX 版本的平台 JAR（Base、Graphics、Controls）。分隔符在 Windows 为分号，在 Linux/macOS 为冒号。检查脚本同时编译完整启动入口和章节中的关键片段；跑通实际窗口和数据流程仍按[自验指南](../recipes/verify.md)进行。
+在 JDK 25 下编译对应模块后，运行 `python docs-zh/check-scaffold-examples.py <javac> <classpath>`。类路径包含编译好的 `order-management`、`base`、`spins`、`plus-controls`，以及匹配 JavaFX 版本的平台 JAR（Base、Graphics、Controls）。分隔符在 Windows 为分号，在 Linux/macOS 为冒号。检查脚本同时编译完整启动入口和章节中的关键片段；跑通实际窗口和数据流程仍按[自验指南](../recipes/verify.md)进行。
 
 ## 文档约定
 

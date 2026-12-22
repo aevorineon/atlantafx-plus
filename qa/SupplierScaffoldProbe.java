@@ -33,8 +33,8 @@ public final class SupplierScaffoldProbe {
     public static void main(String[] args) throws Exception {
         var ledger = Files.createTempDirectory("qa-supplier-workbench-").resolve("workspace.dat");
         var supplierFile = ledger.resolveSibling(ledger.getFileName() + ".suppliers");
-        System.setProperty("puls.orders.file", ledger.toString());
-        if (args.length > 0) System.setProperty("puls.orders.theme", args[0]);
+        System.setProperty("plus.orders.file", ledger.toString());
+        if (args.length > 0) System.setProperty("plus.orders.theme", args[0]);
         var ready = new CountDownLatch(1);
         Platform.startup(() -> { Platform.setImplicitExit(false); ready.countDown(); });
         check(ready.await(15, TimeUnit.SECONDS), "JavaFX 未启动");
@@ -168,7 +168,7 @@ public final class SupplierScaffoldProbe {
     }
 
     private static void screenshot(String name) throws Exception {
-        var output = System.getProperty("puls.qa.supplier-screens");
+        var output = System.getProperty("plus.qa.supplier-screens");
         if (output == null) return;
         fx(() -> {
             stage.getScene().getRoot().applyCss();

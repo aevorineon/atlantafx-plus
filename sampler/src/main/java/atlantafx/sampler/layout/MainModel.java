@@ -6,10 +6,10 @@ import atlantafx.sampler.event.DefaultEventBus;
 import atlantafx.sampler.event.NavEvent;
 import atlantafx.sampler.layout.NavTree.Item;
 import atlantafx.sampler.page.Page;
-import atlantafx.sampler.page.puls.PulsFeedbackPage;
-import atlantafx.sampler.page.puls.PulsChartPage;
-import atlantafx.sampler.page.puls.PulsPage;
-import atlantafx.sampler.page.puls.PulsPages;
+import atlantafx.sampler.page.plus.PlusFeedbackPage;
+import atlantafx.sampler.page.plus.PlusChartPage;
+import atlantafx.sampler.page.plus.PlusPage;
+import atlantafx.sampler.page.plus.PlusPages;
 import atlantafx.sampler.page.components.*;
 import atlantafx.sampler.page.general.*;
 import atlantafx.sampler.page.showcase.BlueprintsPage;
@@ -175,25 +175,25 @@ public class MainModel {
             NAV_TREE.get(OverviewPage.class)
         );
 
-        var puls = NavTree.Item.group("Puls", new FontIcon(Material2OutlinedAL.EXTENSION));
-        puls.getChildren().add(NAV_TREE.get(PulsPage.class));
-        puls.getChildren().add(NAV_TREE.get(PulsChartPage.class));
-        for (PulsPages.Category category : PulsPages.Category.values()) {
+        var plus = NavTree.Item.group("Plus", new FontIcon(Material2OutlinedAL.EXTENSION));
+        plus.getChildren().add(NAV_TREE.get(PlusPage.class));
+        plus.getChildren().add(NAV_TREE.get(PlusChartPage.class));
+        for (PlusPages.Category category : PlusPages.Category.values()) {
             var pageGroup = NavTree.Item.group(category.navLabel(), new FontIcon(Material2OutlinedAL.LIST_ALT));
-            pageGroup.getChildren().setAll(PulsPages.entries().stream()
+            pageGroup.getChildren().setAll(PlusPages.entries().stream()
                 .filter(entry -> entry.category() == category)
                 .map(entry -> NAV_TREE.get(entry.pageClass()))
                 .toList());
-            if (category == PulsPages.Category.MEDIA) {
-                pageGroup.getChildren().add(NAV_TREE.get(PulsFeedbackPage.class));
+            if (category == PlusPages.Category.MEDIA) {
+                pageGroup.getChildren().add(NAV_TREE.get(PlusFeedbackPage.class));
             }
-            puls.getChildren().add(pageGroup);
+            plus.getChildren().add(pageGroup);
         }
-        puls.setExpanded(true);
+        plus.setExpanded(true);
 
         var root = NavTree.Item.root();
         root.getChildren().setAll(
-            puls,
+            plus,
             general,
             containers,
             dataDisplay,
@@ -213,14 +213,14 @@ public class MainModel {
     public static Map<Class<? extends Page>, NavTree.Item> createNavItems() {
         var map = new HashMap<Class<? extends Page>, NavTree.Item>();
 
-        map.put(PulsPage.class, NavTree.Item.page("Overview", PulsPage.class, "Puls 扩展", "控件总览", "index"));
-        map.put(PulsChartPage.class, NavTree.Item.page(PulsChartPage.NAME, PulsChartPage.class,
-            "清晰分析", "图表", "统计", "趋势", "chart", "statistics", "Puls"));
-        map.put(PulsFeedbackPage.class, NavTree.Item.page("Feedback Gallery", PulsFeedbackPage.class,
-            "反馈效果", "反馈示例", "Puls", "message", "notification", "modal", "popover", "confirm", "tour"));
-        for (PulsPages.Entry entry : PulsPages.entries()) {
+        map.put(PlusPage.class, NavTree.Item.page("Overview", PlusPage.class, "Plus 扩展", "控件总览", "index"));
+        map.put(PlusChartPage.class, NavTree.Item.page(PlusChartPage.NAME, PlusChartPage.class,
+            "清晰分析", "图表", "统计", "趋势", "chart", "statistics", "Plus"));
+        map.put(PlusFeedbackPage.class, NavTree.Item.page("Feedback Gallery", PlusFeedbackPage.class,
+            "反馈效果", "反馈示例", "Plus", "message", "notification", "modal", "popover", "confirm", "tour"));
+        for (PlusPages.Entry entry : PlusPages.entries()) {
             map.put(entry.pageClass(), NavTree.Item.page(entry.navLabel(), entry.pageClass(),
-                entry.id(), entry.label(), entry.category().label(), entry.category().navLabel(), "Puls 扩展"));
+                entry.id(), entry.label(), entry.category().label(), entry.category().navLabel(), "Plus 扩展"));
         }
 
         // 常规

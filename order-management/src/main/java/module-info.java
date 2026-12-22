@@ -5,7 +5,7 @@ module atlantafx.orders {
     requires java.desktop;
     requires atlantafx.base;
     requires atlantafx.spins;
-    requires io.github.aevorineon.atlantafxpuls.controls;
+    requires io.github.aevorineon.atlantafxplus.controls;
     requires java.prefs;
 
     exports atlantafx.orders;

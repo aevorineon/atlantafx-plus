@@ -35,7 +35,7 @@ score.setAccessibleText("回访评分，满分五分");
 
 ## 下一步
 
-[PulsForm 验证表单](puls-form.md) · [PLUS 组件总览](index.md)
+[PlusForm 验证表单](plus-form.md) · [PLUS 组件总览](index.md)
 
 ## 业务接入与排查
 

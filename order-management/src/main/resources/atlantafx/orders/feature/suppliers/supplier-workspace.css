@@ -10,7 +10,7 @@
     -fx-background-color: transparent;
     -fx-padding: 0;
 }
-.suppliers-form-scroll .puls-form { -fx-padding: 3 6 3 0; }
+.suppliers-form-scroll .plus-form { -fx-padding: 3 6 3 0; }
 .supplier-status {
     -fx-padding: 2 8;
     -fx-background-radius: 30;

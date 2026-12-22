@@ -2,7 +2,7 @@ from pathlib import Path
 import re, subprocess, tempfile, sys
 root=Path.cwd()
 out=root/'docs-zh/guide/plus'
-source_dir=root/'puls-controls/src/main/java/io/github/aevorineon/atlantafxpuls/controls'
+source_dir=root/'plus-controls/src/main/java/io/github/aevorineon/atlantafxplus/controls'
 def slug(name):
     return re.sub(r'(?<!^)(?=[A-Z])','-',name).lower()
 files=[p for p in sorted(source_dir.glob('*.java')) if re.search(r'^public (?:abstract |final |sealed )?(?:class|enum|record|interface)\b',p.read_text(encoding='utf-8'),re.M)]
@@ -18,7 +18,7 @@ names=[
     (slug(f.stem), re.search(r'\x60\x60\x60java\n([\s\S]*?)\x60\x60\x60',(out/(slug(f.stem)+'.md')).read_text(encoding='utf-8')).group(1))
     for f in files
 ]
-imports="""import io.github.aevorineon.atlantafxpuls.controls.*;
+imports="""import io.github.aevorineon.atlantafxplus.controls.*;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.DayOfWeek;
@@ -43,7 +43,7 @@ for name,code in names:
         params+=', TableView<String> table, TableColumn<String, String> amountColumn'
     parts.append(f'  static void {name.replace("-","_")}({params}) {{\n{code}\n  }}\n')
 parts.append('}\n')
-with tempfile.TemporaryDirectory(prefix='puls-doc-smoke-') as dest:
+with tempfile.TemporaryDirectory(prefix='plus-doc-smoke-') as dest:
     path=Path(dest)/'PlusDocumentationSmoke.java'
     path.write_text(''.join(parts),encoding='utf-8')
     subprocess.run([sys.argv[1],'-encoding','UTF-8','--release','25','-cp',sys.argv[2],'-d',dest,str(path)],check=True)

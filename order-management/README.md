@@ -40,14 +40,14 @@ mvn -Porders -DskipTests compile
 bash qa/run-order-layout.sh
 ```
 
-探针使用临时台账与临时偏好，不需要打开个人订单。需要保留示例截图，可按需设置 `PULS_QA_SCREENS`。该检查不替代目标 Windows 真机的字体、缩放与窗口行为验收。
+探针使用临时台账与临时偏好，不需要打开个人订单。需要保留示例截图，可按需设置 `PLUS_QA_SCREENS`。该检查不替代目标 Windows 真机的字体、缩放与窗口行为验收。
 
 ## 隔离、备份与边界
 
-默认业务文件位于用户主目录的 `.atlantafx-puls/orders/`。任选新的测试数据路径可避免读写旧版台账：
+默认业务文件位于用户主目录的 `.atlantafx-plus/orders/`。任选新的测试数据路径可避免读写旧版台账：
 
 ```powershell
-$env:PULS_ORDERS_FILE = Join-Path $env:LOCALAPPDATA 'AtlantaFXPuls\test-workspace.dat'
+$env:PLUS_ORDERS_FILE = Join-Path $env:LOCALAPPDATA 'AtlantaFXPlus\test-workspace.dat'
 mvn -Porders javafx:run
 ```
 

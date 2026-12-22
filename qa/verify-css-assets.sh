@@ -8,7 +8,7 @@ case "$("$compiler" --version)" in
     1.54.5|1.54.5\ *) ;;
     *) echo "Use the official Dart Sass 1.54.5 binary (set SASS_BIN)." >&2; exit 2 ;;
 esac
-temp="$(mktemp -d "${TMPDIR:-/tmp}/puls-css.XXXXXXXX")"
+temp="$(mktemp -d "${TMPDIR:-/tmp}/plus-css.XXXXXXXX")"
 trap 'rm -rf -- "$temp"' EXIT
 
 names=(

@@ -32,7 +32,7 @@ Descriptions 五种映射均可运行：基础（标题和额外操作）；大�
 
 ### 值可见性复验
 
-描述网格和单元的最小高度都使用当前宽度的自然内容高度，而不是只留单元内边距。窄窗口内由页面的 ScrollPane 负责滚动；重排继续保留已有值节点、焦点和输入。实际启动采样器后检查的不只是场景节点：`qa/DescriptionsSamplerVisibilityProbe.java` 进入 Puls → Tables & Descriptions → Descriptions，逐一检查皮肤字形的屏幕像素及输入状态，并验证只读跨行列报表也能在真实页出现。
+描述网格和单元的最小高度都使用当前宽度的自然内容高度，而不是只留单元内边距。窄窗口内由页面的 ScrollPane 负责滚动；重排继续保留已有值节点、焦点和输入。实际启动采样器后检查的不只是场景节点：`qa/DescriptionsSamplerVisibilityProbe.java` 进入 Plus → Tables & Descriptions → Descriptions，逐一检查皮肤字形的屏幕像素及输入状态，并验证只读跨行列报表也能在真实页出现。
 
 ### 固定列 API 的条件
 
@@ -64,7 +64,7 @@ Descriptions 五种映射均可运行：基础（标题和额外操作）；大�
 
 ## 从截图复现一次筛选与汇总
 
-1. 在 Sampler 打开 **Puls → Tables & Descriptions → Table**。建立三个稳定业务键，先选择或勾选其中一个，再按金额排序。
+1. 在 Sampler 打开 **Plus → Tables & Descriptions → Table**。建立三个稳定业务键，先选择或勾选其中一个，再按金额排序。
 2. 列头选「可售」，核对数据行、筛选计数和汇总范围一致；清除筛选后恢复原始记录。使用 `matchingItems()` 为筛选后的总额提供数据。
 3. 把表格拉窄，确认需要固定的前后缀列仍可操作。如果宿主宽度已不足，检查 `pinsActiveProperty()` 并处理自然退化；不要通过隐藏必要列伪造固定成功。
 4. 刷新时替换行对象但保留同一 SKU，核对选择或展开仍落在同一个键上。再测试完全无关的数据集，按业务意图清空历史勾选或展开状态。

@@ -51,19 +51,19 @@ public final class OrderScaffoldLayoutProbe {
     private static Robot robot;
 
     public static void main(String[] args) throws Exception {
-        Path work = Files.createTempDirectory("puls-order-scaffold-layout-");
+        Path work = Files.createTempDirectory("plus-order-scaffold-layout-");
         Path ledger = work.resolve("workspace.dat");
         var store = OrderStore.open(ledger);
         var product = store.products().getFirst();
         store.createDraft("布局检查客户", "仅用于界面验收的备注。".repeat(35), Map.of(product.sku(), 1));
         byte[] before = Files.readAllBytes(ledger);
-        System.setProperty("puls.orders.file", ledger.toString());
-        System.setProperty("puls.admin.config", Files.writeString(work.resolve("override.properties"), "").toString());
+        System.setProperty("plus.orders.file", ledger.toString());
+        System.setProperty("plus.admin.config", Files.writeString(work.resolve("override.properties"), "").toString());
         System.setProperty("java.util.prefs.userRoot", Files.createDirectory(work.resolve("preferences")).toString());
         var init = new FutureTask<>(() -> { Platform.setImplicitExit(false); return null; });
         Platform.startup(init);
         init.get(25, TimeUnit.SECONDS);
-        final String only = System.getProperty("puls.qa.layout.case", "");
+        final String only = System.getProperty("plus.qa.layout.case", "");
         int checkedModes = 0;
         try {
             fx(() -> {
@@ -328,7 +328,7 @@ public final class OrderScaffoldLayoutProbe {
     }
 
     private static void capture(Window window, String name) throws Exception {
-        var target = System.getProperty("puls.qa.screens", "");
+        var target = System.getProperty("plus.qa.screens", "");
         if (target.isBlank()) return;
         var rendered = fx(() -> window.getScene().snapshot(null));
         var image = new BufferedImage((int)rendered.getWidth(), (int)rendered.getHeight(), BufferedImage.TYPE_INT_ARGB);

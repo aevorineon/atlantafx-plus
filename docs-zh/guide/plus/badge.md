@@ -39,7 +39,7 @@ badge.setCount(12);
 
 ## 下一步
 
-[PulsNotification 应用内通知卡片](puls-notification.md) · [PLUS 组件总览](index.md)
+[PlusNotification 应用内通知卡片](plus-notification.md) · [PLUS 组件总览](index.md)
 
 ## 公开签名
 

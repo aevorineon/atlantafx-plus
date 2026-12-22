@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 import atlantafx.base.theme.*;
-import io.github.aevorineon.atlantafxpuls.controls.*;
-import io.github.aevorineon.atlantafxpuls.samples.TableDocExamples;
+import io.github.aevorineon.atlantafxplus.controls.*;
+import io.github.aevorineon.atlantafxplus.samples.TableDocExamples;
 import javafx.application.*;
 import javafx.geometry.*;
 import javafx.scene.*;

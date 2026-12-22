@@ -33,20 +33,20 @@ import atlantafx.orders.domain.OrderStore;
 import atlantafx.orders.domain.OrderStore.Order;
 import atlantafx.orders.domain.OrderStore.Status;
 import atlantafx.spins.DoubleArcSpin;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaDescriptions;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaSpanReport;
-import io.github.aevorineon.atlantafxpuls.controls.AtlantaTable;
-import io.github.aevorineon.atlantafxpuls.controls.Badge;
-import io.github.aevorineon.atlantafxpuls.controls.Countdown;
-import io.github.aevorineon.atlantafxpuls.controls.Popconfirm;
-import io.github.aevorineon.atlantafxpuls.controls.PulsForm;
-import io.github.aevorineon.atlantafxpuls.controls.PulsInputOtp;
-import io.github.aevorineon.atlantafxpuls.controls.PulsLoading;
-import io.github.aevorineon.atlantafxpuls.controls.PulsMessageToast;
-import io.github.aevorineon.atlantafxpuls.controls.PulsNotification;
-import io.github.aevorineon.atlantafxpuls.controls.Rate;
-import io.github.aevorineon.atlantafxpuls.controls.Statistic;
-import io.github.aevorineon.atlantafxpuls.controls.Timeline;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaDescriptions;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaSpanReport;
+import io.github.aevorineon.atlantafxplus.controls.AtlantaTable;
+import io.github.aevorineon.atlantafxplus.controls.Badge;
+import io.github.aevorineon.atlantafxplus.controls.Countdown;
+import io.github.aevorineon.atlantafxplus.controls.Popconfirm;
+import io.github.aevorineon.atlantafxplus.controls.PlusForm;
+import io.github.aevorineon.atlantafxplus.controls.PlusInputOtp;
+import io.github.aevorineon.atlantafxplus.controls.PlusLoading;
+import io.github.aevorineon.atlantafxplus.controls.PlusMessageToast;
+import io.github.aevorineon.atlantafxplus.controls.PlusNotification;
+import io.github.aevorineon.atlantafxplus.controls.Rate;
+import io.github.aevorineon.atlantafxplus.controls.Statistic;
+import io.github.aevorineon.atlantafxplus.controls.Timeline;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.Instant;
@@ -363,7 +363,7 @@ final class OrderOperations {
         if (loading) return;
         loading = true;
         reload.setDisable(true);
-        var mask = PulsLoading.show(content, new PulsLoading.Options("正在读取工作区…", true, DoubleArcSpin::create,
+        var mask = PlusLoading.show(content, new PlusLoading.Options("正在读取工作区…", true, DoubleArcSpin::create,
             null, null, null));
         var task = new Task<ReadState>() {
             @Override protected ReadState call() throws IOException {
@@ -508,9 +508,9 @@ final class OrderOperations {
                 clipboard.putString(text);
                 if (!Clipboard.getSystemClipboard().setContent(clipboard))
                     throw new IllegalStateException("未写入系统剪贴板。");
-                toast("拣货单已复制", PulsMessageToast.Tone.SUCCESS);
+                toast("拣货单已复制", PlusMessageToast.Tone.SUCCESS);
             } catch (RuntimeException error) {
-                toast("无法复制到剪贴板。", PulsMessageToast.Tone.DANGER);
+                toast("无法复制到剪贴板。", PlusMessageToast.Tone.DANGER);
             }
         });
         return AdminSurfaces.panel(new VBox(8, label("拣货清单", "orders-section"), selectable, copy));
@@ -536,7 +536,7 @@ final class OrderOperations {
         priority.getItems().setAll(Priority.values());
         priority.setValue(plan == null ? Priority.REGULAR : plan.priority());
 
-        var form = new PulsForm();
+        var form = new PlusForm();
         form.setLabelWidth(98);
         form.addField("date", "履约日期", date, () -> date.getValue() == null || date.getValue().isBefore(LocalDate.now()) ? "选择今天或之后的日期。" : null);
         form.addField("worker", "备货负责人", worker, () -> worker.getText().isBlank() || worker.getText().strip().length() > 60 ? "录入 1–60 字的姓名。" : null);
@@ -563,7 +563,7 @@ final class OrderOperations {
                 ask.setOnConfirm(() -> action(() -> operations.withdrawSchedule(row.order.id(), plan), "履约安排已撤销", false));
             });
         });
-        var code = new PulsInputOtp(4);
+        var code = new PlusInputOtp(4);
         code.setValidator((value, index) -> value.matches("[0-9A-Fa-f]"));
         code.setId("operations-label-suffix");
         code.setAccessibleText("实物标签订单号后四位");
@@ -611,7 +611,7 @@ final class OrderOperations {
         note.setPromptText("记录反馈要点，不要填入联系方式等个人数据");
         note.setPrefRowCount(3);
         note.setWrapText(true);
-        var form = new PulsForm();
+        var form = new PlusForm();
         form.setLabelWidth(98);
         form.addField("outcome", "回访结果", outcome, () -> outcome.getValue() == null ? "请选择回访结果。" : null);
         form.addField("rating", "满意度", rating, () -> outcome.getValue() == Outcome.REACHED && rating.getValue() == 0 ? "已回访需选择 1–5 星。" : null);
@@ -679,13 +679,13 @@ final class OrderOperations {
             access.require(OPERATIONS_WRITE.capability());
             operation.run();
         } catch (IOException | IllegalArgumentException | IllegalStateException | AccessDeniedException error) {
-            toast(message(error), PulsMessageToast.Tone.DANGER);
+            toast(message(error), PlusMessageToast.Tone.DANGER);
             return;
         }
         // 光标、物理剪贴板、通知均不参与数据事务；不在原子写入前发成功提示。
         refresh();
         if (desktop) desktopReminder.accept("订单交接复核", success);
-        else PulsNotification.install(surface).show("履约与售后", success);
+        else PlusNotification.install(surface).show("履约与售后", success);
     }
 
     private static String message(Exception error) {
@@ -693,8 +693,8 @@ final class OrderOperations {
         return value == null || value.isBlank() ? "操作未完成，请重试。" : value;
     }
 
-    private void toast(String text, PulsMessageToast.Tone tone) {
-        if (view.getScene() != null) PulsMessageToast.show(view, text, tone, PulsMessageToast.Position.TOP_CENTER, Duration.seconds(4));
+    private void toast(String text, PlusMessageToast.Tone tone) {
+        if (view.getScene() != null) PlusMessageToast.show(view, text, tone, PlusMessageToast.Position.TOP_CENTER, Duration.seconds(4));
     }
 
     private static Label label(String text, String style) { return OrderManagementApp.label(text, style); }

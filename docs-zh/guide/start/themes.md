@@ -6,16 +6,16 @@ AtlantaFX 主题使用一套语义查询色，PLUS 组件消费相同的角色�
 
 ```java
 ThemeManager.instance().setTheme(new PrimerLight());
-PulsStyles.install(scene);
+PlusStyles.install(scene);
 themeButton.setOnAction(event ->
     ThemeManager.instance().setTheme(new ScaffoldThemes.MidnightBlue()));
 ```
 
-以上代码在 JavaFX 线程执行，需导入 `atlantafx.base.theme.ThemeManager`、`PrimerLight`、`ScaffoldThemes`，以及 `io.github.aevorineon.atlantafxpuls.controls.PulsStyles`。原有 AtlantaFX 带 Primer、Nord 和 Cupertino 的亮／暗方案，以及 Dracula；项目另附清透日常、专注绿洲、琥珀复核、深海夜航、石墨夜幕、雾蓝晨光，合计 13 套。可在 Sampler 实际切换，也可在工作台个人设置预览并保存。
+以上代码在 JavaFX 线程执行，需导入 `atlantafx.base.theme.ThemeManager`、`PrimerLight`、`ScaffoldThemes`，以及 `io.github.aevorineon.atlantafxplus.controls.PlusStyles`。原有 AtlantaFX 带 Primer、Nord 和 Cupertino 的亮／暗方案，以及 Dracula；项目另附清透日常、专注绿洲、琥珀复核、深海夜航、石墨夜幕、雾蓝晨光，合计 13 套。可在 Sampler 实际切换，也可在工作台个人设置预览并保存。
 
 ## 让一个模块拥有局部样式
 
-将样式挂在目标模块的根节点上，保持导航或其他窗口不受影响。`PulsStyles.install(scene)` 与 `PulsStyles.install(parent)` 分别作用于场景和父节点。使用现成的 `PulsStyles.Area` 常量指定所需分类；不需要自建同名全局主题。在业务样式中优先用 `-color-bg-overlay`、`-color-fg-default`、`-color-border-default` 等语义查询色。
+将样式挂在目标模块的根节点上，保持导航或其他窗口不受影响。`PlusStyles.install(scene)` 与 `PlusStyles.install(parent)` 分别作用于场景和父节点。使用现成的 `PlusStyles.Area` 常量指定所需分类；不需要自建同名全局主题。在业务样式中优先用 `-color-bg-overlay`、`-color-fg-default`、`-color-border-default` 等语义查询色。
 
 ```css
 .orders-help-panel {

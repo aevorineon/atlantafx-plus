@@ -78,7 +78,7 @@ public abstract class OutlinePage extends StackPane implements Page {
         getChildren().setAll(pageBody);
     }
 
-    /** Puls 页面可在窄窗口下收起右侧目录，并为正文保留安全的宽度上限。 */
+    /** Plus 页面可在窄窗口下收起右侧目录，并为正文保留安全的宽度上限。 */
     protected void enableResponsiveContent() {
         setMinWidth(0);
         scrollPane.setMinWidth(0);
@@ -89,7 +89,7 @@ public abstract class OutlinePage extends StackPane implements Page {
         // 示例较多时，单独滚动右侧目录，末尾的 API 入口仍可到达。
         outline.setMinWidth(0);
         var right = new ScrollPane(outline);
-        right.setId("puls-outline-scroll");
+        right.setId("plus-outline-scroll");
         right.setFitToWidth(true);
         right.setHbarPolicy(NEVER);
         right.setVbarPolicy(AS_NEEDED);

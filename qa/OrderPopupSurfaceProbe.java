@@ -31,14 +31,14 @@ public final class OrderPopupSurfaceProbe {
     private static String themeKey;
 
     public static void main(String[] args) throws Exception {
-        var directory = Files.createTempDirectory("puls-popup-qa-");
+        var directory = Files.createTempDirectory("plus-popup-qa-");
         var workspace = directory.resolve("workspace.dat");
         OrderStore.open(workspace);
-        System.setProperty("puls.orders.file", workspace.toString());
+        System.setProperty("plus.orders.file", workspace.toString());
         var theme = args.length == 0 ? "Primer Light" : args[0];
-        System.setProperty("puls.orders.theme", theme);
+        System.setProperty("plus.orders.theme", theme);
         themeKey = args.length < 2 ? "light" : args[1];
-        output = System.getProperty("puls.qa.screens") == null ? null : Path.of(System.getProperty("puls.qa.screens"));
+        output = System.getProperty("plus.qa.screens") == null ? null : Path.of(System.getProperty("plus.qa.screens"));
         var ready = new FutureTask<>(() -> { Platform.setImplicitExit(false); return null; });
         Platform.startup(ready);
         ready.get(20, TimeUnit.SECONDS);

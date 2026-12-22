@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-import io.github.aevorineon.atlantafxpuls.controls.Transfer;
+import io.github.aevorineon.atlantafxplus.controls.Transfer;
 import java.util.List;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -25,7 +25,7 @@ public class TransferFilterProbe extends Application {
             left.setText("荔枝");left.clear();
             var after=List.copyOf(control.getAvailableSelectionModel().getSelectedItems());
             need(before.equals(List.of("番茄","荔枝")),"初始多选");
-            if(Boolean.getBoolean("puls.transfer.baseline")) {
+            if(Boolean.getBoolean("plus.transfer.baseline")) {
                 need(!after.equals(before),"旧版问题没有复现");
                 System.out.println("TRANSFER REPRO prior: "+before+" -> "+after);
             } else {

@@ -13,10 +13,10 @@ case "$(uname -s):$(uname -m)" in
     *) echo "请在 Linux 或 macOS 运行此脚本；Windows 可直接运行 Java 探针。" >&2; exit 2 ;;
 esac
 modules=()
-for name in base puls-controls; do
+for name in base plus-controls; do
     built="$PWD/$name/target/classes"
     [[ -f "$built/module-info.class" ]] || {
-        echo "请先运行 mvn -pl styles,base,puls-controls -am compile。" >&2
+        echo "请先运行 mvn -pl styles,base,plus-controls -am compile。" >&2
         exit 2
     }
     modules+=("$built")
@@ -27,6 +27,6 @@ for name in base graphics controls; do
     modules+=("$jar")
 done
 path="$(IFS=:; echo "${modules[*]}")"
-exec java -Dprism.order=sw "-Dglass.gtk.uiScale=${PULS_QA_SCALE:-1}" \
+exec java -Dprism.order=sw "-Dglass.gtk.uiScale=${PLUS_QA_SCALE:-1}" \
     --enable-native-access=javafx.graphics --module-path "$path" \
-    --add-modules atlantafx.base,io.github.aevorineon.atlantafxpuls.controls qa/ScaffoldGeometryProbe.java
+    --add-modules atlantafx.base,io.github.aevorineon.atlantafxplus.controls qa/ScaffoldGeometryProbe.java

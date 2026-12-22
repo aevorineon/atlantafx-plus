@@ -17,12 +17,12 @@ for name in base graphics controls; do
     [[ -f "$jar" ]] || { echo "Run mvn -Porders -DskipTests compile first; missing $jar" >&2; exit 2; }
     fx_modules+=("$jar")
 done
-for mod in base puls-controls spins order-management; do
+for mod in base plus-controls spins order-management; do
     [[ -d "$mod/target/classes" ]] || { echo "Run mvn -Porders -DskipTests compile first." >&2; exit 2; }
 done
 fx="$(IFS=:; echo "${fx_modules[*]}")"
-cp=base/target/classes:puls-controls/target/classes:spins/target/classes:order-management/target/classes
+cp=base/target/classes:plus-controls/target/classes:spins/target/classes:order-management/target/classes
 options=()
-if [[ -n "${PULS_QA_SCREENS:-}" ]]; then options+=("-Dpuls.qa.screens=$PULS_QA_SCREENS"); fi
+if [[ -n "${PLUS_QA_SCREENS:-}" ]]; then options+=("-Dplus.qa.screens=$PLUS_QA_SCREENS"); fi
 exec java "${options[@]}" --module-path "$fx" --add-modules javafx.controls,java.desktop \
     --enable-native-access=javafx.graphics -cp "$cp" qa/OrderScaffoldLayoutProbe.java

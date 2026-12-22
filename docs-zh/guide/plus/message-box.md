@@ -42,7 +42,7 @@ session.result().thenAccept(result -> {
 
 ## 下一步
 
-[PulsMessageToast 九方向轻消息](puls-message-toast.md) · [Popconfirm 气泡确认](popconfirm.md) · [弹框结果、验证与关闭原因](messagebox-recipes.md) · [PLUS 组件总览](index.md)
+[PlusMessageToast 九方向轻消息](plus-message-toast.md) · [Popconfirm 气泡确认](popconfirm.md) · [弹框结果、验证与关闭原因](messagebox-recipes.md) · [PLUS 组件总览](index.md)
 
 ## 公开签名
 

@@ -35,7 +35,7 @@ public final class OrderDetailSpacingProbe {
     private static Robot robot;
 
     public static void main(String[] args) throws Exception {
-        Path directory = Files.createTempDirectory("puls-order-detail-layout-");
+        Path directory = Files.createTempDirectory("plus-order-detail-layout-");
         Path ledger = directory.resolve("workspace.dat");
         OrderStore store = OrderStore.open(ledger);
         var lines = new LinkedHashMap<String, Integer>();
@@ -43,7 +43,7 @@ public final class OrderDetailSpacingProbe {
         String note = "此处是用于核对详情布局的长订单备注。".repeat(38);
         store.createDraft("边距验收客户", note, lines);
         byte[] original = Files.readAllBytes(ledger);
-        System.setProperty("puls.orders.file", ledger.toString());
+        System.setProperty("plus.orders.file", ledger.toString());
         var init = new FutureTask<>(() -> { Platform.setImplicitExit(false); return null; });
         Platform.startup(init);
         init.get(20, TimeUnit.SECONDS);
@@ -130,7 +130,7 @@ public final class OrderDetailSpacingProbe {
                 && !lines.getBorder().getStrokes().isEmpty(), "商品明细表缺少自身边框");
         }
         Bounds outer = bounds(pane);
-        var description = (io.github.aevorineon.atlantafxpuls.controls.AtlantaDescriptions) find(window, "#" + id);
+        var description = (io.github.aevorineon.atlantafxplus.controls.AtlantaDescriptions) find(window, "#" + id);
         check(!description.isBordered(), "已描边的信息组内部不应再套描述网格边框");
         Bounds content = bounds(description);
         check(content.getMinX() >= outer.getMinX() + 17 && outer.getMaxX() - content.getMaxX() >= 17,
@@ -156,7 +156,7 @@ public final class OrderDetailSpacingProbe {
     }
 
     private static void capture(Window w, String name, Theme theme) throws java.io.IOException {
-        String output = System.getProperty("puls.qa.screens", "");
+        String output = System.getProperty("plus.qa.screens", "");
         if (output.isBlank()) return;
         Path folder = Files.createDirectories(Path.of(output));
         var view = w.getScene().snapshot(null);

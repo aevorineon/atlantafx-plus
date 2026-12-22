@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
-import io.github.aevorineon.atlantafxpuls.controls.Cascader;
-import io.github.aevorineon.atlantafxpuls.controls.Mention;
-import io.github.aevorineon.atlantafxpuls.samples.ChoiceDocExamples;
+import io.github.aevorineon.atlantafxplus.controls.Cascader;
+import io.github.aevorineon.atlantafxplus.controls.Mention;
+import io.github.aevorineon.atlantafxplus.samples.ChoiceDocExamples;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import javafx.animation.PauseTransition;
@@ -32,7 +32,7 @@ public class ChoiceLayoutProbe extends Application {
             for(var sample:ChoiceDocExamples.examples(group)){
                 Node page=sample.preview().get();mount(page);count++;
                 if(group.equals("transfer") && sample.id().equals("virtual-scroll")) {
-                    var transfer=(io.github.aevorineon.atlantafxpuls.controls.Transfer<?>)page.lookup(".puls-transfer");
+                    var transfer=(io.github.aevorineon.atlantafxplus.controls.Transfer<?>)page.lookup(".plus-transfer");
                     var list=transfer.getAvailableList();
                     need(list.getItems().size()==10000&&list.getFixedCellSize()==28
                         &&list.lookupAll(".list-cell").size()<100,"穿梭列表未保持实际虚拟化与配置行高");
@@ -87,7 +87,7 @@ public class ChoiceLayoutProbe extends Application {
         });
     }
     private void multiline(){
-        var mention=new io.github.aevorineon.atlantafxpuls.controls.MentionArea();
+        var mention=new io.github.aevorineon.atlantafxplus.controls.MentionArea();
         mention.setSuggestions(List.of("陈一","白羽"));
         mount(mention);
         mention.getEditor().requestFocus();

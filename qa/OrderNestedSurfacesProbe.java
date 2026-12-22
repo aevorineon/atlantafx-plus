@@ -42,9 +42,9 @@ public final class OrderNestedSurfacesProbe {
     private static final String PICKER_CONTROL = "#order-bulk-transfer";
 
     public static void main(String[] args) throws Exception {
-        Path folder = Files.createTempDirectory("puls-orders-nested-surfaces-");
+        Path folder = Files.createTempDirectory("plus-orders-nested-surfaces-");
         Path file = folder.resolve("workspace.dat");
-        System.setProperty("puls.orders.file", file.toString());
+        System.setProperty("plus.orders.file", file.toString());
         List<Theme> themes = new ArrayList<>(ScaffoldThemes.all());
         themes.addAll(List.of(new PrimerLight(), new PrimerDark(), new NordLight(), new NordDark(),
             new CupertinoLight(), new CupertinoDark(), new Dracula()));

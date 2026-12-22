@@ -5,7 +5,7 @@ import atlantafx.base.theme.ScaffoldThemes;
 import atlantafx.orders.OrderManagementApp;
 import atlantafx.orders.domain.OrderStore;
 import atlantafx.orders.scaffold.access.OrderDemoProfiles.Profile;
-import io.github.aevorineon.atlantafxpuls.controls.TableColumnFilter;
+import io.github.aevorineon.atlantafxplus.controls.TableColumnFilter;
 import java.awt.image.BufferedImage;
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -43,7 +43,7 @@ public final class OrderOperationsReportPolishProbe {
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("orders-ops-polish-");
         Path ledger = dir.resolve("workspace.dat");
-        System.setProperty("puls.orders.file", ledger.toString());
+        System.setProperty("plus.orders.file", ledger.toString());
         var store = OrderStore.open(ledger);
         store.createProduct("FLOW-QA", "虚构库存样品", BigDecimal.valueOf(12), 9);
         var order = store.createDraft("验收客户甲", "", Map.of("FLOW-QA", 1));
@@ -167,7 +167,7 @@ public final class OrderOperationsReportPolishProbe {
     }
 
     private static void snapshot(String name) throws Exception {
-        String output = System.getProperty("puls.qa.screens");
+        String output = System.getProperty("plus.qa.screens");
         if (output == null) return;
         Thread.sleep(200);
         var image = fx(() -> window.getScene().snapshot(null));

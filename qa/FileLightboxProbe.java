@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 import atlantafx.base.theme.PrimerLight;
-import io.github.aevorineon.atlantafxpuls.controls.ImageViewPane;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStyles;
-import io.github.aevorineon.atlantafxpuls.samples.MediaDocExamples;
+import io.github.aevorineon.atlantafxplus.controls.ImageViewPane;
+import io.github.aevorineon.atlantafxplus.controls.PlusStyles;
+import io.github.aevorineon.atlantafxplus.samples.MediaDocExamples;
 import java.io.File;
 import java.nio.file.Path;
 import javafx.animation.PauseTransition;
@@ -40,8 +40,8 @@ public final class FileLightboxProbe extends Application {
         preview=e.preview().get();
         host=new AnchorPane(preview);
         AnchorPane.setTopAnchor(preview,18d); AnchorPane.setLeftAnchor(preview,18d); AnchorPane.setRightAnchor(preview,18d);
-        stage.setTitle("Puls 文件图片预览实窗");
-        var scene=new Scene(host,1024,720);PulsStyles.install(scene);
+        stage.setTitle("Plus 文件图片预览实窗");
+        var scene=new Scene(host,1024,720);PlusStyles.install(scene);
         stage.setScene(scene);stage.setX(160);stage.setY(90);stage.show();stage.toFront();mouse=new Robot();
         follow(0,
             ()->click(here("#workspace-preview-selected")),
@@ -59,7 +59,7 @@ public final class FileLightboxProbe extends Application {
                     "宽屏工具条规格 "+railAtOpen);
                 need(Math.abs(extent.getMaxY()-railAtOpen.getMaxY()-18)<2,"宽屏底边距离");
                 need(bounds(here(".ap-image-viewport")).getMaxY()<=railAtOpen.getMinY()+1,"图片区域不应占用工具条");
-                Path screenshots=Path.of(System.getProperty("puls.qa.screenshots","."));
+                Path screenshots=Path.of(System.getProperty("plus.qa.screenshots","."));
                 capture(screenshots.resolve("file-lightbox-1024.png").toFile());
                 viewer.zoomBy(3.75);viewer.rotateRight();
             },
@@ -82,7 +82,7 @@ public final class FileLightboxProbe extends Application {
                     need(edge.getMinX()>=r.getMinX()-1&&edge.getMaxX()<=r.getMaxX()+1
                         &&edge.getMinY()>=r.getMinY()-1&&edge.getMaxY()<=r.getMaxY()+1,"窄屏按钮被裁掉");
                 }
-                capture(Path.of(System.getProperty("puls.qa.screenshots","."),"file-lightbox-narrow.png").toFile());
+                capture(Path.of(System.getProperty("plus.qa.screenshots","."),"file-lightbox-narrow.png").toFile());
                 click(close);
             },
             ()->{

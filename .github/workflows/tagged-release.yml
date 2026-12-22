@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: '填写已存在的版本标签，如 v3.0.0'
+        description: '填写已存在的版本标签，如 v3.0.1'
         type: string
         required: true
 

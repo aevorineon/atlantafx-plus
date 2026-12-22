@@ -4,7 +4,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
-import io.github.aevorineon.atlantafxpuls.controls.ImageViewPane;
+import io.github.aevorineon.atlantafxplus.controls.ImageViewPane;
 import javafx.animation.*;
 import javafx.application.*;
 import javafx.geometry.Bounds;
@@ -43,7 +43,7 @@ public final class MediaOverlayRobotProbe extends Application {
    checkBlend(capture,dark,gray);
    check(find("#ap-image-close").getParent()==find("#ap-image-next").getParent(),"关闭与切图同一条工具栏");
    var closeControl=(Button)find("#ap-image-close");
-   check(closeControl.getStyleClass().contains("puls-close-button"),"预览使用公共关闭按钮样式");
+   check(closeControl.getStyleClass().contains("plus-close-button"),"预览使用公共关闭按钮样式");
    check(Math.abs(closeControl.getWidth()-32)<1&&Math.abs(closeControl.getHeight()-32)<1,
        "预览关闭按钮保留工具栏的 32px 尺寸");
    var path=(javafx.scene.shape.SVGPath)closeControl.lookup(".ap-image-icon");

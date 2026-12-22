@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 import atlantafx.base.theme.PrimerDark;
 import atlantafx.base.theme.PrimerLight;
-import io.github.aevorineon.atlantafxpuls.controls.Transfer;
+import io.github.aevorineon.atlantafxplus.controls.Transfer;
 import javafx.animation.PauseTransition;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -78,7 +78,7 @@ public class TransferReviewProbe extends Application {
         need(transfer.getAvailableCheckedKeys().contains("B"),"同一业务键刷新丢失状态");
         text("available").clear();
         phase(()->{
-            click(stage.getScene().lookup("#puls-transfer-to-chosen"));
+            click(stage.getScene().lookup("#plus-transfer-to-chosen"));
             phase(this::checkMove,160);
         },160);
     }
@@ -93,7 +93,7 @@ public class TransferReviewProbe extends Application {
         need(locked.isDisabled(),"右侧锁定项应不可勾选");
         click(checkbox("chosen","荔枝（新名称）"));
         phase(()->{
-            click(stage.getScene().lookup("#puls-transfer-to-available"));
+            click(stage.getScene().lookup("#plus-transfer-to-available"));
             phase(this::checkReturn,170);
         },150);
     }
@@ -105,8 +105,8 @@ public class TransferReviewProbe extends Application {
         need(transfer.getAvailableCheckedKeys().equals(List.of("B")),"默认勾选接受了锁定项");
         transfer.getItems().removeIf(row->row.key().equals("B"));
         need(transfer.getAvailableCheckedKeys().isEmpty(),"删除数据后有残留勾选");
-        var available=stage.getScene().lookup("#puls-transfer-list-available");
-        var chosen=stage.getScene().lookup("#puls-transfer-list-chosen");
+        var available=stage.getScene().lookup("#plus-transfer-list-available");
+        var chosen=stage.getScene().lookup("#plus-transfer-list-chosen");
         need(available.getBoundsInParent().getWidth()>75 && chosen.getBoundsInParent().getWidth()>75,"窄窗两侧列表不可用");
         // 页首只勾选当前有权限的行。不借助 Ctrl 多选。
         transfer.getItems().add(B);
@@ -118,12 +118,12 @@ public class TransferReviewProbe extends Application {
         transfer.setFilter((query,row)->{normalized.add(query);return row.name().toLowerCase(Locale.ROOT).contains(query);});
         text("available").clear();
         need(normalized.contains("ab")&&normalized.contains(""),"旧筛选回调应继续接收归一化查询和空值");
-        click(stage.getScene().lookup("#puls-transfer-all-available"));
+        click(stage.getScene().lookup("#plus-transfer-all-available"));
         phase(this::keyboardChecks,160);
     }
     private void keyboardChecks(){
         need(transfer.getAvailableCheckedKeys().equals(List.of("B")),"全选应跳过停用项");
-        var clearAll=stage.getScene().lookup("#puls-transfer-all-available");
+        var clearAll=stage.getScene().lookup("#plus-transfer-all-available");
         click(clearAll);
         phase(()->{
             need(transfer.getAvailableCheckedKeys().isEmpty(),"取消全选没有清空");
@@ -149,9 +149,9 @@ public class TransferReviewProbe extends Application {
         Platform.exit();
     }
 
-    private TextField text(String side){return (TextField)stage.getScene().lookup("#puls-transfer-filter-"+side);}
+    private TextField text(String side){return (TextField)stage.getScene().lookup("#plus-transfer-filter-"+side);}
     private CheckBox checkbox(String side,String label){
-        var list=stage.getScene().lookup("#puls-transfer-list-"+side);
+        var list=stage.getScene().lookup("#plus-transfer-list-"+side);
         return list.lookupAll(".check-box").stream().map(node->(CheckBox)node)
             .filter(node->label.equals(node.getText())).findFirst().orElseThrow(()->new AssertionError(side+" 找不到 "+label));
     }

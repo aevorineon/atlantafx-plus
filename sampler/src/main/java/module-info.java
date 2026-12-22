@@ -10,7 +10,7 @@ module atlantafx.sampler {
     requires atlantafx.base;
     requires atlantafx.decorations;
     requires atlantafx.spins;
-    requires io.github.aevorineon.atlantafxpuls.controls;
+    requires io.github.aevorineon.atlantafxplus.controls;
 
     requires javafx.graphics;
     requires javafx.controls;

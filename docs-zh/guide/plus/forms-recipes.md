@@ -2,13 +2,13 @@
 
 使用实际模型、校验规则和可复用输入组件组织一个可重复验证的业务表单。
 
-仅依赖 JavaFX 和 AtlantaFX 3.0.0。展品和回归不连接网络。公开入口表单 `PulsForm` / `PulsFormModel` 支持异步和同步规则、嵌套与索引属性、稳定 ID 动态行、逐项校验和重置；数字 `PulsInputNumber` 支持 BigDecimal、精度、界限、严格步进、布局和只读；`PulsInputTag` 支持分隔粘贴、键盘、拖动、清空与限额；`PulsInputOtp` 支持自定义字符、长度、遮蔽、分隔器、三种外观和位数状态。对照 [Form](https://element-plus.org/zh-CN/component/form.html)、[Input Number](https://element-plus.org/zh-CN/component/input-number.html)、[Input Tag](https://element-plus.org/zh-CN/component/input-tag.html)、[Input OTP](https://element-plus.org/zh-CN/component/input-otp.html)。
+仅依赖 JavaFX 和 AtlantaFX 3.0.0。展品和回归不连接网络。公开入口表单 `PlusForm` / `PlusFormModel` 支持异步和同步规则、嵌套与索引属性、稳定 ID 动态行、逐项校验和重置；数字 `PlusInputNumber` 支持 BigDecimal、精度、界限、严格步进、布局和只读；`PlusInputTag` 支持分隔粘贴、键盘、拖动、清空与限额；`PlusInputOtp` 支持自定义字符、长度、遮蔽、分隔器、三种外观和位数状态。对照 [Form](https://element-plus.org/zh-CN/component/form.html)、[Input Number](https://element-plus.org/zh-CN/component/input-number.html)、[Input Tag](https://element-plus.org/zh-CN/component/input-tag.html)、[Input OTP](https://element-plus.org/zh-CN/component/input-otp.html)。
 
-没有 Vue slot、DOM、HTML 键盘 inputmode、短信自动填充及全套 async-validator schema。运行 `qa/PulsFormProbe.java` 可复现实际 JavaFX 测试（类路径加入两个模块以及原版 AtlantaFX base，模块路径加入 JavaFX controls）。
+没有 Vue slot、DOM、HTML 键盘 inputmode、短信自动填充及全套 async-validator schema。运行 `qa/PlusFormProbe.java` 可复现实际 JavaFX 测试（类路径加入两个模块以及原版 AtlantaFX base，模块路径加入 JavaFX controls）。
 
 ## 实战预览
 
-![本地商品表单运行截图：点保存时显示行内校验错误。](../assets/components/plus/puls-form.png)
+![本地商品表单运行截图：点保存时显示行内校验错误。](../assets/components/plus/plus-form.png)
 
 ## 对照 Element Plus 2.14.9
 
@@ -24,7 +24,7 @@
 
 目录选择必须由操作者明确发起。JavaFX 端在后台扫描最多 8 层、2,500 项和 200 个文件候选，不跟随符号链接；之后按上传队列限额及单文件约束添加。不模拟网页的目录相对路径、XMLHttpRequest、浏览器 File 对象、生产服务端或 Vue slots。样例使用选中的本地文件或合成图片，实际读取文件并暴露进度/取消；不调用网络。对于金额，非法编辑保留上次有效值，而不是 JavaScript 的 NaN。验证码按 Unicode 码点验证，不包含移动端键盘或短信自动填充。
 
-`qa/PulsFormDocsProbe.java` 创建实际 JavaFX Stage 装载 49 个官方展品及额外订单工作台，并独立验证货币解析、标签折叠不丢值、基础表单模型字段及有符号链接的真实目录扫描。它不代表每个上游浏览器交互均已自动化，也不是 Windows 屏读器或系统拖放验收。
+`qa/PlusFormDocsProbe.java` 创建实际 JavaFX Stage 装载 49 个官方展品及额外订单工作台，并独立验证货币解析、标签折叠不丢值、基础表单模型字段及有符号链接的真实目录扫描。它不代表每个上游浏览器交互均已自动化，也不是 Windows 屏读器或系统拖放验收。
 
 ## Java API 对照：当前实现复审
 
@@ -38,19 +38,19 @@
 | Input OTP | `codeProperty()`、`setOnComplete`（finish）、`setOnChange`（焦点离开整组且值变化）、`setOnGroupFocus` / `setOnGroupBlur`、`focus()` / `blur()`、`getCell(i)` / `getCells()`、`setIndexedSeparator` 及 JavaFX 无障碍名称。 | 默认输入保留数字规则，可替换验证器接受任意字符；没有移动端 inputmode、自动填充、Vue 插槽或独立 HTML Form validate-event。 |
 | Upload | 可观察队列、预览、拒绝、队列及状态事件；每项进度 / 错误属性、同步及异步前置检查、自定义传输及取消、`addFiles` / `setFiles`、`submit`、`abort`、`clearFilesAsync`。 | 传输由应用注入，不提供浏览器 XMLHttpRequest action / method / headers / with-credentials 或任意响应体回调；可以在注入的客户端自行配置请求、使用返回内容。仍无 Vue 作用域插槽和按状态的 clearFiles 重载。 |
 
-`qa/PulsOtpFocusProbe.java` 验证真实 Scene 的整组进出焦点、内部自动跳位不重复触发、遮蔽后焦点保持、前导零和失焦后的更改通知。`qa/PulsFormsDefaultLayoutProbe.java` 通过正式 Launcher 和默认窗口检查 5 个 Puls 路由的 50 个示例（含额外订单工作台），以及原版 Accordion 的 3 个带源码示例，读取实际屏幕像素来排除只有容器没有内容的假阳性；不设置固定示例高度，也不强制 CSS 或布局。
+`qa/PlusOtpFocusProbe.java` 验证真实 Scene 的整组进出焦点、内部自动跳位不重复触发、遮蔽后焦点保持、前导零和失焦后的更改通知。`qa/PlusFormsDefaultLayoutProbe.java` 通过正式 Launcher 和默认窗口检查 5 个 Plus 路由的 50 个示例（含额外订单工作台），以及原版 Accordion 的 3 个带源码示例，读取实际屏幕像素来排除只有容器没有内容的假阳性；不设置固定示例高度，也不强制 CSS 或布局。
 
-默认窗口回归启动方式：使用与 Maven Sampler 相同的 JDK、运行模块路径和可显示桌面，在仓库根目录设置 `PULS_MODULE_PATH` 后执行 `./qa/run-puls-forms-default-layout.sh`。默认每个路由取一组真实屏幕像素，并对全部 53 节验证尺寸和准确源码文字；附加 `--all-pixels` 对每一节做真实屏幕取样。启动脚本隔离窗口位置偏好，避免个人设置覆盖原始默认尺寸。
+默认窗口回归启动方式：使用与 Maven Sampler 相同的 JDK、运行模块路径和可显示桌面，在仓库根目录设置 `PLUS_MODULE_PATH` 后执行 `./qa/run-plus-forms-default-layout.sh`。默认每个路由取一组真实屏幕像素，并对全部 53 节验证尺寸和准确源码文字；附加 `--all-pixels` 对每一节做真实屏幕取样。启动脚本隔离窗口位置偏好，避免个人设置覆盖原始默认尺寸。
 
 ## 标签对齐、颜色和照片墙
 
-- `PulsForm#setLabelPosition` 设置左、右或顶部标签；`Appearance.labelPosition` 覆盖单行，`setLabelWidth` 为横向布局预留标签列。较长的标签在本列内换行，不应挤偏其他行的编辑器；顶部标签不占侧边列。
-- `PulsInputTag#setAutomaticColors(true)` 才启用稳定色板，默认仍遵循 AtlantaFX 主题。可用 `setTagPalette` 按字符串覆盖，回调返回 `null` 时按自动配色或主题回退。`PulsTagPalette.on` 比较黑白前景对比度，显式前景与背景不满足 4.5:1 会拒绝。
+- `PlusForm#setLabelPosition` 设置左、右或顶部标签；`Appearance.labelPosition` 覆盖单行，`setLabelWidth` 为横向布局预留标签列。较长的标签在本列内换行，不应挤偏其他行的编辑器；顶部标签不占侧边列。
+- `PlusInputTag#setAutomaticColors(true)` 才启用稳定色板，默认仍遵循 AtlantaFX 主题。可用 `setTagPalette` 按字符串覆盖，回调返回 `null` 时按自动配色或主题回退。`PlusTagPalette.on` 比较黑白前景对比度，显式前景与背景不满足 4.5:1 会拒绝。
 - 照片墙保留真实缩略图、上传状态和取消/重试；预览和移除按钮始终可发现，悬停或键盘聚焦时加强可见度。原有预览回调及移除前置检查继续生效。
 
 ## 订单工作台
 
-Form 的「订单工作台」是额外的业务案例，不计入官方 2.14.9 示例。商品支持自动完成；收货包含级联地区、日期、时间、单选、开关和复选；结算包含精确数量与单价、折扣滑块、实时金额、颜色、评分、标签、提及与审批穿梭；本地附件进入队列但不会上传。包含同步规则、模拟异步发票规则、单项/整单校验、滚动到字段并聚焦、清除校验、动态说明、重置及草稿基准。草稿基准仅保留在当前窗体内存，重新打开或退出不会保留；提交只显示本地回执，既不联网也不对外存储。演示码是 `1234`，不计入草稿。实窗行为探针：`qa/PulsOrderFormProbe.java`。
+Form 的「订单工作台」是额外的业务案例，不计入官方 2.14.9 示例。商品支持自动完成；收货包含级联地区、日期、时间、单选、开关和复选；结算包含精确数量与单价、折扣滑块、实时金额、颜色、评分、标签、提及与审批穿梭；本地附件进入队列但不会上传。包含同步规则、模拟异步发票规则、单项/整单校验、滚动到字段并聚焦、清除校验、动态说明、重置及草稿基准。草稿基准仅保留在当前窗体内存，重新打开或退出不会保留；提交只显示本地回执，既不联网也不对外存储。演示码是 `1234`，不计入草稿。实窗行为探针：`qa/PlusOrderFormProbe.java`。
 
 
 ### 对照 2.14.9：字段定位和数字输入
@@ -62,7 +62,7 @@ Form 的「订单工作台」是额外的业务案例，不计入官方 2.14.9 �
 
 ## 从截图复现一次校验
 
-1. 在 Sampler 打开 **Puls → Form Controls → Form**，进入基础表单或订单工作台。自动化用同样的公开 API，不需要额外设置 Sass。
+1. 在 Sampler 打开 **Plus → Form Controls → Form**，进入基础表单或订单工作台。自动化用同样的公开 API，不需要额外设置 Sass。
 2. 留空必填字段提交，检查错误显示、首个错误字段焦点和不修改模型的规则。随后输入有效值再次校验，检查行内错误消失、状态恢复。
 3. 对异步规则分别覆盖等待、失败与重试。输入旧值后立即改成新值，旧请求即使晚到也不应覆盖新结果。
 4. 图片队列仅使用可删除的本地样本。选择文件后先看预览和队列状态；不要把本地已选误解为已上传或已保存。尝试重复图片、超限文件或取消移除，检查状态与错误可区分。

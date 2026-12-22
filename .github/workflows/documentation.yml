@@ -8,6 +8,9 @@ on:
       - 'sampler/README.md'
       - 'order-management/README.md'
       - '.github/workflows/documentation.yml'
+      - 'pom.xml'
+      - 'qa/check-plus-naming.py'
+      - '.github/workflows/tagged-release.yml'
   pull_request:
     paths:
       - 'docs-zh/**'
@@ -15,6 +18,9 @@ on:
       - 'sampler/README.md'
       - 'order-management/README.md'
       - '.github/workflows/documentation.yml'
+      - 'pom.xml'
+      - 'qa/check-plus-naming.py'
+      - '.github/workflows/tagged-release.yml'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +38,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: 核对 PLUS 命名及坐标
+        run: python3 qa/check-plus-naming.py
       - name: 检查离线中文文档
         run: |
           python3 docs-zh/build.py --check

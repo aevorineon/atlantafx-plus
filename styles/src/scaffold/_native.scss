@@ -198,4 +198,4 @@ $selected-line: value(selected-line);
 @use "../components";
 
 // 原生圆角与行高用模块参数传入，保留圆形按钮、连体按钮和 dense 紧凑行变体。
-@include geometry.puls-controls();
+@include geometry.plus-controls();

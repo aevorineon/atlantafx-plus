@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
-import io.github.aevorineon.atlantafxpuls.controls.*;
-import io.github.aevorineon.atlantafxpuls.samples.ChoiceExamples;
-import io.github.aevorineon.atlantafxpuls.samples.ChoiceDocExamples;
+import io.github.aevorineon.atlantafxplus.controls.*;
+import io.github.aevorineon.atlantafxplus.samples.ChoiceExamples;
+import io.github.aevorineon.atlantafxplus.samples.ChoiceDocExamples;
 import javafx.stage.Popup;
 import javafx.stage.Window;
 import java.util.List;
@@ -88,7 +88,7 @@ public class ChoiceControlsProbe extends Application {
         mount(transfer);
         transfer.getAvailableSelectionModel().select(0);
         transfer.getAvailableSelectionModel().select(2);
-        press(transfer.lookup(".puls-transfer-available"),KeyCode.ENTER);
+        press(transfer.lookup(".plus-transfer-available"),KeyCode.ENTER);
         check(transfer.getChosenItems().equals(List.of("A")),"enter moves enabled rows only");
         transfer.setTargetOrder(Transfer.TargetOrder.UNSHIFT);
         transfer.moveToChosen(List.of("B","system"));

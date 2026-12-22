@@ -19,7 +19,7 @@
 
 ## V1 合成夹具
 
-`order-management/src/test/resources/atlantafx/orders/domain/commerce-workspace-v1.dat` 来自旧版 `atlantafx-puls-commerce-source.zip` 中的 V1 OrderStore/OrderFile（源码包 SHA-256 `0a2faba52c54c49644e6d88bf1b1ef31039d73710806fef01e1c53ceabf9cf36`）。数据是草稿、待发货、已发货各一笔的虚构订单；夹具 SHA-256 是 `35629eb8e9ecc8b4c2cb87ede32d0bcd8fa60205178fb7f309f254fbe0f0d861`。
+`order-management/src/test/resources/atlantafx/orders/domain/commerce-workspace-v1.dat` 来自旧版 `atlantafx-plus-commerce-source.zip` 中的 V1 OrderStore/OrderFile（源码包 SHA-256 `0a2faba52c54c49644e6d88bf1b1ef31039d73710806fef01e1c53ceabf9cf36`）。数据是草稿、待发货、已发货各一笔的虚构订单；夹具 SHA-256 是 `35629eb8e9ecc8b4c2cb87ede32d0bcd8fa60205178fb7f309f254fbe0f0d861`。
 
 如需重新生成，用 JDK 25 单独编译旧版 V1 的两个类和 `qa/WriteCommerceV1Fixture.java`，向全新路径执行 `atlantafx.orders.domain.WriteCommerceV1Fixture`。随机单号会使字节哈希不同，不改变历史金额和库存预期。日常验证保留版本固定的测试资源。
 

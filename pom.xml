@@ -4,10 +4,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.github.aevorineon.atlantafxpuls</groupId>
+    <groupId>io.github.aevorineon.atlantafxplus</groupId>
     <artifactId>atlantafx-parent</artifactId>
     <packaging>pom</packaging>
-    <version>3.0.0</version>
+    <version>3.0.1</version>
 
     <name>AtlantaFX PLUS</name>
     <description>AtlantaFX themes and controls combined with the PLUS extensions for JavaFX desktop applications</description>
@@ -61,7 +61,7 @@
         <module>styles</module> <!-- build styles/dist before base -->
         <module>base</module>
         <module>decorations</module>
-        <module>puls-controls</module>
+        <module>plus-controls</module>
         <module>spins</module>
         <module>validation</module>
     </modules>
@@ -84,13 +84,13 @@
         <java.version>25</java.version>
         <openjfx.version>27</openjfx.version>
         <javafx.skip>true</javafx.skip>
-        <puls.sampler.skip>false</puls.sampler.skip>
+        <plus.sampler.skip>false</plus.sampler.skip>
         <sass.version>1.54.5</sass.version>
 
-        <app.name>AtlantaFX Puls</app.name>
+        <app.name>AtlantaFX PLUS</app.name>
         <!-- DO NOT use ${project.version} as jpackage will fail on
              Windows when using '-SNAPSHOT' suffix -->
-        <app.version>3.0.0</app.version>
+        <app.version>3.0.1</app.version>
 
         <lib.commons-lang.version>3.12.0</lib.commons-lang.version>
         <lib.cssfx.version>11.5.1</lib.cssfx.version>
@@ -108,7 +108,7 @@
         <dependencies>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>atlantafx-puls-controls</artifactId>
+                <artifactId>atlantafx-plus-controls</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -420,7 +420,7 @@
         <profile>
             <id>orders</id>
             <properties>
-                <puls.sampler.skip>true</puls.sampler.skip>
+                <plus.sampler.skip>true</plus.sampler.skip>
             </properties>
             <modules>
                 <module>order-management</module>
@@ -560,8 +560,9 @@
                             <!-- 沿用 FX Updater 的 settings.xml 服务器标识，不包含任何凭据。 -->
                             <publishingServerId>lxwise</publishingServerId>
                             <deploymentName>AtlantaFX PLUS ${project.version}</deploymentName>
-                            <autoPublish>true</autoPublish>
-                            <waitUntil>published</waitUntil>
+                            <!-- 先验证，人工复核坐标后再在 Portal 发布。 -->
+                            <autoPublish>false</autoPublish>
+                            <waitUntil>validated</waitUntil>
                             <skipUpload>${central.skipUpload}</skipUpload>
                             <excludeArtifacts>atlantafx-sampler,atlantafx-scene-builder,atlantafx-order-management</excludeArtifacts>
                         </configuration>

@@ -1,0 +1,91 @@
+/* SPDX-License-Identifier: MIT */
+/* 图表系列色、网格和文字沿用当前 AtlantaFX 的查询色；局部图表可继续覆写这些查询色。 */
+.plus-analysis-chart, .plus-statistic-card {
+    -plus-analysis-surface: -color-bg-overlay;
+    -plus-analysis-frame: -color-border-default;
+    -plus-analysis-foreground: -color-fg-default;
+    -plus-analysis-muted: -color-fg-muted;
+    -plus-analysis-grid: -color-border-default;
+    -plus-analysis-legend-bg: -color-bg-subtle;
+    -fx-background-color: -plus-analysis-surface;
+    -fx-border-color: -plus-analysis-frame;
+    -fx-border-width: 1px;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-padding: 12 14 11 14;
+    -plus-analysis-series-0: -color-accent-fg;
+    -plus-analysis-series-1: ladder(-color-bg-overlay, #5bcac7 25%, #197b7b 75%);
+    -plus-analysis-series-2: ladder(-color-bg-overlay, #b1a5ff 25%, #6555b6 75%);
+    -plus-analysis-series-3: -color-danger-fg;
+    -plus-analysis-series-4: -color-success-fg;
+    -plus-analysis-series-5: -color-warning-fg;
+    -plus-analysis-series-6: ladder(-color-bg-overlay, #f1a6df 25%, #a04685 75%);
+    -plus-analysis-series-7: ladder(-color-bg-overlay, #afbdd7 25%, #536783 75%);
+}
+.plus-analysis-title { -fx-font-size: 1.17em; -fx-font-weight: bold; -fx-text-fill: -plus-analysis-foreground; }
+.plus-analysis-subtitle, .plus-chart-axis-label, .plus-chart-legend-label, .plus-chart-empty {
+    -fx-text-fill: -plus-analysis-muted;
+}
+.plus-analysis-subtitle, .plus-chart-axis-label, .plus-chart-legend-label, .plus-chart-unit,
+.plus-chart-value, .plus-chart-badge-label, .plus-chart-legend-toggle { -fx-font-size: .91em; }
+.plus-chart-badge-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -plus-analysis-foreground;
+    -fx-background-color: -plus-analysis-surface;
+    -fx-background-radius: 3;
+    -fx-padding: 0 2;
+}
+.plus-chart-legend-toggle {
+    -fx-padding: 3px 6px;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-text-fill: -plus-analysis-muted;
+}
+.plus-chart-legend-toggle:selected { -fx-text-fill: -plus-analysis-foreground; -fx-background-color: -plus-analysis-legend-bg; }
+.plus-chart-legend-toggle:hover { -fx-background-color: -plus-analysis-legend-bg; }
+.plus-chart-legend-toggle:focused { -fx-border-color: -color-accent-fg; }
+.plus-chart-axis { -fx-stroke: -plus-analysis-frame; }
+.plus-chart-grid { -fx-stroke: -plus-analysis-grid; }
+.plus-chart-grid, .plus-chart-grid-custom { -fx-opacity: .62; }
+.plus-chart-reference { -fx-stroke: -plus-analysis-muted; -fx-stroke-dash-array: 4 4; }
+.plus-chart-unit { -fx-text-fill: -plus-analysis-muted; }
+.plus-chart-value { -fx-text-fill: -plus-analysis-foreground; -fx-font-weight: bold; }
+.plus-chart-feature-value, .plus-statistic-value { -fx-font-size: 1.6em; -fx-font-weight: bold; -fx-text-fill: -plus-analysis-foreground; }
+.plus-chart-fill-0 { -plus-chart-current: -plus-analysis-series-0; }
+.plus-chart-fill-1 { -plus-chart-current: -plus-analysis-series-1; }
+.plus-chart-fill-2 { -plus-chart-current: -plus-analysis-series-2; }
+.plus-chart-fill-3 { -plus-chart-current: -plus-analysis-series-3; }
+.plus-chart-fill-4 { -plus-chart-current: -plus-analysis-series-4; }
+.plus-chart-fill-5 { -plus-chart-current: -plus-analysis-series-5; }
+.plus-chart-fill-6 { -plus-chart-current: -plus-analysis-series-6; }
+.plus-chart-fill-7 { -plus-chart-current: -plus-analysis-series-7; }
+.plus-chart-color-fill { -fx-fill: -plus-chart-current; }
+.plus-chart-color-stroke { -fx-stroke: -plus-chart-current; }
+.plus-chart-trace { -fx-stroke-width: 2.2px; }
+.plus-chart-gauge-rail { -fx-stroke: -color-border-default; }
+.plus-chart-mark { -fx-cursor: hand; }
+.plus-chart-mark:hover, .plus-chart-mark:selected, .plus-chart-mark:focused {
+    -fx-effect: dropshadow(gaussian, -color-fg-muted, 4, .55, 0, 0);
+}
+.plus-statistic-change { -fx-font-size: .91em; -fx-text-fill: -plus-analysis-muted; }
+.plus-statistic-favorable { -fx-text-fill: -color-success-fg; }
+.plus-statistic-adverse { -fx-text-fill: -color-danger-fg; }
+.plus-statistic-sparkline-area { -fx-stroke: transparent; }
+.plus-statistic-sparkline-area-theme { -fx-fill: -plus-analysis-series-0; }
+.plus-statistic-sparkline-trace { -fx-fill: transparent; }
+.plus-statistic-sparkline-trace-theme { -fx-stroke: -plus-analysis-series-0; }
+
+/* 扩展图表的主题槽；语义色允许 Java API 覆盖。 */
+.plus-chart-muted-track { -fx-stroke: -color-border-muted; }
+.plus-chart-common-mark { -fx-stroke: -color-fg-muted; }
+.plus-bullet-track-0 { -fx-fill: derive(-color-bg-subtle, 1%); }
+.plus-bullet-track-1 { -fx-fill: derive(-color-border-muted, 12%); }
+.plus-bullet-track-2 { -fx-fill: -color-border-muted; }
+.plus-candle-up-fill-theme { -fx-fill: -color-success-fg; }
+.plus-candle-up-stroke-theme { -fx-stroke: -color-success-fg; }
+.plus-candle-down-fill-theme { -fx-fill: -color-danger-fg; }
+.plus-candle-down-stroke-theme { -fx-stroke: -color-danger-fg; }
+.plus-candle-flat-fill-theme { -fx-fill: -color-fg-muted; }
+.plus-candle-flat-stroke-theme { -fx-stroke: -color-fg-muted; }

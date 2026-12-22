@@ -13,7 +13,7 @@ import atlantafx.orders.scaffold.ui.AdminDialogs;
 import atlantafx.orders.scaffold.ui.AdminForms;
 import atlantafx.orders.scaffold.ui.AdminSurfaces;
 import atlantafx.orders.scaffold.ui.AdminTables;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStyles;
+import io.github.aevorineon.atlantafxplus.controls.PlusStyles;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.application.Application;
@@ -51,7 +51,7 @@ public final class OrderThemeBoundaryProbe extends Application {
         var host = new StackPane(page);
         var scene = new Scene(host, 880, 560);
         stage.setScene(scene);
-        PulsStyles.install(scene);
+        PlusStyles.install(scene);
         stage.show();
         Platform.runLater(() -> verify(stage, themes, page, table, form, panel, host, 0));
     }

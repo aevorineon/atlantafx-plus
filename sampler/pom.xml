@@ -4,9 +4,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>io.github.aevorineon.atlantafxpuls</groupId>
+        <groupId>io.github.aevorineon.atlantafxplus</groupId>
         <artifactId>atlantafx-parent</artifactId>
-        <version>3.0.0</version>
+        <version>3.0.1</version>
     </parent>
     <artifactId>atlantafx-sampler</artifactId>
 
@@ -26,8 +26,8 @@
         <jfx.static.version>${openjfx.version}</jfx.static.version>
 
         <app.launcher>atlantafx.sampler.Launcher</app.launcher>
-        <puls.sampler.mode>normal</puls.sampler.mode>
-        <javafx.skip>${puls.sampler.skip}</javafx.skip>
+        <plus.sampler.mode>normal</plus.sampler.mode>
+        <javafx.skip>${plus.sampler.skip}</javafx.skip>
         <app.module>atlantafx.sampler</app.module>
         <!-- final artifact name -->
         <build.artifactName>${app.name}-${app.version}-${platform}-${os.arch}</build.artifactName>
@@ -53,7 +53,7 @@
     <dependencies>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>atlantafx-puls-controls</artifactId>
+            <artifactId>atlantafx-plus-controls</artifactId>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
@@ -165,8 +165,8 @@
                 <filtering>false</filtering>
             </resource>
             <resource>
-                <directory>src/main/java/io/github/aevorineon/atlantafxpuls/samples</directory>
-                <targetPath>io/github/aevorineon/atlantafxpuls/samples</targetPath>
+                <directory>src/main/java/io/github/aevorineon/atlantafxplus/samples</directory>
+                <targetPath>io/github/aevorineon/atlantafxplus/samples</targetPath>
                 <filtering>false</filtering>
                 <includes>
                     <include>**/*.java</include>
@@ -213,7 +213,7 @@
                     <executable>${java.home}/bin/java</executable>
                     <mainClass>${app.module}/${app.launcher}</mainClass>
                     <options>
-                        <option>-Datlantafx.mode=${puls.sampler.mode}</option>
+                        <option>-Datlantafx.mode=${plus.sampler.mode}</option>
                         <option>--enable-native-access=javafx.graphics,javafx.media,javafx.web,atlantafx.base</option>
                         <option>-Djavafx.enablePreview=true</option>
                         <option>-Djavafx.suppressPreviewWarning=true</option>
@@ -379,7 +379,7 @@
         <profile>
             <id>dev</id>
             <properties>
-                <puls.sampler.mode>dev</puls.sampler.mode>
+                <plus.sampler.mode>dev</plus.sampler.mode>
             </properties>
         </profile>
         <profile>

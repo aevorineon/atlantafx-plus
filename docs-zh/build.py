@@ -349,7 +349,7 @@ class Builder:
 </main><aside class="outline" aria-label="本页目录"><p>本页目录</p><ol>{outline}</ol><a href="#main">回到页首 ↑</a></aside></div>
 <dialog id="search" aria-labelledby="search-title"><div class="search-head"><strong id="search-title">搜索 AtlantaFX PLUS 文档</strong>
 <button type="button" id="search-close" aria-label="关闭搜索">关闭</button></div><label class="search-label" for="search-input">中文名称、类名或方法</label>
-<input type="search" id="search-input" placeholder="例如：PulsChart、安装、十字线" autocomplete="off">
+<input type="search" id="search-input" placeholder="例如：PlusChart、安装、十字线" autocomplete="off">
 <p id="search-count" role="status"></p><ol id="search-results" aria-label="搜索结果"></ol></dialog>
 </body></html>"""
 

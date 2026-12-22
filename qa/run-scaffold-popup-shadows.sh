@@ -15,10 +15,10 @@ case "$(uname -s):$(uname -m)" in
 esac
 
 modules=()
-for module in base puls-controls; do
+for module in base plus-controls; do
     classes="$PWD/$module/target/classes"
     [[ -f "$classes/module-info.class" ]] || {
-        echo "请先运行 mvn -pl styles,base,puls-controls -am compile。" >&2
+        echo "请先运行 mvn -pl styles,base,plus-controls -am compile。" >&2
         exit 2
     }
     modules+=("$classes")
@@ -29,6 +29,6 @@ for module in base graphics controls; do
     modules+=("$jar")
 done
 path="$(IFS=:; echo "${modules[*]}")"
-exec java -Dprism.order=sw "-Dglass.gtk.uiScale=${PULS_QA_SCALE:-1}" \
+exec java -Dprism.order=sw "-Dglass.gtk.uiScale=${PLUS_QA_SCALE:-1}" \
     --enable-native-access=javafx.graphics --module-path "$path" \
-    --add-modules atlantafx.base,io.github.aevorineon.atlantafxpuls.controls qa/ScaffoldPopupShadowProbe.java
+    --add-modules atlantafx.base,io.github.aevorineon.atlantafxplus.controls qa/ScaffoldPopupShadowProbe.java

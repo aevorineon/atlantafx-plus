@@ -17,10 +17,10 @@ for name in base graphics controls; do
     [[ -f "$jar" ]] || { echo "Run mvn -Porders test first; missing $jar" >&2; exit 2; }
     fx_modules+=("$jar")
 done
-for mod in base puls-controls spins order-management; do
+for mod in base plus-controls spins order-management; do
     [[ -d "$mod/target/classes" ]] || { echo "Run mvn -Porders test first." >&2; exit 2; }
 done
 fx="$(IFS=:; echo "${fx_modules[*]}")"
-cp=base/target/classes:puls-controls/target/classes:spins/target/classes:order-management/target/classes
+cp=base/target/classes:plus-controls/target/classes:spins/target/classes:order-management/target/classes
 exec java --module-path "$fx" --add-modules javafx.controls,java.desktop \
     --enable-native-access=javafx.graphics -cp "$cp" qa/ScaffoldIntegrationProbe.java

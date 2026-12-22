@@ -4,8 +4,8 @@ package atlantafx.orders;
 import atlantafx.orders.domain.OrderStore.Status;
 import atlantafx.orders.scaffold.mvvm.UiState;
 import atlantafx.orders.scaffold.mvvm.View;
-import io.github.aevorineon.atlantafxpuls.controls.PulsChart;
-import io.github.aevorineon.atlantafxpuls.controls.PulsStatisticCard;
+import io.github.aevorineon.atlantafxplus.controls.PlusChart;
+import io.github.aevorineon.atlantafxplus.controls.PlusStatisticCard;
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
@@ -29,18 +29,18 @@ final class OrderAnalyticsPane implements View<OrderAnalyticsViewModel> {
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("M/d");
     private final OrderAnalyticsViewModel model;
     private final ComboBox<Integer> days = new ComboBox<>();
-    private final ComboBox<PulsChart.Kind> layout = new ComboBox<>();
+    private final ComboBox<PlusChart.Kind> layout = new ComboBox<>();
     private final Label range = label("", "orders-muted");
     private final Label selected = label("", "orders-muted");
     private final Label stockSelection = label("", "orders-muted");
     private final Label noRate = label("没有订单，暂无法计算完成比例。", "orders-muted");
-    private final PulsStatisticCard orders = statistic("创建订单数", "单", "orders-metric-count", OrderAnalyticsPane::integer);
-    private final PulsStatisticCard booked = statistic("已确认订单额", "元", "orders-metric-booked", OrderAnalyticsPane::money);
-    private final PulsStatisticCard rate = statistic("当前已完成占比", "%", "orders-metric-done", OrderAnalyticsPane::percent);
-    private final PulsChart trends = chart(PulsChart.Kind.LINE, "创建订单趋势", "按创建日期统计；包含草稿及取消。分组时横轴显示组起始日。", "orders-trend-volume");
-    private final PulsChart amounts = chart(PulsChart.Kind.AREA, "已确认订单额", "只计当前已确认、已发货、已完成订单；不是实收款。", "orders-trend-amount");
-    private final PulsChart status = chart(PulsChart.Kind.DONUT, "订单状态分布", "范围内订单的当前状态；不是历史漏斗。", "orders-chart-status");
-    private final PulsChart stock = chart(PulsChart.Kind.HORIZONTAL_BAR, "可售库存较低的商品", "最多 10 个 SKU，按可售库存升序选出；独立于日期范围。", "orders-chart-stock");
+    private final PlusStatisticCard orders = statistic("创建订单数", "单", "orders-metric-count", OrderAnalyticsPane::integer);
+    private final PlusStatisticCard booked = statistic("已确认订单额", "元", "orders-metric-booked", OrderAnalyticsPane::money);
+    private final PlusStatisticCard rate = statistic("当前已完成占比", "%", "orders-metric-done", OrderAnalyticsPane::percent);
+    private final PlusChart trends = chart(PlusChart.Kind.LINE, "创建订单趋势", "按创建日期统计；包含草稿及取消。分组时横轴显示组起始日。", "orders-trend-volume");
+    private final PlusChart amounts = chart(PlusChart.Kind.AREA, "已确认订单额", "只计当前已确认、已发货、已完成订单；不是实收款。", "orders-trend-amount");
+    private final PlusChart status = chart(PlusChart.Kind.DONUT, "订单状态分布", "范围内订单的当前状态；不是历史漏斗。", "orders-chart-status");
+    private final PlusChart stock = chart(PlusChart.Kind.HORIZONTAL_BAR, "可售库存较低的商品", "最多 10 个 SKU，按可售库存升序选出；独立于日期范围。", "orders-chart-stock");
     private java.util.Map<String, String> bucketRanges = java.util.Map.of();
     private ScrollPane root;
 
@@ -58,17 +58,17 @@ final class OrderAnalyticsPane implements View<OrderAnalyticsViewModel> {
         layout.setId("orders-analysis-view-mode");
         layout.setAccessibleText("订单趋势图类型");
         layout.setConverter(new StringConverter<>() {
-            @Override public String toString(PulsChart.Kind value) {
+            @Override public String toString(PlusChart.Kind value) {
                 return value == null ? "" : switch (value) {
                     case AREA -> "面积图";
                     case BAR -> "柱状图";
                     default -> "折线图";
                 };
             }
-            @Override public PulsChart.Kind fromString(String text) { return null; }
+            @Override public PlusChart.Kind fromString(String text) { return null; }
         });
-        layout.getItems().setAll(PulsChart.Kind.LINE, PulsChart.Kind.AREA, PulsChart.Kind.BAR);
-        layout.setValue(PulsChart.Kind.LINE);
+        layout.getItems().setAll(PlusChart.Kind.LINE, PlusChart.Kind.AREA, PlusChart.Kind.BAR);
+        layout.setValue(PlusChart.Kind.LINE);
         layout.valueProperty().addListener((_, _, kind) -> { if (kind != null) trends.setKind(kind); });
         applyTrendCrosshair(true);
         model.onResult(this::render);
@@ -95,11 +95,11 @@ final class OrderAnalyticsPane implements View<OrderAnalyticsViewModel> {
         var reset = new Button("重置筛选");
         reset.setId("orders-analysis-reset");
         reset.disableProperty().bind(days.valueProperty().isEqualTo(30)
-            .and(layout.valueProperty().isEqualTo(PulsChart.Kind.LINE))
+            .and(layout.valueProperty().isEqualTo(PlusChart.Kind.LINE))
             .and(values.selectedProperty().not()).and(crosshair.selectedProperty()));
         reset.setOnAction(_ -> {
             days.setValue(30);
-            layout.setValue(PulsChart.Kind.LINE);
+            layout.setValue(PlusChart.Kind.LINE);
             values.setSelected(false);
             crosshair.setSelected(true);
         });
@@ -143,8 +143,8 @@ final class OrderAnalyticsPane implements View<OrderAnalyticsViewModel> {
 
     private void applyTrendCrosshair(boolean enabled) {
         var options = enabled
-            ? PulsChart.CrosshairOptions.defaults().withSnap(PulsChart.CrosshairSnap.NEAREST_X)
-            : PulsChart.CrosshairOptions.disabled();
+            ? PlusChart.CrosshairOptions.defaults().withSnap(PlusChart.CrosshairSnap.NEAREST_X)
+            : PlusChart.CrosshairOptions.disabled();
         trends.setCrosshairOptions(options);
         amounts.setCrosshairOptions(options);
     }
@@ -178,18 +178,18 @@ final class OrderAnalyticsPane implements View<OrderAnalyticsViewModel> {
             amounts.getSeries().clear();
             status.getSeries().clear();
         } else {
-            trends.getSeries().setAll(List.of(new PulsChart.Series("订单数", report.buckets().stream()
-                .map(b -> new PulsChart.Datum(bucketLabel(b), b.orders())).toList())));
-            amounts.getSeries().setAll(List.of(new PulsChart.Series("订单金额", report.buckets().stream()
-                .map(b -> new PulsChart.Datum(bucketLabel(b), b.booked().doubleValue())).toList())));
-            status.getSeries().setAll(List.of(new PulsChart.Series("状态", Arrays.stream(Status.values())
-                .map(value -> new PulsChart.Datum(caption(value), report.counts().get(value))).toList())));
+            trends.getSeries().setAll(List.of(new PlusChart.Series("订单数", report.buckets().stream()
+                .map(b -> new PlusChart.Datum(bucketLabel(b), b.orders())).toList())));
+            amounts.getSeries().setAll(List.of(new PlusChart.Series("订单金额", report.buckets().stream()
+                .map(b -> new PlusChart.Datum(bucketLabel(b), b.booked().doubleValue())).toList())));
+            status.getSeries().setAll(List.of(new PlusChart.Series("状态", Arrays.stream(Status.values())
+                .map(value -> new PlusChart.Datum(caption(value), report.counts().get(value))).toList())));
         }
         if (report.inventory().isEmpty()) {
             stock.getSeries().clear();
         } else {
-            stock.getSeries().setAll(List.of(new PulsChart.Series("可售库存", report.inventory().stream()
-                .map(p -> new PulsChart.Datum(p.sku(), p.available())).toList())));
+            stock.getSeries().setAll(List.of(new PlusChart.Series("可售库存", report.inventory().stream()
+                .map(p -> new PlusChart.Datum(p.sku(), p.available())).toList())));
         }
     }
 
@@ -217,9 +217,9 @@ final class OrderAnalyticsPane implements View<OrderAnalyticsViewModel> {
         return result;
     }
 
-    private static PulsStatisticCard statistic(String title, String unit, String id,
+    private static PlusStatisticCard statistic(String title, String unit, String id,
                                                 java.util.function.DoubleFunction<String> formatter) {
-        var result = new PulsStatisticCard();
+        var result = new PlusStatisticCard();
         result.setId(id);
         result.setTitle(title);
         result.setUnit(unit);
@@ -230,8 +230,8 @@ final class OrderAnalyticsPane implements View<OrderAnalyticsViewModel> {
         return result;
     }
 
-    private static PulsChart chart(PulsChart.Kind kind, String title, String subtitle, String id) {
-        var chart = new PulsChart(kind);
+    private static PlusChart chart(PlusChart.Kind kind, String title, String subtitle, String id) {
+        var chart = new PlusChart(kind);
         chart.setId(id);
         chart.setTitle(title);
         chart.setSubtitle(subtitle);
