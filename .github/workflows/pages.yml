@@ -6,6 +6,7 @@ on:
     paths:
       - 'docs-zh/**'
       - '.github/workflows/pages.yml'
+      - '.github/workflows/documentation.yml'
       - 'pom.xml'
       - 'qa/check-plus-naming.py'
       - '.github/workflows/tagged-release.yml'
@@ -26,11 +27,32 @@ jobs:
     name: 生成并验证中文文档
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: 检出源码
         uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: 预检 Pages 设置
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type'); then
+            echo '::error::请先打开仓库 Settings → Pages，在 Build and deployment 的 Source 中选择 GitHub Actions。'
+            exit 1
+          fi
+          if [[ "$mode" != workflow ]]; then
+            echo '::error::GitHub Pages Source 必须设置为 GitHub Actions。'
+            exit 1
+          fi
+      - name: 配置 GitHub Pages（只读）
+        uses: actions/configure-pages@v6.0.0
+        with:
+          enablement: false
       - name: 配置 Python
         uses: actions/setup-python@v6
         with:
@@ -46,7 +68,7 @@ jobs:
           test -f docs-zh/site/index.html
           test -z "$(find docs-zh/site -type l -print -quit)"
       - name: 仅上传生成的网站
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: docs-zh/site
 
@@ -64,4 +86,4 @@ jobs:
     steps:
       - name: 发布中文文档
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1

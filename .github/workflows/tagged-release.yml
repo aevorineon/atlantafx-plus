@@ -1,88 +1,215 @@
-name: GitHub Release 草稿
+name: GitHub Release（Tag + 发行包）
 
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       tag_name:
-        description: '填写已存在的版本标签，如 v3.0.1'
+        description: '版本标签，如 v3.0.1；留空读取 POM 当前版本'
         type: string
-        required: true
+        required: false
+      draft:
+        description: '仅保留草稿，不公开 Release'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: github-release
+  cancel-in-progress: false
+
 jobs:
+  resolve:
+    name: 核对版本和构建提交
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      sha: ${{ steps.version.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 锁定版本
+        id: version
+        shell: bash
+        env:
+          REQUESTED_TAG: ${{ inputs.tag_name || '' }}
+        run: |
+          set -euo pipefail
+          read_version() {
+            python3 -c 'import xml.etree.ElementTree as ET; r=ET.parse("pom.xml").getroot(); n={"m":"http://maven.apache.org/POM/4.0.0"}; print(r.findtext("m:version", namespaces=n))'
+          }
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            [[ "$GITHUB_REF" == refs/heads/master ]] || { echo '请从 master 手动运行'; exit 1; }
+            tag="${REQUESTED_TAG:-v$(read_version)}"
+          fi
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo '标签必须为 vX.Y.Z'; exit 1; }
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            tagged_sha=$(git rev-parse "refs/tags/$tag^{commit}")
+            if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+              [[ "$tagged_sha" == "$(git rev-parse HEAD)" ]] || { echo '标签与事件提交不一致'; exit 1; }
+            fi
+            git checkout --detach "$tagged_sha"
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            echo '推送的标签已不存在'; exit 1
+          fi
+          version=$(read_version)
+          app_version=$(python3 -c 'import xml.etree.ElementTree as ET; r=ET.parse("pom.xml").getroot(); n={"m":"http://maven.apache.org/POM/4.0.0"}; print(r.findtext("m:properties/m:app.version", namespaces=n))')
+          [[ "$tag" == "v$version" && "$app_version" == "$version" ]] || { echo '标签、POM 版本及打包版本不一致'; exit 1; }
+          python3 qa/check-plus-naming.py
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
     name: 构建（${{ matrix.os }}）
+    needs: resolve
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-24.04, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - name: 检出标签源码
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
-          ref: ${{ format('refs/tags/{0}', inputs.tag_name || github.ref_name) }}
+          ref: ${{ needs.resolve.outputs.sha }}
           persist-credentials: false
-
-      - name: 配置 Java
-        uses: ./.github/actions/prepare-java
-
+      - name: 配置 JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: '25'
+          cache: maven
+      - name: 安装 Linux 图形测试依赖
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgtk-3-0t64
       - name: 构建并测试（Linux）
         if: runner.os == 'Linux'
-        run: xvfb-run -a mvn -B -ntp -Pupstream-extras clean install
-
+        run: xvfb-run -a mvn -B -ntp -Pupstream-extras,local-sampler clean install
       - name: 构建并测试（Windows）
         if: runner.os == 'Windows'
-        run: mvn -B -ntp -Pupstream-extras clean install
-
-      - name: 保存 Sampler
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-${{ matrix.os }}
-          path: sampler/target/release/*
-          if-no-files-found: error
-
-      - name: 保存主题与 Scene Builder 插件
+        shell: pwsh
+        run: mvn -B -ntp '-Pupstream-extras,local-sampler' clean install
+      - name: 保存 Sampler（Linux）
         if: runner.os == 'Linux'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: resources
-          path: |
-            styles/target/*-themes.zip
-            scene-builder/target/release/*.jar
+          name: release-linux
+          path: sampler/target/release/*.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+      - name: 保存 Sampler（Windows）
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-windows
+          path: sampler/target/release/*.zip
+          if-no-files-found: error
+          compression-level: 0
+      - name: 保存主题
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-themes
+          path: styles/target/*-themes.zip
+          if-no-files-found: error
+      - name: 保存 Scene Builder 插件
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-scene-builder
+          path: scene-builder/target/release/*.jar
           if-no-files-found: error
 
   release:
-    name: 创建 GitHub Release 草稿
-    needs: build
-    runs-on: ubuntu-latest
+    name: 创建标签并发布 GitHub Release
+    needs: [resolve, build]
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
-      - name: 取回构建产物
-        uses: actions/download-artifact@v4
-
-      - name: 创建草稿
-        uses: softprops/action-gh-release@v2
+      - uses: actions/checkout@v6
         with:
-          draft: true
-          tag_name: ${{ inputs.tag_name || github.ref_name }}
-          fail_on_unmatched_files: true
-          files: |
-            dist-ubuntu-latest/*
-            dist-windows-latest/*
-            resources/styles/target/*-themes.zip
-            resources/scene-builder/target/release/*.jar
-          body: |
-            ## AtlantaFX PLUS ${{ inputs.tag_name || github.ref_name }}
+          ref: ${{ needs.resolve.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          path: release-download
+      - name: 校验并整理发布文件
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          mkdir -p release-assets
+          stage() {
+            [[ $# -eq 1 && -s "$1" ]] || { echo '发布产物缺失或不唯一'; exit 1; }
+            name=$(basename "$1")
+            name=${name// /-}
+            [[ ! -e release-assets/"$name" ]] || { echo '发布文件名重复'; exit 1; }
+            cp "$1" release-assets/"$name"
+          }
+          stage release-download/release-linux/*.tar.gz
+          stage release-download/release-windows/*.zip
+          stage release-download/release-themes/*-themes.zip
+          stage release-download/release-scene-builder/*.jar
+          # 检查压缩包可读取，再生成独立校验清单。
+          for file in release-assets/*.tar.gz; do tar -tzf "$file" >/dev/null; done
+          for file in release-assets/*.zip release-assets/*.jar; do unzip -tq "$file" >/dev/null; done
+          (cd release-assets && sha256sum -- * > SHA256SUMS.txt)
+      - name: 确认标签并创建 Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.resolve.outputs.tag }}
+          SOURCE_SHA: ${{ needs.resolve.outputs.sha }}
+          KEEP_DRAFT: ${{ inputs.draft || false }}
+        run: |
+          set -euo pipefail
+          git fetch origin --tags --prune --prune-tags
+          if git show-ref --verify --quiet "refs/tags/$TAG"; then
+            [[ "$(git rev-parse "refs/tags/$TAG^{commit}")" == "$SOURCE_SHA" ]] || { echo '已存在的标签指向不同提交；禁止移动标签'; exit 1; }
+          else
+            git push origin "$SOURCE_SHA:refs/tags/$TAG"
+          fi
 
-            JavaFX 桌面主题、PLUS 扩展控件和开发脚手架。此 GitHub Release 附带 Sampler、主题压缩包和 Scene Builder 插件。
+          # 重查远端（兼容轻量标签和注解标签）。
+          remote_sha=$(git ls-remote origin "refs/tags/$TAG" "refs/tags/$TAG^{}" | awk -v ref="refs/tags/$TAG" '$2 == ref {direct=$1} $2 == ref"^{}" {peeled=$1} END {print peeled ? peeled : direct}')
+          [[ "$remote_sha" == "$SOURCE_SHA" ]] || { echo '远端标签校验失败'; exit 1; }
 
-            - [版本说明](https://github.com/${{ github.repository }}/blob/${{ inputs.tag_name || github.ref_name }}/docs-zh/guide/reference/release-notes.md)
-            - [中文文档](https://github.com/${{ github.repository }}/blob/${{ inputs.tag_name || github.ref_name }}/docs-zh/guide/index.md)
-            - [源码启动](https://github.com/${{ github.repository }}/blob/${{ inputs.tag_name || github.ref_name }}/docs-zh/guide/start/install.md)
+          # 已公开或已经存在的草稿不能被自动覆盖。
+          if state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [[ "$state" == false ]]; then
+              echo '公开 Release 已存在；不会覆盖已发布文件。'
+              exit 0
+            fi
+            echo '::error::已有 Release 草稿。请在 Releases 检查其附件：可手动发布完整草稿，或删除不完整草稿后重新运行。'
+            exit 1
+          fi
+
+          cat > "$RUNNER_TEMP/release-notes.md" <<EOF
+          ## AtlantaFX PLUS $TAG
+
+          JavaFX 桌面主题、PLUS 扩展控件和开发脚手架。本次发行附带 Linux / Windows Sampler、主题压缩包和 Scene Builder 插件。
+
+          - [版本说明](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/docs-zh/guide/reference/release-notes.md)
+          - [中文文档](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/docs-zh/guide/index.md)
+          - [源码启动](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/docs-zh/guide/start/install.md)
+          EOF
+
+          # 先创建草稿并上传所有附件，成功后才公开。
+          gh release create "$TAG" --verify-tag --draft --title "AtlantaFX PLUS $TAG" --notes-file "$RUNNER_TEMP/release-notes.md" release-assets/*
+          expected=$(find release-assets -maxdepth 1 -type f -printf '%f\n' | LC_ALL=C sort)
+          actual=$(gh release view "$TAG" --json assets --jq '.assets[].name' | LC_ALL=C sort)
+          [[ "$expected" == "$actual" ]] || { echo '::error::Release 草稿附件清单不完整，保留草稿供核查。'; exit 1; }
+          if [[ "$KEEP_DRAFT" != true ]]; then
+            gh release edit "$TAG" --draft=false
+          fi
+          gh release view "$TAG" --json url,isDraft,tagName

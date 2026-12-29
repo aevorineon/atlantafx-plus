@@ -7,20 +7,20 @@ on:
       - 'README.md'
       - 'sampler/README.md'
       - 'order-management/README.md'
-      - '.github/workflows/documentation.yml'
+      - '.github/workflows/**'
+      - '.github/actions/**'
       - 'pom.xml'
       - 'qa/check-plus-naming.py'
-      - '.github/workflows/tagged-release.yml'
   pull_request:
     paths:
       - 'docs-zh/**'
       - 'README.md'
       - 'sampler/README.md'
       - 'order-management/README.md'
-      - '.github/workflows/documentation.yml'
+      - '.github/workflows/**'
+      - '.github/actions/**'
       - 'pom.xml'
       - 'qa/check-plus-naming.py'
-      - '.github/workflows/tagged-release.yml'
   workflow_dispatch:
 
 permissions:
